@@ -1105,8 +1105,8 @@
         <p>Curated Bibles & Resources To Strengthen Your Walk</p>
       </div>
 
-      <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-bottom: 14px; font-style: italic; line-height: 1.35;">
-        As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
+      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 14px;">
+        As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
       </div>
 
       <div class="section-category">Study Bibles</div>
@@ -1154,6 +1154,10 @@
         <p>Scripture Art & Inspiring Decor For Your Home</p>
       </div>
 
+      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 14px;">
+        This link goes to an Etsy shop operated by the creator of the Speak Life app.
+      </div>
+
       <p class="art-intro-text">
         Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
       </p>
@@ -1173,10 +1177,6 @@
       </div>
 
       <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn-full-etsy-collection" onclick="checkOnlineLink(event)">🛍️ Explore The Entire Wall Art Collection on Etsy ↗</a>
-
-      <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 12px; font-style: italic; line-height: 1.35;">
-        This link goes to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
-      </div>
 
       <div class="disclaimer-box" style="margin-top: 12px;">
         As an affiliate partner, Bible Scripture Trivia may earn a small commission from qualifying Etsy purchases at zero extra cost to you.
@@ -1792,7 +1792,7 @@
       clearInterval(timerInterval);
       document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
       setActiveNav('navWallArt');
-      showScreen('WallArtScreen');
+      showScreen('wallArtScreen');
     }
   </script>
 </body>
