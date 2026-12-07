@@ -15,7 +15,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-/* Activate Event: Clean up older cache versions */
+/* Activate Event: Clean up older cache versions without touching localStorage */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -33,7 +33,6 @@ self.addEventListener('activate', (event) => {
 
 /* Fetch Event: Serve cached files when offline, fetch online when available */
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
@@ -42,7 +41,6 @@ self.addEventListener('fetch', (event) => {
         return cachedResponse;
       }
       return fetch(event.request).catch(() => {
-        // Fallback for HTML page requests if fully offline and not cached
         if (event.request.headers.get('accept').includes('text/html')) {
           return caches.match('./index.html');
         }
