@@ -44,12 +44,12 @@
       font-size: 16px; /* Matched to Speak Life sizing */
     }
 
-/* Top App Header - Centered Title with Padded Gear for Mobile Thumbs */
+    /* Top App Header - Clean Centered Title with Gear Next to BST */
     header {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      padding: 18px 24px;
+      padding: 18px 22px;
       background-color: #FFFFFF;
       border-bottom: 1.5px solid var(--border);
       position: sticky;
@@ -57,33 +57,37 @@
       z-index: 10;
     }
 
-    .header-spacer {
-      width: 38px;
-    }
-
     .app-title {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 900;
       letter-spacing: -0.3px;
       color: var(--primary-maroon);
       text-align: center;
-      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
     .btn-gear {
       background: none;
       border: none;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       cursor: pointer;
       color: var(--text-muted);
-      width: 38px;
-      height: 38px;
-      display: flex;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
       transition: background 0.15s ease;
-      margin-right: -8px; /* Pulls the gear comfortably away from the absolute right edge */
+      vertical-align: middle;
+    }
+
+    .btn-gear:active {
+      background: #F1F5F9;
+      color: var(--primary-maroon);
     }
 
     /* Main Container */
@@ -953,11 +957,12 @@
 </head>
 <body>
 
-  <!-- Top App Header with Gear Settings Icon -->
+  <!-- Top App Header with Gear Icon Next to Title -->
   <header>
-    <div class="header-spacer"></div>
-    <div class="app-title">Bible Scripture Trivia (BST)</div>
-    <button class="btn-gear" onclick="openSettingsModal()" aria-label="Settings">⚙️</button>
+    <div class="app-title">
+      <span>Bible Scripture Trivia (BST)</span>
+      <button class="btn-gear" onclick="openSettingsModal()" aria-label="Settings">⚙️</button>
+    </div>
   </header>
 
   <main>
