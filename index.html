@@ -1355,7 +1355,7 @@
       return array;
     }
 
-    function startGame() {
+ function startGame() {
       if (typeof questionBank === 'undefined' || !Array.isArray(questionBank) || questionBank.length === 0) {
         alert("Please make sure questions.js is saved in the same folder as index.html!");
         return;
@@ -1373,6 +1373,42 @@
       } else {
         pool = questionBank.filter(q => q.level === currentDifficulty);
       }
+
+      if (pool.length === 0) {
+        alert("Error: No questions found for difficulty: " + currentDifficulty);
+        return;
+      }
+
+      // Thoroughly shuffle the entire pool and grab 10 unique questions
+      pool = fisherYatesShuffle(pool);
+      currentQuestions = [];
+      let selectedAnswers = new Set();
+
+      for (let item of pool) {
+        if (!selectedAnswers.has(item.answer)) {
+          currentQuestions.push(item);
+          selectedAnswers.add(item.answer);
+        }
+        if (currentQuestions.length === 10) break;
+      }
+
+      // Fallback if unique answer filter is too strict
+      if (currentQuestions.length < 10) {
+        currentQuestions = pool.slice(0, 10);
+      }
+
+      maxPossibleScore = currentQuestions.reduce((sum, q) => {
+        const pts = q.level === 'easy' ? 100 : q.level === 'medium' ? 200 : 300;
+        return sum + pts;
+      }, 0);
+
+      currentIndex = 0;
+      score = 0;
+
+      document.querySelector('.bottom-nav-wrapper').style.display = 'none';
+      showScreen('gameScreen');
+      loadQuestion();
+    }
 
       // Memory tracking to prevent back-to-back repeats
       let memoryKey = `bstSeen_${currentDifficulty}`;
