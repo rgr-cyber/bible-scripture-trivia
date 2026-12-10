@@ -1374,17 +1374,19 @@
         pool = questionBank.filter(q => q.level === currentDifficulty);
       }
 
+      // Memory tracking to prevent back-to-back repeats
       let memoryKey = `bstSeen_${currentDifficulty}`;
       let seenQuestions = JSON.parse(localStorage.getItem(memoryKey) || '[]');
       let freshPool = pool.filter(q => !seenQuestions.includes(q.q));
 
+      // If we've exhausted the pool, reshuffle the whole thing and reset memory
       if (freshPool.length < 10) {
-        pool = fisherYatesShuffle([...pool]);
+        pool = fisherYatesShuffle(pool);
         freshPool = [...pool];
         seenQuestions = [];
         localStorage.removeItem(memoryKey);
       } else {
-        freshPool = fisherYatesShuffle([...freshPool]);
+        freshPool = fisherYatesShuffle(freshPool);
       }
 
       currentQuestions = [];
@@ -1407,6 +1409,7 @@
         }
       }
 
+      // Save newly seen questions to memory
       currentQuestions.forEach(q => seenQuestions.push(q.q));
       localStorage.setItem(memoryKey, JSON.stringify(seenQuestions));
 
