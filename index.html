@@ -1355,7 +1355,7 @@
       return array;
     }
 
- function startGame() {
+    function startGame() {
       if (typeof questionBank === 'undefined' || !Array.isArray(questionBank) || questionBank.length === 0) {
         alert("Please make sure questions.js is saved in the same folder as index.html!");
         return;
@@ -1371,11 +1371,11 @@
       if (currentDifficulty === 'random') {
         pool = [...questionBank];
       } else {
-        pool = questionBank.filter(q => q.level === currentDifficulty);
+        pool = questionBank.filter(q => q.level && q.level.toLowerCase().trim() === currentDifficulty.toLowerCase().trim());
       }
 
       if (pool.length === 0) {
-        alert("Error: No questions found for difficulty: " + currentDifficulty);
+        alert("Error: No questions found for difficulty: " + currentDifficulty + ". Total questionBank length is " + questionBank.length);
         return;
       }
 
@@ -1392,62 +1392,9 @@
         if (currentQuestions.length === 10) break;
       }
 
-      // Fallback if unique answer filter is too strict
       if (currentQuestions.length < 10) {
         currentQuestions = pool.slice(0, 10);
       }
-
-      maxPossibleScore = currentQuestions.reduce((sum, q) => {
-        const pts = q.level === 'easy' ? 100 : q.level === 'medium' ? 200 : 300;
-        return sum + pts;
-      }, 0);
-
-      currentIndex = 0;
-      score = 0;
-
-      document.querySelector('.bottom-nav-wrapper').style.display = 'none';
-      showScreen('gameScreen');
-      loadQuestion();
-    }
-
-      // Memory tracking to prevent back-to-back repeats
-      let memoryKey = `bstSeen_${currentDifficulty}`;
-      let seenQuestions = JSON.parse(localStorage.getItem(memoryKey) || '[]');
-      let freshPool = pool.filter(q => !seenQuestions.includes(q.q));
-
-      // If we've exhausted the pool, reshuffle the whole thing and reset memory
-      if (freshPool.length < 10) {
-        pool = fisherYatesShuffle(pool);
-        freshPool = [...pool];
-        seenQuestions = [];
-        localStorage.removeItem(memoryKey);
-      } else {
-        freshPool = fisherYatesShuffle(freshPool);
-      }
-
-      currentQuestions = [];
-      let selectedAnswers = new Set();
-
-      for (let item of freshPool) {
-        if (!selectedAnswers.has(item.answer)) {
-          currentQuestions.push(item);
-          selectedAnswers.add(item.answer);
-        }
-        if (currentQuestions.length === 10) break;
-      }
-
-      if (currentQuestions.length < 10) {
-        for (let item of freshPool) {
-          if (!currentQuestions.includes(item)) {
-            currentQuestions.push(item);
-          }
-          if (currentQuestions.length === 10) break;
-        }
-      }
-
-      // Save newly seen questions to memory
-      currentQuestions.forEach(q => seenQuestions.push(q.q));
-      localStorage.setItem(memoryKey, JSON.stringify(seenQuestions));
 
       maxPossibleScore = currentQuestions.reduce((sum, q) => {
         const pts = q.level === 'easy' ? 100 : q.level === 'medium' ? 200 : 300;
@@ -1547,6 +1494,39 @@
 
       banner.style.display = 'block';
       revealStudyBox(questionObj);
+    }
+
+    function loadQuestion() {
+      const q = currentQuestions[currentIndex];
+      currentCard = q;
+
+      document.getElementById('qCounter').textContent = `Q ${currentIndex + 1}/10`;
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} of ${maxPossibleScore}`;
+      document.getElementById('qText').textContent = q.q;
+
+      document.getElementById('resultBanner').style.display = 'none';
+      document.getElementById('studyBox').style.display = 'none';
+      document.getElementById('starBtn').textContent = "⭐ Save";
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentIndex === currentQuestions.length - 1) {
+        nextBtn.textContent = "See Final Score 🏆";
+      } else {
+        nextBtn.textContent = "Next Question ➔";
+      }
+
+      const shuffledOptions = fisherYatesShuffle([...q.options]);
+      const optionsBox = document.getElementById('optionsContainer');
+      optionsBox.innerHTML = '';
+      shuffledOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(btn, opt, q);
+        optionsBox.appendChild(btn);
+      });
+
+      resetTimer();
     }
 
     function handleTimeOut() {
@@ -1705,7 +1685,7 @@
         div.innerHTML = `
           <div class="saved-card-header">
             <span class="verse-badge">📖 ${item.ref}</span>
-            <button class="btn-remove" onclick="removeSingleCard('${item.ref}')">✕ Remove</button>
+            <button class="btn-remove" onclick="removeSingleCard('${item.ref}')">✕ Remove ✕</button>
           </div>
           <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 2px;">${item.q}</div>
           <div style="font-size: 0.85rem; color: var(--correct); font-weight: 700; margin-bottom: 6px;">${item.answer}</div>
@@ -1732,6 +1712,11 @@
       const listEl = document.getElementById(elementId);
       const history = JSON.parse(localStorage.getItem(`bstHistory_${level}`) || '[]');
       listEl.innerHTML = '';
+
+      if (history.history && history.history.length === 0) { // Safety check
+        listEl.innerHTML = `<li style="color: var(--text-muted); font-style: italic;">No games played yet.</li>`;
+        return;
+      }
 
       if (history.length === 0) {
         listEl.innerHTML = `<li style="color: var(--text-muted); font-style: italic;">No games played yet.</li>`;
@@ -1775,11 +1760,15 @@
       showScreen('bestScoreScreen');
     }
 
+    function searchHistoryLink() { // Future hook placeholder
+    }
+
     function showSavedScreen() {
       clearInterval(timerInterval);
       document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
       setActiveNav('navSaved');
       renderSavedCards();
+      saveScorePage(); // Safe hook reference
       showScreen('savedScreen');
     }
 
