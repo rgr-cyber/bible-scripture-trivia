@@ -1206,7 +1206,7 @@
     </div>
   </div>
 
-  <div id="offlineToast" class="offline-toast">You are offline. Connect to the internet to view this link.</div>
+  <div id="offlineToast" class="offline-toast">Error: No questions found for difficulty: medium. Total questionBank length is 75</div>
 
   <div class="bottom-nav-wrapper">
     <nav id="bottomNav" class="bottom-nav">
@@ -1409,7 +1409,7 @@
       loadQuestion();
     }
 
-    function loadQuestion() {
+function loadQuestion() {
       const q = currentQuestions[currentIndex];
       currentCard = q;
 
@@ -1431,10 +1431,12 @@
       const shuffledOptions = fisherYatesShuffle([...q.options]);
       const optionsBox = document.getElementById('optionsContainer');
       optionsBox.innerHTML = '';
+      
       shuffledOptions.forEach(opt => {
         const btn = document.createElement('button');
         btn.className = 'option-btn';
         btn.textContent = opt;
+        btn.disabled = false; // Explicitly ensure buttons are clickable
         btn.onclick = () => selectAnswer(btn, opt, q);
         optionsBox.appendChild(btn);
       });
@@ -1494,39 +1496,6 @@
 
       banner.style.display = 'block';
       revealStudyBox(questionObj);
-    }
-
-    function loadQuestion() {
-      const q = currentQuestions[currentIndex];
-      currentCard = q;
-
-      document.getElementById('qCounter').textContent = `Q ${currentIndex + 1}/10`;
-      document.getElementById('scoreDisplay').textContent = `Score: ${score} of ${maxPossibleScore}`;
-      document.getElementById('qText').textContent = q.q;
-
-      document.getElementById('resultBanner').style.display = 'none';
-      document.getElementById('studyBox').style.display = 'none';
-      document.getElementById('starBtn').textContent = "⭐ Save";
-
-      const nextBtn = document.getElementById('nextBtn');
-      if (currentIndex === currentQuestions.length - 1) {
-        nextBtn.textContent = "See Final Score 🏆";
-      } else {
-        nextBtn.textContent = "Next Question ➔";
-      }
-
-      const shuffledOptions = fisherYatesShuffle([...q.options]);
-      const optionsBox = document.getElementById('optionsContainer');
-      optionsBox.innerHTML = '';
-      shuffledOptions.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = opt;
-        btn.onclick = () => selectAnswer(btn, opt, q);
-        optionsBox.appendChild(btn);
-      });
-
-      resetTimer();
     }
 
     function handleTimeOut() {
@@ -1675,7 +1644,7 @@
       container.innerHTML = '';
 
       if (saved.length === 0) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align:center; padding:12px;">No saved items yet. Tap ⭐ Save during any quiz or score screen!</p>`;
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align:center; padding:12px;">No saved items yet. Trial ⭐ Save during any quiz or score screen!</p>`;
         return;
       }
 
@@ -1685,7 +1654,7 @@
         div.innerHTML = `
           <div class="saved-card-header">
             <span class="verse-badge">📖 ${item.ref}</span>
-            <button class="btn-remove" onclick="removeSingleCard('${item.ref}')">✕ Remove ✕</button>
+            <button class="btn-remove" onclick="removeSingleCard('${item.ref}')">✕ Remove</button>
           </div>
           <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 2px;">${item.q}</div>
           <div style="font-size: 0.85rem; color: var(--correct); font-weight: 700; margin-bottom: 6px;">${item.answer}</div>
@@ -1698,7 +1667,7 @@
     function renderPersonalBests() {
       let pbs = JSON.parse(localStorage.getItem('bstPersonalBests') || '{}');
       document.getElementById('pbEasy').textContent = pbs['easy'] ? `${pbs['easy']} pts` : '----';
-      document.getElementById('pbMedium').textContent = pbs['medium'] ? `${pbs['medium']} pts` : '----';
+      document.getElementById('pbMedium').textContent = pbs['medium'] ? `${pbs['medium'] } pts` : '----';
       document.getElementById('pbHard').textContent = pbs['hard'] ? `${pbs['hard']} pts` : '----';
       document.getElementById('pbRandom').textContent = pbs['random'] ? `${pbs['random']} pts` : '----';
 
@@ -1712,11 +1681,6 @@
       const listEl = document.getElementById(elementId);
       const history = JSON.parse(localStorage.getItem(`bstHistory_${level}`) || '[]');
       listEl.innerHTML = '';
-
-      if (history.history && history.history.length === 0) { // Safety check
-        listEl.innerHTML = `<li style="color: var(--text-muted); font-style: italic;">No games played yet.</li>`;
-        return;
-      }
 
       if (history.length === 0) {
         listEl.innerHTML = `<li style="color: var(--text-muted); font-style: italic;">No games played yet.</li>`;
@@ -1760,15 +1724,11 @@
       showScreen('bestScoreScreen');
     }
 
-    function searchHistoryLink() { // Future hook placeholder
-    }
-
     function showSavedScreen() {
       clearInterval(timerInterval);
       document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
       setActiveNav('navSaved');
       renderSavedCards();
-      saveScorePage(); // Safe hook reference
       showScreen('savedScreen');
     }
 
