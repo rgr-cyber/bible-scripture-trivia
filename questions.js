@@ -208,3 +208,5 @@ const hardQuestions = [
   {level:"hard",q:"How many historical and prophetic volumes comprise the Hebrew Old Testament canon?",options:["39 Books","27 Books","66 Books","73 Books"],answer:"39 Books",ref:"Old Testament Canon",fact:"The Old Testament canon consists of exactly 39 inspired Hebrew and Aramaic books spanning history, law, poetry, and prophecy."},
   {level:"hard",q:"How many apostolic and pastoral writings compose the Greek New Testament canon?",options:["27 Books","39 Books","66 Books","12 Books"],answer:"27 Books",ref:"New Testament Canon",fact:"The New Testament canon consists of exactly 27 inspired Greek books recording the life of Christ, the early church, apostolic letters, and prophecy."}
 ];
+questionBank.push(...mediumQuestions);
+questionBank.push(...hardQuestions);
