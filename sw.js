@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bst-cache-v2';
+const CACHE_NAME = 'bst-cache-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -45,7 +45,7 @@ self.addEventListener('fetch', (event) => {
       if (cachedResponse) {
         return cachedResponse;
       }
-      return fetch(event.request).catch(() => {
+      return fetch(event.request.fetch ? event.request : event.request).catch(() => {
         if (event.request.headers.get('accept').includes('text/html')) {
           return caches.match('./index.html');
         }
