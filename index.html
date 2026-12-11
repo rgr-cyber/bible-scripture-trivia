@@ -120,7 +120,7 @@
     #homeScreen.active {
       min-height: calc(100vh - 180px);
       justify-content: space-evenly;
-      gap: 24px;
+      gap: 20px;
     }
 
     @keyframes fadeIn {
@@ -183,6 +183,22 @@
       color: var(--primary-maroon);
       border-color: var(--primary-maroon);
       font-weight: 800;
+    }
+
+    .home-study-tip {
+      background: #FFFDF7;
+      border: 1.5px solid #FEF08A;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .home-study-tip a {
+      color: #065F46;
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     .btn-start-pill {
@@ -371,6 +387,23 @@
       font-size: 0.95rem;
       color: #334155;
       line-height: 1.5;
+    }
+
+    .game-study-tip {
+      background: #FFFDF7;
+      border: 1.5px solid #FEF08A;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #334155;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    .game-study-tip a {
+      color: #065F46;
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     .card-actions {
@@ -874,6 +907,17 @@
       margin-bottom: 10px;
     }
 
+    .about-box {
+      background: #FDF9FA;
+      border-left: 4px solid var(--primary-maroon);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
     .offline-toast {
       position: fixed;
       bottom: 85px;
@@ -972,6 +1016,10 @@
         </div>
       </div>
 
+      <div class="home-study-tip">
+        📖 Suggested Study: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible</a> — Verse-by-verse notes & maps
+      </div>
+
       <button class="btn-start-pill" onclick="startGame()">START GAME (10 QUESTIONS)</button>
     </div>
 
@@ -996,6 +1044,11 @@
         <div id="studyBox" class="study-box">
           <span id="verseRef" class="verse-badge">📖 Genesis 1:1</span>
           <div id="bibleFact" class="bible-fact"></div>
+          
+          <div class="game-study-tip">
+            🔍 Deepen Your Study: Explore this chapter further in <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible on Amazon ↗</a>
+          </div>
+
           <div class="card-actions">
             <button id="starBtn" class="btn-star" onclick="toggleSaveCurrentCard()">⭐ Save</button>
             <button id="nextBtn" class="btn-next-action" onclick="nextQuestion()">Next Question ➔</button>
@@ -1080,6 +1133,11 @@
           <label class="section-label">📁 Saved Questions & Rounds</label>
           <button onclick="clearSavedCards()" style="background:none; border:none; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; text-decoration: underline;">Clear All</button>
         </div>
+        
+        <div class="home-study-tip" style="margin-top: 0; margin-bottom: 14px;">
+          ✍️ Recommended Devotional: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">Daily Faith & Prayer Gratitude Journal</a>
+        </div>
+
         <div id="savedCardsContainer"></div>
       </div>
       <button class="btn-secondary" onclick="showHomeScreen()">Back to Main Menu</button>
@@ -1092,7 +1150,7 @@
       </div>
 
       <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
-        As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+        Bible Scripture Trivia participates in select affiliate partner programs (including Amazon, Etsy, and other curated networks), earning a small commission on qualifying purchases at no extra cost to you. (Tester note: Affiliation is not active / future enhancement.)
       </div>
 
       <div class="section-category">Study Bibles</div>
@@ -1136,7 +1194,7 @@
       </div>
 
       <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
-        This link goes to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
+        Bible Scripture Trivia participates in affiliate partner programs with Etsy, earning a small commission on qualifying purchases at no extra cost to you. This link goes to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
       </div>
 
       <p class="art-intro-text">
@@ -1168,6 +1226,16 @@
       <div class="modal-header">
         <div class="modal-title">Settings & Info</div>
         <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="settings-section-title">About the App</div>
+      <div class="about-box">
+        <strong>Bible Scripture Trivia (BST)</strong> is an uplifting, engaging way to discover, learn, and grow in the Word of God. We believe studying the Bible should never feel dry, boring, or intimidating—it should be an exciting journey of discovery that sparks curiosity and deepens your faith.<br/><br/>
+        • <strong>Learn & Memorize:</strong> Designed to teach and educate believers of all ages, helping you hide God’s timeless truth in your heart through quick, active recall.<br/>
+        • <strong>The Scripture Standard:</strong> Every single question connects directly to primary chapter-and-verse proof text, turning every quiz round into a genuine mini-Bible study.<br/>
+        • <strong>Pure Truth, Zero Clutter:</strong> No trick questions, no tedious filler, and no intrusive ads—just life-giving Scripture across all 66 books of the Bible, ready whenever and wherever you have a few minutes.<br/><br/>
+        <em>“All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness, so that the servant of God may be thoroughly equipped for every good work.” — 2 Timothy 3:16–17</em><br/><br/>
+        <em>“Your word is a lamp for my feet, a light on my path.” — Psalm 119:105</em>
       </div>
 
       <div class="settings-section-title">App Settings</div>
