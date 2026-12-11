@@ -189,7 +189,7 @@
       background: #FFFDF7;
       border: 1.5px solid #FEF08A;
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 14px;
       text-align: center;
       margin-top: 8px;
       font-size: 0.85rem;
@@ -223,23 +223,6 @@
     .btn-start-pill:active {
       background: var(--primary-maroon-hover);
       transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: #FFFFFF;
-      color: var(--primary-maroon);
-      border: 1.5px solid var(--border);
-      padding: 14px;
-      border-radius: 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .btn-secondary:active {
-      background: var(--soft-maroon-bg);
     }
 
     .quiz-category-badge {
@@ -393,11 +376,12 @@
       background: #FFFDF7;
       border: 1.5px solid #FEF08A;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 12px;
       font-size: 0.82rem;
       color: #334155;
       margin-top: 12px;
       line-height: 1.4;
+      text-align: center;
     }
 
     .game-study-tip a {
@@ -643,7 +627,7 @@
       border-radius: 16px;
       text-align: center;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(224, 122, 95, 0.25);
+      box-shadow: 0 2px 8px rgba(199, 42, 89, 0.25);
     }
 
     .art-header-pill h3 {
@@ -714,7 +698,7 @@
     .btn-full-etsy-collection {
       display: block;
       width: 100%;
-      background: #E07A5F;
+      background: #c72a59;
       color: #FFFFFF;
       text-decoration: none;
       text-align: center;
@@ -723,7 +707,7 @@
       font-size: 0.98rem;
       font-weight: 800;
       margin-top: 10px;
-      box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
+      box-shadow: 0 4px 12px rgba(199, 42, 89, 0.3);
     }
 
     .saved-card {
@@ -802,15 +786,45 @@
     }
 
     .disclaimer-box {
-      border: 1.5px dashed #94A3B8;
-      background: #F8FAFC;
-      padding: 14px;
+      border: 1.5px dashed var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 12px 14px;
       border-radius: 12px;
       font-size: 0.82rem;
-      color: #334155;
+      color: #000000;
       text-align: center;
+      line-height: 1.4;
+      margin-top: 14px;
+    }
+
+    .cross-promo-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .cross-promo-card p {
+      font-size: 0.88rem;
+      color: #334155;
       line-height: 1.45;
-      margin-top: 16px;
+      margin-bottom: 10px;
+    }
+
+    .btn-cross-promo {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--primary-maroon);
+      border: 1.5px solid var(--primary-maroon);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
     }
 
     .modal-overlay {
@@ -1018,6 +1032,9 @@
 
       <div class="home-study-tip">
         📖 Suggested Study: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible</a> — Verse-by-verse notes & maps
+        <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.78rem;">
+          As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+        </div>
       </div>
 
       <button class="btn-start-pill" onclick="startGame()">START GAME (10 QUESTIONS)</button>
@@ -1047,6 +1064,9 @@
           
           <div class="game-study-tip">
             🔍 Deepen Your Study: Explore this chapter further in <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible on Amazon ↗</a>
+            <div class="disclaimer-box" style="margin-top: 8px; font-size: 0.76rem;">
+              As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+            </div>
           </div>
 
           <div class="card-actions">
@@ -1079,7 +1099,6 @@
       </div>
 
       <button class="btn-start-pill" onclick="startGame()">PLAY AGAIN (10 QUESTIONS)</button>
-      <button class="btn-secondary" onclick="showHomeScreen()">Back to Main Menu</button>
     </div>
 
     <div id="bestScoreScreen" class="screen">
@@ -1094,10 +1113,13 @@
       </div>
 
       <div class="featured-amazon-card">
-        <div class="featured-tag">✍️ Suggested Study Resource</div>
+        <div class="featured-tag">📚 Suggested Study Resource</div>
         <div id="featBookTitle" class="featured-title">The ESV Study Bible (Hardcover)</div>
         <div id="featBookDesc" class="featured-desc">Comprehensive study notes and maps designed to help you understand Scripture in deep detail.</div>
         <a id="featBookLink" href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
+        <div class="disclaimer-box" style="margin-top: 12px; font-size: 0.8rem; background: rgba(255, 255, 255, 0.7);">
+          As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+        </div>
       </div>
 
       <div class="card">
@@ -1124,7 +1146,10 @@
         </div>
       </div>
 
-      <button class="btn-secondary" onclick="showHomeScreen()">Back to Main Menu</button>
+      <div class="cross-promo-card">
+        <p>📖 Looking to strengthen your daily study with trusted Bibles and devotional books?</p>
+        <button class="btn-cross-promo" onclick="showBookstoreScreen()">📚 Explore Curated Bookstore</button>
+      </div>
     </div>
 
     <div id="savedScreen" class="screen">
@@ -1136,11 +1161,18 @@
         
         <div class="home-study-tip" style="margin-top: 0; margin-bottom: 14px;">
           ✍️ Recommended Devotional: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">Daily Faith & Prayer Gratitude Journal</a>
+          <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.78rem;">
+            As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+          </div>
         </div>
 
         <div id="savedCardsContainer"></div>
       </div>
-      <button class="btn-secondary" onclick="showHomeScreen()">Back to Main Menu</button>
+
+      <div class="cross-promo-card">
+        <p>🖼️ Fill your prayer space or home with scripture declarations.</p>
+        <button class="btn-cross-promo" onclick="showWallArtScreen()">🖼️ Browse Scripture Wall Art</button>
+      </div>
     </div>
 
     <div id="bookstoreScreen" class="screen">
@@ -1150,7 +1182,7 @@
       </div>
 
       <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
-        Bible Scripture Trivia participates in select affiliate partner programs (including Amazon, Etsy, and other curated networks), earning a small commission on qualifying purchases at no extra cost to you. (Tester note: Affiliation is not active / future enhancement.)
+        As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
       </div>
 
       <div class="section-category">Study Bibles</div>
@@ -1184,7 +1216,10 @@
         <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
       </div>
 
-      <button class="btn-secondary" style="margin-top: 12px;" onclick="showHomeScreen()">Back to Trivia</button>
+      <div class="cross-promo-card">
+        <p>🖼️ Want to add scripture art to your living room or office?</p>
+        <button class="btn-cross-promo" onclick="showWallArtScreen()">🖼️ Explore Handcrafted Faith Prints</button>
+      </div>
     </div>
 
     <div id="wallArtScreen" class="screen">
@@ -1193,13 +1228,13 @@
         <p>Scripture Art & Inspiring Decor For Your Home</p>
       </div>
 
-      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
-        Bible Scripture Trivia participates in affiliate partner programs with Etsy, earning a small commission on qualifying purchases at no extra cost to you. This link goes to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
-      </div>
-
       <p class="art-intro-text">
         Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
       </p>
+
+      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
+        This link goes to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
+      </div>
 
       <div class="art-card">
         <img src="art1.jpg?v=2" alt="Be Of Good Cheer Art" onerror="this.src='https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80';" />
@@ -1217,7 +1252,10 @@
 
       <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn-full-etsy-collection" onclick="checkOnlineLink(event)">🛍️ Explore The Entire Wall Art Collection on Etsy ↗</a>
 
-      <button class="btn-secondary" style="margin-top: 14px;" onclick="showHomeScreen()">Back to Trivia</button>
+      <div class="cross-promo-card">
+        <p>📚 Looking for trusted Study Bibles and reflection journals to deepen your walk?</p>
+        <button class="btn-cross-promo" onclick="showBookstoreScreen()">📚 Visit The BST Bookstore</button>
+      </div>
     </div>
   </main>
 
