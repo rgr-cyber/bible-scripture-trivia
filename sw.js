@@ -1,41 +1,39 @@
-const CACHE_NAME = 'bst-cache-v5';
+const CACHE_NAME = 'speaklife-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './questions.js'
+  './devotions.json',
+  './art1.jpg',
+  './art2.jpg'
 ];
 
-/* Install Event: Pre-cache App Shell */
+// Install Event: Precache App Shell
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(ASSETS_TO_CACHE);
-    })
+    }).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-/* Activate Event: Clean up older cache versions without touching localStorage */
+// Activate Event: Delete Stale Caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
+    caches.keys().then((cacheNames) => {
       return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
+        cacheNames.map((cache) => {
+          if (cache !== CACHE_NAME) {
+            return caches.delete(cache);
           }
         })
       );
-    })
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-/* Fetch Event: Serve cached files when offline, bypass external domains */
+// Fetch Event: Serve Offline Fallback, Bypass External Domains & Analytics
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-
-  // Let external scripts (like GoatCounter or affiliate links) bypass the offline cache
+  // Let external scripts (like GoatCounter, Etsy, Amazon) bypass offline cache
   if (!event.request.url.startsWith(self.location.origin)) {
     return;
   }
@@ -46,7 +44,8 @@ self.addEventListener('fetch', (event) => {
         return cachedResponse;
       }
       return fetch(event.request).catch(() => {
-        if (event.request.headers.get('accept').includes('text/html')) {
+        // Fallback for offline HTML page navigation requests
+        if (event.request.mode === 'navigate') {
           return caches.match('./index.html');
         }
       });
