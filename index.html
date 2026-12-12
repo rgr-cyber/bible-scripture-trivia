@@ -2,1883 +2,1872 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   
-  <!-- Anti-Cache Headers: Forces Phones to Always Load Fresh Updates -->
+  <!-- Anti-Cache Headers: Forces Phones & Browsers to Always Load Fresh Updates -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
-  <title>Speak Life: Daily Words of Faith & Mind Renewal</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-
+  <title>Bible Scripture Trivia (BST)</title>
   <style>
     :root {
+      --bg: #8cd2d6;
       --card-bg: #FFFFFF;
-      --text-main: #1D221E;
-      --text-muted: #4E5650;
-      --accent-sage: #35533D;
-      --accent-gold: #B48A28;
-      --border-crisp: #CCD8D0;
-      --border-subtle: #DDE6E0;
-      --shadow-soft: 0 4px 18px rgba(32, 35, 33, 0.05);
-      --font-serif: 'Playfair Display', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-display: 'Cinzel', serif;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --primary-maroon: #831843;
+      --primary-maroon-hover: #701A75;
+      --soft-maroon-bg: #FDF2F8;
+      --accent-gold: #D97706;
+      --gold-light: #FEF3C7;
+      --timer-yellow: #FEF08A;
+      --correct: #16A34A;
+      --correct-bg: #DCFCE7;
+      --wrong: #DC2626;
+      --wrong-bg: #FEE2E2;
+      --border: #CBD5E1;
+      --nav-bg: #FFFFFF;
+      --nav-text: #64748B;
+      --nav-active: #831843;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      background-color: #E6F0EA;
+      background-color: var(--bg);
       color: var(--text-main);
-      font-family: var(--font-sans);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-      line-height: 1.25;
-      transition: background-color 0.4s ease;
-      touch-action: pan-y;
-    }
-
-    .app-viewport {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      background: transparent;
       display: flex;
       flex-direction: column;
-      position: relative;
-      padding-bottom: 110px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-size: 16px;
     }
 
-    /* HEADER */
     header {
-      padding: 16px 20px 14px;
-      border-bottom: 1.5px solid var(--border-crisp);
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 22px;
+      background-color: #FFFFFF;
+      border-bottom: 1.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    .header-top-bar {
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: var(--primary-maroon);
+      text-align: center;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      min-height: 32px;
-      padding: 2px 4px 0;
-    }
-
-    .top-badge-slot {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 12px;
-      border-radius: 16px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .streak-mode {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border-crisp);
-      color: var(--accent-sage);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .btn-return-badge {
-      background: var(--accent-sage);
-      color: #FFF;
-      border: none;
-      padding: 5px 12px;
-      border-radius: 16px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .settings-btn {
-      background: transparent;
-      border: none;
-      color: #8E7C93 !important;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
-      margin-right: 6px;
-      margin-top: 4px;
-      transition: transform 0.15s ease, opacity 0.2s;
-    }
-    .settings-btn:hover { transform: rotate(20deg); opacity: 0.8; }
-
-    .header-center-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      width: 100%;
-      margin-top: 2px;
+      gap: 10px;
     }
 
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      letter-spacing: 0.16em;
-      color: var(--accent-sage);
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .brand-subtitle {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.10em;
-      color: var(--accent-gold);
-      font-weight: 700;
-      line-height: 1.25;
-      margin-top: 4px;
-      max-width: 95%;
-    }
-
-    .header-date {
-      font-size: 0.88rem;
-      font-weight: 600;
+    .btn-gear {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
       color: var(--text-muted);
-      letter-spacing: 0.02em;
-      margin-top: 5px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.15s ease;
+      vertical-align: middle;
     }
 
-    .saved-entry-indicator {
+    .btn-gear:active {
+      background: #F1F5F9;
+      color: var(--primary-maroon);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 100px;
+    }
+
+    .screen {
       display: none;
-      justify-content: center;
-      padding: 10px 18px 0;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeIn 0.2s ease-in-out;
     }
 
-    .saved-entry-pill {
-      background: #FEF9E7;
-      border: 1.5px solid var(--accent-gold);
-      color: var(--accent-gold);
-      font-size: 0.78rem;
+    .screen.active {
+      display: flex;
+    }
+
+    #homeScreen.active {
+      min-height: calc(100vh - 180px);
+      justify-content: space-evenly;
+      gap: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 18px;
+      padding: 22px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .home-hero-title {
+      font-size: 1.45rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      padding: 4px 16px;
-      border-radius: 20px;
-      text-transform: uppercase;
+      color: var(--primary-maroon);
+      margin-bottom: 8px;
     }
 
-    /* STANDALONE DEDICATED NAVIGATION ARROWS (26px, Perfectly Centered) */
-    #prevDayBtn, #nextDayBtn {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 26px;
-      height: 26px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid var(--accent-sage);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--accent-sage);
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(53, 83, 61, 0.15);
-      z-index: 50;
-      transition: background 0.2s, transform 0.15s ease, opacity 0.2s;
-      padding: 0;
-      line-height: 1;
-      text-align: center;
-    }
-    #prevDayBtn:hover, #nextDayBtn:hover { background: var(--accent-sage); color: #FFF; transform: translateY(-50%) scale(1.08); }
-    #prevDayBtn.disabled, #nextDayBtn.disabled { opacity: 0.15 !important; cursor: not-allowed !important; pointer-events: none !important; }
-    #prevDayBtn { left: 8px; padding-right: 1px; }
-    #nextDayBtn { right: 8px; padding-left: 1px; }
-
-    @media (min-width: 540px) {
-      #prevDayBtn { left: calc(50% - 280px); }
-      #nextDayBtn { right: calc(50% - 280px); }
-    }
-
-    /* MAIN CONTENT */
-    main { padding: 26px 20px 20px; display: flex; flex-direction: column; gap: 26px; }
-
-    .content-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 24px 18px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .instruction-card {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-crisp);
-      border-radius: 14px;
-      padding: 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .instruction-header { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-sage); font-weight: 700; text-align: center; }
-    .instruction-subtext { font-size: 0.92rem; color: var(--text-muted); text-align: center; line-height: 1.35; }
-    .instruction-citation { font-size: 0.78rem; color: var(--accent-sage); font-weight: 700; white-space: nowrap; }
-
-    .routine-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
-    .step-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.94rem; line-height: 1.3; }
-    .step-num {
-      background: var(--accent-sage);
-      color: #FFF;
-      font-weight: 700;
-      font-size: 0.78rem;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* STREAMLINED UNOBTRUSIVE AFFILIATE BANNER */
-    .unobtrusive-affiliate-card {
-      background: #FEF9E7;
-      border: 1.5px solid #F0DA8B;
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow-soft);
-      margin-top: 10px;
-    }
-    .affiliate-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); font-weight: 800; }
-    .affiliate-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .affiliate-title { font-size: 0.94rem; font-weight: 700; color: var(--text-main); }
-    .affiliate-link { font-size: 0.82rem; font-weight: 700; color: var(--accent-sage); text-decoration: none; white-space: nowrap; }
-    .affiliate-disclaimer { font-size: 0.72rem; color: #000000; background: rgba(255,255,255,0.7); padding: 6px 8px; border-radius: 6px; border: 1px dashed var(--border-crisp); line-height: 1.3; margin-top: 2px; }
-
-    .verse-card { text-align: center; }
-    .verse-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-sage); font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
-    .verse-text { font-family: var(--font-serif); font-size: 1.35rem; font-style: italic; color: var(--text-main); margin-bottom: 12px; line-height: 1.32; }
-    .verse-ref { font-size: 0.96rem; font-weight: 700; color: var(--accent-gold); line-height: 1.2; }
-
-    .encouragement-card { display: flex; flex-direction: column; gap: 18px; font-size: 1.12rem; color: var(--text-main); }
-    .encouragement-card p { font-weight: 400; line-height: 1.28; text-align: left; }
-    .encouragement-card p strong { font-weight: 700; color: #0F1410; }
-    .scripture-citation { color: var(--accent-sage); font-weight: 700; font-size: 0.98rem; }
-
-    .quote-box {
-      border-left: 5px solid var(--accent-gold);
-      padding: 18px 20px 16px;
-      background: rgba(180, 138, 40, 0.08);
-      border-radius: 0 10px 10px 0;
-      margin-top: 6px;
-    }
-    .quote-text { font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.22rem; color: var(--text-main); line-height: 1.34; }
-    .quote-author { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; color: var(--accent-gold); text-align: right; margin-top: 10px; letter-spacing: 0.02em; }
-
-    /* AMEN BUTTON & CONFETTI */
-    .amen-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 20px 0 6px;
-    }
-    .amen-btn {
-      background: linear-gradient(135deg, #35533D 0%, #466E51 100%);
-      color: #FFF;
-      border: none;
-      padding: 12px 26px;
-      border-radius: 25px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(53, 83, 61, 0.25);
-      transition: transform 0.15s ease, background 0.2s;
-    }
-    .amen-btn:active { transform: scale(0.96); }
-    .amen-btn.received {
-      background: #E4F2E9;
-      color: var(--accent-sage);
-      border: 1.5px solid var(--accent-sage);
-      cursor: default;
-      box-shadow: none;
-    }
-
-    /* TOAST NOTIFICATION */
-    .toast-notification {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.85);
-      background: #2D4436;
-      color: #F8F9F8;
-      padding: 16px 26px;
-      border-radius: 16px;
+    .home-hero-sub {
+      color: #334155;
       font-size: 1rem;
       font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      border: 1.5px solid #B48A28;
-      opacity: 0;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      z-index: 999;
-      pointer-events: none;
-      text-align: center;
-    }
-    .toast-notification.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+      font-style: italic;
     }
 
-    /* COLLAPSIBLE NOTE CARD */
-    .note-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
+    .section-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #0F172A;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .pill-btn {
+      padding: 16px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn.selected {
+      background: var(--soft-maroon-bg);
+      color: var(--primary-maroon);
+      border-color: var(--primary-maroon);
+      font-weight: 800;
+    }
+
+    .home-study-tip {
+      background: #FFFDF7;
+      border: 1.5px solid #FEF08A;
       border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-soft);
+      padding: 14px;
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .home-study-tip a {
+      color: #065F46;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .btn-start-pill {
+      background: var(--primary-maroon);
+      color: #FFFFFF;
+      border: none;
+      padding: 18px 32px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+      max-width: 340px;
+      margin: 8px auto 0 auto;
+      display: block;
+      box-shadow: 0 4px 14px rgba(131, 24, 67, 0.25);
+      transition: all 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-start-pill:active {
+      background: var(--primary-maroon-hover);
+      transform: scale(0.98);
+    }
+
+    .quiz-category-badge {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: var(--soft-maroon-bg);
+      color: var(--primary-maroon);
+      font-size: 0.88rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .timer-badge {
+      background: var(--timer-yellow);
+      color: #000000;
+      padding: 8px 16px;
+      border-radius: 18px;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      border: 1.5px solid #FACC15;
+      transition: all 0.2s ease;
+    }
+
+    .timer-badge.flash {
+      background: var(--wrong) !important;
+      color: #FFFFFF !important;
+      border-color: var(--wrong) !important;
+      transform: scale(1.1);
+    }
+
+    .q-meta {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .options-grid {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin: 6px 0;
     }
-    .note-header {
+
+    .option-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.35;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.correct-glow {
+      background: var(--correct-bg) !important;
+      border-color: var(--correct) !important;
+      color: var(--correct) !important;
+      font-weight: 800;
+    }
+
+    .option-btn.wrong-glow {
+      background: var(--wrong-bg) !important;
+      border-color: var(--wrong) !important;
+      color: var(--wrong) !important;
+      font-weight: 700;
+    }
+
+    .result-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1.5px solid #BBF7D0;
+    }
+
+    .result-banner.incorrect {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1.5px solid #FECACA;
+    }
+
+    .result-banner.timeout {
+      background: var(--gold-light);
+      color: var(--accent-gold);
+      border: 1.5px solid #FDE68A;
+    }
+
+    .study-box {
+      background: #FDF9FA;
+      border-left: 5px solid var(--primary-maroon);
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .verse-badge {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-maroon);
+      background: var(--soft-maroon-bg);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bible-fact {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .game-study-tip {
+      background: #FFFDF7;
+      border: 1.5px solid #FEF08A;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #334155;
+      margin-top: 12px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .game-study-tip a {
+      color: #065F46;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .btn-star {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      color: var(--accent-gold);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .btn-next-action {
+      background: var(--primary-maroon);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-quit-study {
+      display: block;
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 700;
-      color: #000000;
       cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-      line-height: 1.35;
-    }
-    .note-header-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-    .note-body {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .note-textarea {
-      width: 100%;
-      min-height: 75px;
-      padding: 10px;
-      border: 1px solid var(--border-crisp);
-      border-radius: 8px;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      color: var(--text-main);
-      resize: vertical;
-      outline: none;
-      background: #FAFCFA;
-    }
-    .note-textarea:focus { border-color: var(--accent-sage); }
-    .note-save-btn {
-      align-self: flex-end;
-      background: var(--accent-gold);
-      color: #FFF;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 16px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* MEDITATION SECTION */
-    .meditation-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 18px 18px;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow-soft);
-      margin: 16px auto 10px auto;
-      max-width: 360px;
-      width: 100%;
+      margin-top: 14px;
+      transition: all 0.15s ease;
     }
 
-    .meditation-heading { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; line-height: 1.3; }
-    .meditation-timer-display { font-size: 1.9rem; font-family: var(--font-display); color: var(--accent-sage); font-weight: 700; line-height: 1; }
-    .timer-buttons-row { display: flex; gap: 8px; width: 100%; max-width: 280px; }
-    .meditation-btn { flex: 1; background: var(--accent-sage); color: #FFF; border: none; padding: 9px 12px; border-radius: 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-    .meditation-btn.paused { background: var(--accent-gold); }
-    .reset-btn { background: #DEE9E2; color: var(--text-muted); border: 1px solid var(--border-crisp); padding: 9px 12px; border-radius: 20px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: none; }
+    .btn-quit-study:hover {
+      background: #F8FAFC;
+      color: var(--wrong);
+    }
 
-    /* CUSTOM IN-APP CELEBRATION MODAL */
-    .celebration-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 300; justify-content: center; align-items: center; padding: 20px; }
-    .celebration-card { background: #FFFFFF; width: 100%; max-width: 340px; border-radius: 20px; padding: 24px 20px; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 14px; animation: celebrationPop 0.25s ease-out; }
-    @keyframes celebrationPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .celebration-icon { font-size: 2.8rem; line-height: 1; }
-    .celebration-title { font-size: 1.15rem; font-weight: 800; color: var(--accent-sage); letter-spacing: 0.05em; text-transform: uppercase; }
-    .celebration-text { font-size: 0.94rem; color: var(--text-muted); line-height: 1.4; }
-    .celebration-btn { background: linear-gradient(135deg, #35533D 0%, #466E51 100%); color: #FFF; border: none; padding: 10px 24px; border-radius: 20px; font-size: 0.9rem; font-weight: 700; cursor: pointer; margin-top: 4px; box-shadow: 0 4px 12px rgba(53, 83, 61, 0.25); }
+    .encouragement-card {
+      background: var(--soft-maroon-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 16px;
+    }
 
-    /* VIEWS */
-    .view-container { display: none; padding: 20px 18px; flex-direction: column; gap: 18px; }
-    .vibrant-banner { border-radius: 22px; padding: 18px 22px; text-align: center; margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .banner-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
-    .banner-subtitle { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
-    .banner-teal { background: linear-gradient(135deg, #42A69A 0%, #5CBFB4 100%); box-shadow: 0 6px 18px rgba(66, 166, 154, 0.22); }
-    .banner-ocean { background: linear-gradient(135deg, #3FAEC3 0%, #62CCE0 100%); box-shadow: 0 6px 18px rgba(63, 174, 195, 0.22); }
-    .banner-red { background: linear-gradient(135deg, #E07870 0%, #EE9188 100%); box-shadow: 0 6px 18px rgba(224, 120, 112, 0.22); }
+    .encouragement-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-maroon);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
 
-    .disclaimer-box { font-size: 0.88rem; color: #000000 !important; font-weight: 500; background: rgba(255, 255, 255, 0.85); border: 1px dashed var(--border-crisp); padding: 12px 14px; border-radius: 12px; text-align: center; line-height: 1.4; }
+    .encouragement-verse {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #475569;
+    }
 
-    .saved-list { display: flex; flex-direction: column; gap: 16px; }
-    .saved-item-card { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 8px; }
-    .saved-item-ref { font-size: 0.84rem; font-weight: 700; color: var(--accent-gold); }
-    .saved-item-verse { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; line-height: 1.32; }
-    .saved-item-note-preview { background: #F8F9F8; border-left: 3px solid var(--accent-sage); padding: 8px 12px; font-size: 0.86rem; color: var(--text-main); border-radius: 0 6px 6px 0; margin-top: 4px; }
-    .saved-item-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; border-top: 1px solid var(--border-subtle); padding-top: 8px; }
-    .btn-text { background: none; border: none; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
-    .btn-read { color: var(--accent-sage); }
-    .btn-delete { color: #A84242; }
-
-    .bookstore-section-title { font-size: 0.98rem; text-transform: uppercase; letter-spacing: 0.08em; color: #16281D; font-weight: 800; margin-top: 10px; margin-bottom: 2px; }
-    .book-card { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-soft); }
-    .book-card-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
-    .book-card-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.35; }
-    .book-btn { align-self: flex-start; background: var(--accent-sage); color: #FFF; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 8px 16px; border-radius: 16px; margin-top: 4px; }
-
-    .art-showcase-grid { display: flex; flex-direction: column; gap: 18px; margin-top: 2px; }
-    .art-item-card { background: var(--card-bg); border: 1px solid var(--border-crisp); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; }
-    .art-img { width: 100%; height: auto; max-height: 360px; object-fit: contain; background: #FFFFFF; display: block; border-bottom: 1px solid var(--border-subtle); }
-    .art-item-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .art-item-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
-    .art-item-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.35; }
-    .art-item-btn { align-self: flex-start; background: var(--accent-sage); color: #FFF; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 8px 16px; border-radius: 16px; margin-top: 4px; }
-    .art-btn-main { background: #E07870; color: #FFF; text-decoration: none; font-size: 0.96rem; font-weight: 700; padding: 14px 20px; border-radius: 25px; text-align: center; display: block; box-shadow: 0 4px 14px rgba(224, 120, 112, 0.28); }
-
-    /* SETTINGS MODAL */
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 200; justify-content: center; align-items: center; padding: 16px; }
-    .settings-modal-card { background: #FFFFFF; width: 100%; max-width: 400px; max-height: 90vh; border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; overflow: hidden; animation: modalSlide 0.2s ease-out; }
-    @keyframes modalSlide { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border-crisp); display: flex; justify-content: space-between; align-items: center; }
-    .modal-title { font-size: 1.15rem; font-weight: 800; color: #8B263E; }
-    .modal-close-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-muted); cursor: pointer; line-height: 1; padding: 2px 6px; }
-    .modal-body { padding: 16px 20px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-    .modal-section-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 800; margin-bottom: 2px; }
-
-    .modal-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0F4F2; text-decoration: none; color: var(--text-main); }
-    .modal-item-row.clickable { cursor: pointer; }
-    .modal-item-title { font-size: 0.95rem; font-weight: 700; }
-    .modal-item-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
-    .modal-item-icon { font-size: 1.1rem; color: var(--text-muted); margin-left: 10px; }
-
-    /* ABOUT APP CARD IN MODAL */
-    .about-app-card {
-      background: #FAFCFA;
-      border-left: 4px solid var(--accent-sage);
-      padding: 14px 16px;
-      border-radius: 0 10px 10px 0;
-      display: flex;
-      flex-direction: column;
+    .score-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-score-action {
+      background: #FFFFFF;
+      color: var(--primary-maroon);
+      border: 1.5px solid var(--primary-maroon);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .btn-score-action:active {
+      background: var(--soft-maroon-bg);
+    }
+
+    .btn-history-link {
+      display: block;
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--accent-gold);
+      border: 1.5px solid var(--accent-gold);
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-history-link:active {
+      background: var(--gold-light);
+    }
+
+    .pb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pb-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .pb-box label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      display: block;
       margin-bottom: 6px;
     }
-    .about-app-title { font-size: 1rem; font-weight: 800; color: var(--accent-sage); }
-    .about-app-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.42; }
-    .about-verse-quote { font-family: var(--font-sans); font-size: 0.9rem; color: var(--text-main); line-height: 1.4; margin-top: 10px; margin-bottom: 10px; }
 
-    /* SECRET REVIEW MODE */
-    .secret-box {
+    .pb-box span {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary-maroon);
+    }
+
+    .progress-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-maroon);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .progress-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-list li {
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .progress-list li.top-score {
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .featured-amazon-card {
+      background: #FFFDF7;
+      border: 1.5px solid #FEF08A;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .featured-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .featured-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .featured-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .btn-amazon-pill {
       display: inline-block;
-      width: 10px;
-      height: 10px;
-      background-color: #000000;
-      margin-left: 6px;
-      vertical-align: middle;
+      background: #065F46;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .art-header-pill {
+      background: #c72a59;
+      color: #FFFFFF;
+      padding: 16px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(199, 42, 89, 0.25);
+    }
+
+    .art-header-pill h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .art-header-pill p {
+      font-size: 0.82rem;
+      opacity: 0.95;
+    }
+
+    .art-intro-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0F172A;
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      padding: 0 10px;
+    }
+
+    .art-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .art-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .art-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .art-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .btn-etsy-pill {
+      display: inline-block;
+      background: #2A5A44;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(42, 90, 68, 0.2);
+    }
+
+    .btn-full-etsy-collection {
+      display: block;
+      width: 100%;
+      background: #c72a59;
+      color: #FFFFFF;
+      text-decoration: none;
+      text-align: center;
+      padding: 16px;
+      border-radius: 28px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(199, 42, 89, 0.3);
+    }
+
+    .saved-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .saved-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--wrong);
+      font-size: 0.82rem;
+      font-weight: 800;
       cursor: pointer;
-      border-radius: 1px;
-      opacity: 1.0;
-      transition: background-color 0.2s ease, opacity 0.2s ease;
-      flex-shrink: 0;
-    }
-    .secret-box.active {
-      background-color: #A0A0A0;
-      opacity: 0.35;
     }
 
-    /* OFFLINE MODAL ALERT */
-    .offline-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 400; justify-content: center; align-items: center; padding: 20px; }
-    .offline-modal-card { background: #FFFFFF; width: 100%; max-width: 320px; border-radius: 18px; padding: 22px 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; gap: 12px; }
+    .store-banner {
+      background: #168661;
+      color: #FFFFFF;
+      padding: 18px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(22, 134, 97, 0.2);
+    }
 
-    /* FLOATING ROUNDED FOOTER */
-    .bottom-nav {
+    .store-banner h3 {
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .store-banner p {
+      font-size: 0.88rem;
+      opacity: 0.95;
+    }
+
+    .section-category {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0F172A;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 16px 0 10px 0;
+    }
+
+    .book-item-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .book-item-card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .book-item-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer-box {
+      border: 1.5px dashed var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: #000000;
+      text-align: center;
+      line-height: 1.4;
+      margin-top: 14px;
+    }
+
+    .cross-promo-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .cross-promo-card p {
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .btn-cross-promo {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--primary-maroon);
+      border: 1.5px solid var(--primary-maroon);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .modal-overlay {
       position: fixed;
-      bottom: max(10px, env(safe-area-inset-bottom, 10px));
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 50;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 440px;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--primary-maroon);
+    }
+
+    .btn-close-modal {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 4px 8px;
+    }
+
+    .settings-section-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 16px 0 8px 0;
+    }
+
+    .settings-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1.5px solid #F1F5F9;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .settings-item span.link-arrow {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .settings-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .about-box {
+      background: #FDF9FA;
+      border-left: 4px solid var(--primary-maroon);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .offline-toast {
+      position: fixed;
+      bottom: 85px;
       left: 50%;
       transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .bottom-nav-wrapper {
+      position: fixed;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    nav.bottom-nav {
+      pointer-events: auto;
+      max-width: 420px;
       width: calc(100% - 24px);
-      max-width: 456px;
-      height: 66px;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--border-crisp);
-      border-radius: 24px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      height: 65px;
+      background: #FFFFFF;
+      border-radius: 32px;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 4px 6px;
-      z-index: 100;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+      border: 1.5px solid #CBD5E1;
+      padding: 0 8px;
     }
 
     .nav-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      justify-content: center;
       background: none;
       border: none;
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-family: var(--font-sans);
-      font-weight: 600;
+      color: #64748B;
       cursor: pointer;
-      flex: 1;
-      transition: opacity 0.2s, color 0.2s;
-      white-space: nowrap;
+      font-size: 0.72rem;
+      font-weight: 700;
+      gap: 4px;
+      width: 20%;
+      height: 100%;
+      transition: all 0.15s ease;
     }
 
-    .nav-item.current-screen { opacity: 0.3; pointer-events: none; cursor: default; }
-    .nav-item.active { color: var(--accent-sage); font-weight: 700; }
-    .nav-item.disabled-tab { opacity: 0.25 !important; pointer-events: none !important; cursor: not-allowed !important; }
-    .nav-icon { font-size: 1.22rem; line-height: 1.1; }
+    .nav-item .nav-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary-maroon);
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
 
-  <button class="nav-arrow nav-arrow-left" id="prevDayBtn" onclick="navigateDay(-1)" aria-label="Previous Day">‹</button>
-  <button class="nav-arrow nav-arrow-right" id="nextDayBtn" onclick="navigateDay(1)" aria-label="Next Day">›</button>
+  <header>
+    <div class="app-title">
+      <span>Bible Scripture Trivia (BST)</span>
+      <button class="btn-gear" onclick="openSettingsModal()" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
 
-  <div class="app-viewport" id="swipeArea">
-    
-    <header id="mainHeader">
-      <div class="header-top-bar">
-        <div id="topBadgeContainer">
-          <div class="top-badge-slot streak-mode" id="streakBadge" onclick="handleStreakBadgeTap()">
-            <span id="streakIcon">🔥</span>
-            <span id="streakCount">1 Day</span>
-          </div>
-          <button class="btn-return-badge" id="btnReturnSaved" style="display:none;" onclick="switchView('saved')">
-            ← Back to Saved
-          </button>
+  <main>
+    <div id="homeScreen" class="screen active">
+      <div class="card" style="text-align: center;">
+        <h2 class="home-hero-title">Word & Truth Challenge</h2>
+        <p class="home-hero-sub">10 scripture questions. 15 seconds per question.</p>
+      </div>
+
+      <div class="card">
+        <label class="section-label">Select Difficulty</label>
+        <div class="pill-group">
+          <button class="pill-btn selected" onclick="setDifficulty('easy', this)">Easy (100 pts)</button>
+          <button class="pill-btn" onclick="setDifficulty('medium', this)">Medium (200 pts)</button>
+          <button class="pill-btn" onclick="setDifficulty('hard', this)">Hard (300 pts)</button>
+          <button class="pill-btn" onclick="setDifficulty('random', this)">Random Mix</button>
         </div>
-        <button class="settings-btn" id="openSettingsBtn" onclick="openSettingsModal()" aria-label="Settings and Info">
-          <span style="font-size: 1.6rem;">⚙️</span>
-        </button>
       </div>
 
-      <div class="header-center-stack">
-        <div class="brand-title">SPEAK LIFE</div>
-        <div class="brand-subtitle" id="brandSub">Daily Words of Faith & Mind Renewal</div>
-        <div class="header-date" id="displayDate">Loading...</div>
+      <div class="home-study-tip">
+        📖 Suggested Study: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible</a> — Verse-by-verse notes & maps
+        <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.78rem;">
+          As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+        </div>
       </div>
-    </header>
 
-    <div class="saved-entry-indicator" id="savedEntryPill">
-      <div class="saved-entry-pill">⭐ SAVED ENTRY ⭐</div>
+      <button class="btn-start-pill" onclick="startGame()">START GAME (10 QUESTIONS)</button>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
-    <div class="toast-notification" id="toastNotification">✨ Note and page saved successfully!</div>
+    <div id="gameScreen" class="screen">
+      <div class="card">
+        <div id="categoryBanner" class="quiz-category-badge">EASY CHALLENGE (100 PTS EACH)</div>
 
-    <!-- CUSTOM IN-APP CELEBRATION MODAL -->
-    <div class="celebration-overlay" id="celebrationModal">
-      <div class="celebration-card">
-        <div class="celebration-icon" id="celebrationIcon">🎉</div>
-        <div class="celebration-title" id="celebrationTitle">Amazing Milestone!</div>
-        <div class="celebration-text" id="celebrationText">You have reached a new milestone of speaking life and renewing your mind! Keep walking in His grace.</div>
-        <button class="celebration-btn" onclick="closeCelebrationModal()">Continue</button>
+        <div class="question-header">
+          <div id="timerDisplay" class="timer-badge">15s</div>
+          <div class="q-meta">
+            <span id="qCounter">Q 1/10</span><br/>
+            <span id="scoreDisplay">Score: 0 of 1000</span>
+          </div>
+        </div>
+
+        <div id="qText" class="question-title">Loading Question...</div>
+
+        <div id="optionsContainer" class="options-grid"></div>
+
+        <div id="resultBanner" class="result-banner"></div>
+
+        <div id="studyBox" class="study-box">
+          <span id="verseRef" class="verse-badge">📖 Genesis 1:1</span>
+          <div id="bibleFact" class="bible-fact"></div>
+          
+          <div class="game-study-tip">
+            🔍 Deepen Your Study: Explore this chapter further in <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible on Amazon ↗</a>
+            <div class="disclaimer-box" style="margin-top: 8px; font-size: 0.76rem;">
+              As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button id="starBtn" class="btn-star" onclick="toggleSaveCurrentCard()">⭐ Save</button>
+            <button id="nextBtn" class="btn-next-action" onclick="nextQuestion()">Next Question ➔</button>
+          </div>
+          <button class="btn-quit-study" onclick="confirmQuit()">Quit - Go To Main Menu</button>
+        </div>
       </div>
     </div>
 
-    <!-- OFFLINE LINK MODAL ALERT -->
-    <div class="offline-modal-overlay" id="offlineModal" onclick="closeOfflineModal(event)">
-      <div class="offline-modal-card" onclick="event.stopPropagation()">
-        <div style="font-size: 1.8rem;">📡</div>
-        <div style="font-size: 1.05rem; font-weight: 800; color: var(--accent-sage);">You Are Currently Offline</div>
-        <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.4;">Please connect to the internet to view this online resource. Speak Life works completely offline for your daily devotions!</div>
-        <button class="celebration-btn" onclick="closeOfflineModal()">Got It</button>
+    <div id="gameOverScreen" class="screen">
+      <div class="card" style="text-align: center;">
+        <h2 style="color: var(--primary-maroon); font-size: 1.6rem;">Round Completed!</h2>
+        <p style="margin-top: 8px; font-size: 1.1rem;">Final Score: <strong id="finalScoreText" style="color: var(--accent-gold);">0</strong></p>
+
+        <div class="encouragement-card">
+          <div id="encouragementText" class="encouragement-text"></div>
+          <div id="encouragementVerse" class="encouragement-verse"></div>
+        </div>
+
+        <div id="pbBanner" style="display: none; margin-top: 14px; background: var(--gold-light); color: var(--accent-gold); padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.92rem;">🎉 New Personal Best!</div>
+
+        <div class="score-actions-row">
+          <button id="saveScoreBtn" class="btn-score-action" onclick="saveScorePage()">⭐ Save Page</button>
+          <button class="btn-score-action" onclick="shareScore()">📤 Share</button>
+        </div>
+
+        <button class="btn-history-link" onclick="showPersonalBestScreen()">📜 Score History</button>
+      </div>
+
+      <button class="btn-start-pill" onclick="startGame()">PLAY AGAIN (10 QUESTIONS)</button>
+    </div>
+
+    <div id="bestScoreScreen" class="screen">
+      <div class="card">
+        <label class="section-label">🏆 Personal Best Scores</label>
+        <div class="pb-grid">
+          <div class="pb-box"><label>Easy</label><span id="pbEasy">----</span></div>
+          <div class="pb-box"><label>Medium</label><span id="pbMedium">----</span></div>
+          <div class="pb-box"><label>Hard</label><span id="pbHard">----</span></div>
+          <div class="pb-box"><label>Random</label><span id="pbRandom">----</span></div>
+        </div>
+      </div>
+
+      <div class="featured-amazon-card">
+        <div class="featured-tag">📚 Suggested Study Resource</div>
+        <div id="featBookTitle" class="featured-title">The ESV Study Bible (Hardcover)</div>
+        <div id="featBookDesc" class="featured-desc">Comprehensive study notes and maps designed to help you understand Scripture in deep detail.</div>
+        <a id="featBookLink" href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
+        <div class="disclaimer-box" style="margin-top: 12px; font-size: 0.8rem; background: rgba(255, 255, 255, 0.7);">
+          As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="section-label">📜 Score History (Top 5 Scores)</label>
+
+        <div class="progress-card" style="margin-top: 12px;">
+          <div class="progress-card-title"><span>Easy Challenge</span><span>Max: 1000 pts</span></div>
+          <ul id="historyEasy" class="progress-list"></ul>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card-title"><span>Medium Challenge</span><span>Max: 2000 pts</span></div>
+          <ul id="historyMedium" class="progress-list"></ul>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card-title"><span>Hard Challenge</span><span>Max: 3000 pts</span></div>
+          <ul id="historyHard" class="progress-list"></ul>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card-title"><span>Random Mix</span><span>Dynamic Max</span></div>
+          <ul id="historyRandom" class="progress-list"></ul>
+        </div>
+      </div>
+
+      <div class="cross-promo-card">
+        <p>📖 Looking to strengthen your daily study with trusted Bibles and devotional books?</p>
+        <button class="btn-cross-promo" onclick="showBookstoreScreen()">📚 Explore Curated Bookstore</button>
       </div>
     </div>
 
-    <!-- MAIN DEVOTIONAL VIEW -->
-    <main id="dailyFeedView"></main>
+    <div id="savedScreen" class="screen">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <label class="section-label">📁 Saved Questions & Rounds</label>
+          <button onclick="clearSavedCards()" style="background:none; border:none; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; text-decoration: underline;">Clear All</button>
+        </div>
+        
+        <div class="home-study-tip" style="margin-top: 0; margin-bottom: 14px;">
+          ✍️ Recommended Devotional: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">Daily Faith & Prayer Gratitude Journal</a>
+          <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.78rem;">
+            As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+          </div>
+        </div>
 
-    <!-- SAVED LIBRARY VIEW -->
-    <section class="view-container" id="savedLibraryView">
-      <div class="vibrant-banner banner-teal">
-        <div class="banner-title">SAVED LIBRARY</div>
-        <div class="banner-subtitle">Your Personal Collection of Faith</div>
-      </div>
-      <div class="disclaimer-box">
-        Your favorites and personal notes are saved securely on this device. Clearing your browser data will clear this list. 
-        <br><br>
-        <em>Tip: To keep a permanent record of your favorite reflections, use the Share button below to email or text them to yourself.</em>
-      </div>
-
-      <!-- TOP UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
-      <div id="savedTopAffiliateBanner"></div>
-
-      <div class="saved-list" id="savedListContainer"></div>
-
-      <!-- BOTTOM UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
-      <div id="savedAffiliateBanner"></div>
-    </section>
-
-    <!-- BOOKSTORE VIEW -->
-    <section class="view-container" id="bookstoreView">
-      <div class="vibrant-banner banner-ocean">
-        <div class="banner-title">BOOKSTORE</div>
-        <div class="banner-subtitle">Curated Bibles & Resources To Strengthen Your Walk</div>
-      </div>
-      <div class="disclaimer-box">
-        As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
-      </div>
-      <div class="bookstore-section-title">Study Bibles</div>
-      <div class="book-card">
-        <div class="book-card-title">The ESV Study Bible (Hardcover)</div>
-        <div class="book-card-desc">Comprehensive study notes, maps, and commentary designed to help you understand Scripture in deep, accessible detail.</div>
-        <a href="https://www.amazon.com/s?k=ESV+Study+Bible" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
-      </div>
-      <div class="book-card">
-        <div class="book-card-title">The MacArthur Study Bible (NKJV)</div>
-        <div class="book-card-desc">Uncompromising verse-by-verse theological explanations from one of the most trusted pastors of our generation.</div>
-        <a href="https://www.amazon.com/s?k=MacArthur+Study+Bible+NKJV" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
-      </div>
-      <div class="bookstore-section-title">Prayer & Reflection</div>
-      <div class="book-card">
-        <div class="book-card-title">Daily Faith & Prayer Gratitude Journal</div>
-        <div class="book-card-desc">A guided space to record what God is speaking to your heart, track answers to prayer, and renew your thoughts daily.</div>
-        <a href="https://www.amazon.com/s?k=Christian+Prayer+Journal" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
-      </div>
-      <div class="bookstore-section-title">Additional Books</div>
-      <div class="book-card">
-        <div class="book-card-title">Mere Christianity — C.S. Lewis</div>
-        <div class="book-card-desc">The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.</div>
-        <a href="https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
-      </div>
-      <div class="bookstore-section-title">The Pursuit of God — A.W. Tozer</div>
-      <div class="book-card">
-        <div class="book-card-title">The Pursuit of God — A.W. Tozer</div>
-        <div class="book-card-desc">A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</div>
-        <a href="https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
+        <div id="savedCardsContainer"></div>
       </div>
 
-      <!-- BOTTOM UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
-      <div id="bookstoreAffiliateBanner"></div>
-    </section>
-
-    <!-- WALL ART VIEW -->
-    <section class="view-container" id="wallArtView">
-      <div class="vibrant-banner banner-red">
-        <div class="banner-title">INSPIRED FAITH PRINTS</div>
-        <div class="banner-subtitle">Scripture Art & Inspiring Decor For Your Home</div>
+      <div class="cross-promo-card">
+        <p>🖼️ Fill your prayer space or home with scripture declarations.</p>
+        <button class="btn-cross-promo" onclick="showWallArtScreen()">🖼️ Browse Scripture Wall Art</button>
       </div>
-      <p style="font-size:1.02rem; font-weight:700; color:#000000; text-align:center; line-height:1.4;">
+    </div>
+
+    <div id="bookstoreScreen" class="screen">
+      <div class="store-banner">
+        <h3>BOOKSTORE</h3>
+        <p>Curated Bibles & Resources To Strengthen Your Walk</p>
+      </div>
+
+      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
+        As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
+      </div>
+
+      <div class="section-category">Study Bibles</div>
+      <div class="book-item-card">
+        <h4>The ESV Study Bible (Hardcover)</h4>
+        <p>Comprehensive study notes, maps, and commentary designed to help you understand Scripture in deep, accessible detail.</p>
+        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
+      </div>
+      <div class="book-item-card">
+        <h4>The MacArthur Study Bible (NKJV)</h4>
+        <p>Uncompromising verse-by-verse theological explanations from one of the most trusted pastors of our generation.</p>
+        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
+      </div>
+
+      <div class="section-category">Prayer & Reflection</div>
+      <div class="book-item-card">
+        <h4>Daily Faith & Prayer Gratitude Journal</h4>
+        <p>A guided space to record what God is speaking to your heart, track answers to prayer, and renew your thoughts daily.</p>
+        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
+      </div>
+
+      <div class="section-category">Additional Books</div>
+      <div class="book-item-card">
+        <h4>Mere Christianity — C.S. Lewis</h4>
+        <p>The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.</p>
+        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
+      </div>
+      <div class="book-item-card">
+        <h4>The Pursuit of God — A.W. Tozer</h4>
+        <p>A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</p>
+        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
+      </div>
+
+      <div class="cross-promo-card">
+        <p>🖼️ Want to add scripture art to your living room or office?</p>
+        <button class="btn-cross-promo" onclick="showWallArtScreen()">🖼️ Explore Handcrafted Faith Prints</button>
+      </div>
+    </div>
+
+    <div id="wallArtScreen" class="screen">
+      <div class="art-header-pill">
+        <h3>INSPIRED FAITH PRINTS</h3>
+        <p>Scripture Art & Inspiring Decor For Your Home</p>
+      </div>
+
+      <p class="art-intro-text">
         Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
       </p>
-      <div class="disclaimer-box">
-        This link goes to an Etsy shop operated by the creator of the Speak Life app.
+
+      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
+        This link goes to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
       </div>
-      <div class="art-showcase-grid">
-        <div class="art-item-card">
-          <img src="./art1.jpg" alt="Be Of Good Cheer John 16:33 Art" class="art-img">
-          <div class="art-item-body">
-            <div class="art-item-title">Be Of Good Cheer — John 16:33</div>
-            <div class="art-item-desc">Floral geometric watercolor printable scripture decor declaring Christ's victory over the world.</div>
-            <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy ↗</a>
-          </div>
-        </div>
-        <div class="art-item-card">
-          <img src="./art2.jpg" alt="LOVE 1 Corinthians 13 Art" class="art-img">
-          <div class="art-item-body">
-            <div class="art-item-title">"LOVE" — 1 Corinthians 13:4-8</div>
-            <div class="art-item-desc">Serene botanical wall art print with the timeless scripture declaration that love never fails.</div>
-            <a href="https://www.etsy.com/listing/1378153574/download-print-hang-love-faith-based" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy ↗</a>
-          </div>
-        </div>
+
+      <div class="art-card">
+        <img src="art1.jpg?v=2" alt="Be Of Good Cheer Art" onerror="this.src='https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80';" />
+        <h4>Be Of Good Cheer — John 16:33</h4>
+        <p>Floral geometric watercolor printable scripture decor declaring Christ’s victory over the world.</p>
+        <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall" target="_blank" rel="noopener noreferrer" class="btn-etsy-pill" onclick="checkOnlineLink(event)">View on Etsy ↗</a>
       </div>
-      <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" onclick="handleExternalLink(event, this.href)" class="art-btn-main">
-        🛍️ Explore The Entire Wall Art Collection on Etsy ↗
-      </a>
 
-      <!-- BOTTOM UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
-      <div id="wallartAffiliateBanner"></div>
-    </section>
+      <div class="art-card">
+        <img src="art2.jpg?v=2" alt="LOVE Botanical Art" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80';" />
+        <h4>"LOVE" — 1 Corinthians 13:4–8</h4>
+        <p>Serene botanical wall art print with the timeless scripture declaration that love never fails.</p>
+        <a href="https://www.etsy.com/listing/1378153574/download-print-hang-love-faith-based" target="_blank" rel="noopener noreferrer" class="btn-etsy-pill" onclick="checkOnlineLink(event)">View on Etsy ↗</a>
+      </div>
 
-    <!-- SETTINGS & INFO MODAL -->
-    <div class="modal-overlay" id="settingsModal" onclick="closeSettingsModal(event)">
-      <div class="settings-modal-card" onclick="event.stopPropagation()">
-        <div class="modal-header">
-          <div class="modal-title">Settings & Info</div>
-          <button class="modal-close-btn" onclick="closeSettingsModal()">✕</button>
-        </div>
-        <div class="modal-body">
-          <div class="modal-section-label">About The App</div>
-          
-          <div class="about-app-card">
-            <div class="about-app-title">Speak Life</div>
-            <div class="about-app-desc">
-              A quiet, reverent spiritual companion designed to help you build a daily habit of mind renewal and anchor your heart in God's Word. This app works completely without internet access, allowing you to dwell in Scripture anywhere, anytime.
-            </div>
-            
-            <div class="about-app-desc">
-              Pure truth, zero clutter—no social feeds, no noise, and no intrusive ads. Just peaceful, uplifting biblical truth ready whenever you have a few moments to pause.
-            </div>
+      <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn-full-etsy-collection" onclick="checkOnlineLink(event)">🛍️ Explore The Entire Wall Art Collection on Etsy ↗</a>
 
-            <div style="height: 6px;"></div>
-
-            <div class="about-verse-quote">
-              “The thief does not come except to steal, and to kill, and to destroy. I have come that they may have life, and have it more abundantly.” — John 10:10
-            </div>
-
-            <div style="height: 6px;"></div>
-
-            <div class="about-verse-quote">
-              “Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure... think about such things.” — Philippians 4:8
-            </div>
-          </div>
-
-          <div class="modal-section-label" style="margin-top:6px;">App Settings</div>
-          
-          <div class="modal-item-row" style="cursor:default;">
-            <div class="modal-item-title">Rate the App ★★★★★</div>
-          </div>
-
-          <div class="modal-item-row clickable" onclick="clearSavedDataConfirm()">
-            <div>
-              <div class="modal-item-title" style="color:#C24138;">Clear Saved Data / App Reset</div>
-              <div class="modal-item-desc">Resets streaks, visits, favorites, amens, & notes.</div>
-            </div>
-            <div class="modal-item-icon">🗑</div>
-          </div>
-
-          <div class="modal-section-label" style="margin-top:10px;">Policies & Disclosures</div>
-
-          <div class="modal-item-row" style="cursor:default;">
-            <div class="modal-item-title">Privacy Policy</div>
-          </div>
-
-          <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
-            <div class="modal-item-title">Affiliate & Shop Disclosures</div>
-            <div class="modal-item-desc">
-              Speak Life participates in affiliate partner programs with Amazon and Etsy, earning a small commission on qualifying purchases at no extra cost to you.
-            </div>
-          </div>
-
-          <!-- Copyright Notice & Secret Review Mode -->
-          <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
-            <div class="modal-item-title">Copyright Notice</div>
-            <div class="modal-item-desc" style="display:flex; justify-content:space-between; align-items:flex-end;">
-              <span>
-                © 2026 Speak Life. All Scripture quotations are used for educational and devotional purposes.
-                <span id="reviewModeSecretBox" class="secret-box" onclick="toggleReviewMode(event)" title=""></span>
-              </span>
-            </div>
-          </div>
-
-          <div class="modal-section-label" style="margin-top:10px;">Feedback & Contact</div>
-
-          <div class="modal-item-row" style="cursor:default;">
-            <div class="modal-item-title">Send Feedback / Bug Report</div>
-          </div>
-
-          <div class="modal-item-row" style="cursor:default;">
-            <div class="modal-item-title">Support Email</div>
-          </div>
-        </div>
+      <div class="cross-promo-card">
+        <p>📚 Looking for trusted Study Bibles and reflection journals to deepen your walk?</p>
+        <button class="btn-cross-promo" onclick="showBookstoreScreen()">📚 Visit The BST Bookstore</button>
       </div>
     </div>
+  </main>
 
-    <!-- FLOATING ROUNDED FOOTER -->
-    <nav class="bottom-nav">
-      <button class="nav-item active" id="tabToday" onclick="switchView('today')">
+  <div id="settingsModal" class="modal-overlay" onclick="outsideCloseSettings(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Settings & Info</div>
+        <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="settings-section-title">About the App</div>
+      <div class="about-box">
+        <strong>Bible Scripture Trivia (BST)</strong> is an uplifting, engaging way to discover, learn, and grow in the Word of God. We believe studying the Bible should never feel dry, boring, or intimidating—it should be an exciting journey of discovery that sparks curiosity and deepens your faith.<br/><br/>
+        • <strong>Learn & Memorize:</strong> Designed to teach and educate believers of all ages, helping you hide God’s timeless truth in your heart through quick, active recall.<br/>
+        • <strong>The Scripture Standard:</strong> Every single question connects directly to primary chapter-and-verse proof text, turning every quiz round into a genuine mini-Bible study.<br/>
+        • <strong>Pure Truth, Zero Clutter:</strong> No trick questions, no tedious filler, and no intrusive ads—just life-giving Scripture across all 66 books of the Bible, ready whenever and wherever you have a few minutes.<br/><br/>
+        <em>“All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness, so that the servant of God may be thoroughly equipped for every good work.” — 2 Timothy 3:16–17</em><br/><br/>
+        <em>“Your word is a lamp for my feet, a light on my path.” — Psalm 119:105</em>
+      </div>
+
+      <div class="settings-section-title">App Settings</div>
+      <a href="#" class="settings-item" onclick="openStorePlaceholder(event)">
+        <span>Rate the App ★★★★★</span>
+        <span class="link-arrow">↗</span>
+      </a>
+      <div class="settings-item">
+        <span>Daily Reminders</span>
+        <input type="checkbox" id="dailyReminderToggle" onchange="toggleReminder(this)" style="width: 20px; height: 20px; accent-color: var(--primary-maroon); cursor: pointer;" />
+      </div>
+      <div class="settings-desc">Receive gentle daily reminders to spend time in God's Word.</div>
+      <a href="#" class="settings-item" onclick="clearAllAppData(event)" style="color: var(--wrong);">
+        <span>Clear Saved Local Data</span>
+        <span class="link-arrow">🗑️</span>
+      </a>
+      <div class="settings-desc">Resets personal bests, score history, and saved bookmarks.</div>
+
+      <div class="settings-section-title">Policies & Disclosures</div>
+      <a href="https://your-privacy-policy-link-here" target="_blank" rel="noopener noreferrer" class="settings-item" onclick="checkOnlineLink(event)">
+        <span>Privacy Policy</span>
+        <span class="link-arrow">↗</span>
+      </a>
+      <div class="settings-item" style="cursor: default; border-bottom: none;">
+        <span>Affiliate & Shop Disclosures</span>
+      </div>
+      <div class="settings-desc">Bible Scripture Trivia participates in affiliate partner programs with Amazon and Etsy, earning a small commission on qualifying purchases at no extra cost to you.</div>
+      <div class="settings-item" style="cursor: default; border-bottom: none;">
+        <span>Copyright Notice</span>
+      </div>
+      <div class="settings-desc">© 2026 Bible Scripture Trivia (BST). All Scripture quotations are used for educational and devotional purposes.</div>
+
+      <div class="settings-section-title">Feedback & Contact</div>
+      <a href="https://forms.gle/your-google-form-here" target="_blank" rel="noopener noreferrer" class="settings-item" onclick="checkOnlineLink(event)">
+        <span>Send Feedback / Bug Report</span>
+        <span class="link-arrow">↗</span>
+      </a>
+      <a href="mailto:support@yourdomain.com" class="settings-item">
+        <span>Support Email</span>
+        <span class="link-arrow">✉️</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="offlineToast" class="offline-toast">You are offline. Connect to the internet to view external links.</div>
+
+  <div class="bottom-nav-wrapper">
+    <nav id="bottomNav" class="bottom-nav">
+      <button id="navGame" class="nav-item active" onclick="showHomeScreen()">
         <span class="nav-icon">📖</span>
-        <span>Devotional</span>
+        <span>Trivia</span>
       </button>
-      <button class="nav-item" id="tabBookmark" onclick="toggleSaveCurrentDay()">
-        <span class="nav-icon" id="bookmarkIcon">🔖</span>
-        <span id="bookmarkText">Save</span>
+      <button id="navBest" class="nav-item" onclick="showPersonalBestScreen()">
+        <span class="nav-icon">🏆</span>
+        <span>Score History</span>
       </button>
-      <button class="nav-item" id="tabLibrary" onclick="switchView('saved')">
-        <span class="nav-icon">📂</span>
-        <span>Favorites</span>
+      <button id="navSaved" class="nav-item" onclick="showSavedScreen()">
+        <span class="nav-icon">📁</span>
+        <span>Saved Pages</span>
       </button>
-      <button class="nav-item" id="tabBookstore" onclick="switchView('bookstore')">
+      <button id="navBookstore" class="nav-item" onclick="showBookstoreScreen()">
         <span class="nav-icon">📚</span>
         <span>Bookstore</span>
       </button>
-      <button class="nav-item" id="tabArt" onclick="switchView('wallart')">
+      <button id="navWallArt" class="nav-item" onclick="showWallArtScreen()">
         <span class="nav-icon">🖼️</span>
         <span>Wall Art</span>
       </button>
-      <button class="nav-item" id="tabShare" onclick="shareEntry()">
-        <span class="nav-icon">📤</span>
-        <span>Share</span>
-      </button>
     </nav>
-
   </div>
 
-  <script>
-    const DAY_THEME_COLORS = [
-      "#F8F1E2", "#E4F2E9", "#E2EEF7", "#E5EFE2", "#F8EFE0", "#F1E6F1", "#EAEAEA"
-    ];
-    const COLOR_BOOKSTORE = "#F4E8D1";
-    const COLOR_WALL_ART = "#ECEFEF";
+  <script src="questions.js"></script>
 
-    let activeView = 'today';
-    let reviewModeActive = localStorage.getItem('speakLife_reviewMode') === 'true';
-
-    // ROTATING BIBLICAL RESOURCES
-    const ROTATING_RESOURCES = [
-      {
-        tag: "📖 Suggested Study",
-        title: "The ESV Study Bible (Hardcover)",
-        link: "https://www.amazon.com/s?k=ESV+Study+Bible"
-      },
-      {
-        tag: "✍️ Suggested Prayer Journal",
-        title: "Daily Faith & Gratitude Prayer Journal",
-        link: "https://www.amazon.com/s?k=Christian+Prayer+Journal"
-      },
-      {
-        tag: "📚 Recommended Christian Classic",
-        title: "Mere Christianity — C.S. Lewis",
-        link: "https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis"
-      },
-      {
-        tag: "📖 Suggested Commentary",
-        title: "The MacArthur Study Bible (NKJV)",
-        link: "https://www.amazon.com/s?k=MacArthur+Study+Bible+NKJV"
-      },
-      {
-        tag: "🌿 Spiritual Grounding",
-        title: "The Pursuit of God — A.W. Tozer",
-        link: "https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer"
-      }
-    ];
-
-    function getUniqueResource(offset = 0) {
-      const now = new Date();
-      const startOfYear = new Date(now.getFullYear(), 0, 1);
-      const weekNumber = Math.floor(((now - startOfYear) / 86400000 + startOfYear.getDay()) / 7);
-      return ROTATING_RESOURCES[(weekNumber + offset) % ROTATING_RESOURCES.length];
-    }
-
-    function handleExternalLink(event, url) {
-      if (!navigator.onLine) {
-        event.preventDefault();
-        const modal = document.getElementById('offlineModal');
-        if (modal) modal.style.display = 'flex';
-      }
-    }
-
-    function closeOfflineModal(e) {
-      if (!e || e.target.id === 'offlineModal' || e.target.classList.contains('celebration-btn')) {
-        const modal = document.getElementById('offlineModal');
-        if (modal) modal.style.display = 'none';
-      }
-    }
-
-    function renderUnobtrusiveAffiliateBanners() {
-      const topRes = getUniqueResource(1);
-      const topBannerHTML = `
-        <div class="unobtrusive-affiliate-card">
-          <div class="affiliate-tag">${topRes.tag}</div>
-          <div class="affiliate-row">
-            <div class="affiliate-title">${topRes.title}</div>
-            <a href="${topRes.link}" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
-          </div>
-          <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
-        </div>
-      `;
-
-      const savedTop = document.getElementById('savedTopAffiliateBanner');
-      if (savedTop) savedTop.innerHTML = topBannerHTML;
-      const pastTop = document.getElementById('pastTopAffiliateBanner');
-      if (pastTop) pastTop.innerHTML = topBannerHTML;
-
-      ['savedAffiliateBanner', 'bookstoreAffiliateBanner', 'wallartAffiliateBanner', 'pastBottomAffiliateBanner'].forEach((id, idx) => {
-        const el = document.getElementById(id);
-        if (el) {
-          const bottomRes = getUniqueResource(idx + 3);
-          el.innerHTML = `
-            <div class="unobtrusive-affiliate-card">
-              <div class="affiliate-tag">${bottomRes.tag}</div>
-              <div class="affiliate-row">
-                <div class="affiliate-title">${bottomRes.title}</div>
-                <a href="${bottomRes.link}" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
-              </div>
-              <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
-            </div>
-          `;
-        }
-      });
-    }
-
-    let DEVOTIONS = [];
-    let currentDayIndex = 0;
-    let baseTodayIndex = 0;
-    let isReadingSavedEntry = false;
-
-    function getTodayActiveIndex(totalCount) {
-      if (!totalCount) return 0;
-      
-      const now = new Date();
-      const epochDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / (1000 * 60 * 60 * 24));
-
-      const p1Index = DEVOTIONS.findIndex(d => d.id === 'day-p1');
-      const startBase = p1Index > -1 ? p1Index : 8;
-
-      const availableRange = totalCount - startBase;
-      if (availableRange <= 0) return startBase;
-
-      return startBase + (epochDay % availableRange);
-    }
-
-    async function loadDevotions() {
-      try {
-        const res = await fetch('./devotions.json?v=' + Date.now());
-        if (!res.ok) throw new Error(`File issue (Status ${res.status}): devotions.json could not be loaded.`);
-        
-        DEVOTIONS = await res.json();
-        
-        baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
-        currentDayIndex = baseTodayIndex;
-
-        renderUnobtrusiveAffiliateBanners();
-        switchView('today');
-      } catch (err) {
-        document.getElementById('dailyFeedView').innerHTML = `
-          <div class="disclaimer-box" style="margin-top:20px; border:2px solid #C24138; padding:16px;">
-            ⚠️ <strong>Exact Error:</strong><br><br>
-            <span style="color:#C24138; font-weight:800; font-size:1rem;">${err.message}</span>
-          </div>
-        `;
-      }
-    }
-
-    /* STREAK & ACCUMULATING MILESTONE ENGINE */
-    function updateAndGetStreak() {
-      const now = new Date();
-      const localDateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-      
-      let streak = parseInt(localStorage.getItem('speakLife_testStreak') || localStorage.getItem('speakLife_streak') || '0', 10);
-      let lastVisit = localStorage.getItem('speakLife_lastVisit');
-
-      if (!localStorage.getItem('speakLife_testStreak')) {
-        if (!lastVisit) {
-          streak = 1;
-          localStorage.setItem('speakLife_streak', streak);
-          localStorage.setItem('speakLife_lastVisit', localDateKey);
-        } else if (lastVisit !== localDateKey) {
-          const lastParts = lastVisit.split('-').map(Number);
-          const lastDate = new Date(lastParts[0], lastParts[1] - 1, lastParts[2]);
-          const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          
-          const diffDays = Math.round((currentDate - lastDate) / (1000 * 60 * 60 * 24));
-
-          if (diffDays === 1) streak += 1;
-          else if (diffDays > 1) streak = 1;
-
-          localStorage.setItem('speakLife_streak', streak);
-          localStorage.setItem('speakLife_lastVisit', localDateKey);
-        }
-      }
-      return streak;
-    }
-
-    function getAccumulatedMilestoneBadges(streak) {
-      let icons = ['🔥'];
-      if (streak >= 7)   icons.push('⭐');
-      if (streak >= 30)  icons.push('🎈');
-      if (streak >= 60)  icons.push('🎉');
-      if (streak >= 90)  icons.push('🥳');
-      if (streak >= 180) icons.push('⚡');
-      if (streak >= 270) icons.push('👑');
-      if (streak >= 365) icons.push('🏆');
-
-      return {
-        iconStr: icons.join(' '),
-        textStr: `${streak} Day${streak === 1 ? '' : 's'}`
-      };
-    }
-
-    let streakTapCount = 0;
-    let streakTapTimer = null;
-    function handleStreakBadgeTap() {
-      streakTapCount++;
-      clearTimeout(streakTapTimer);
-      streakTapTimer = setTimeout(() => { streakTapCount = 0; }, 1000);
-
-      if (streakTapCount >= 3) {
-        streakTapCount = 0;
-        const input = prompt("DEVELOPER TEST: Enter streak day number to test accumulated icons (7, 30, 60, 90, 180, 270, 365):", "1");
-        if (input !== null) {
-          const testDay = parseInt(input, 10);
-          if (!isNaN(testDay) && testDay > 0) {
-            localStorage.setItem('speakLife_testStreak', testDay);
-            checkAndTriggerMilestoneCelebration(testDay, true);
-            refreshOnWake();
-          }
-        }
-      }
-    }
-
-    function checkAndTriggerMilestoneCelebration(streak, force = false) {
-      const milestones = [7, 30, 60, 90, 180, 270, 365];
-      if (milestones.includes(streak)) {
-        const lastCelebrated = localStorage.getItem('speakLife_lastCelebratedMilestone');
-        if (force || lastCelebrated != streak) {
-          localStorage.setItem('speakLife_lastCelebratedMilestone', streak);
-          launchBalloons();
-          showCelebrationModal(getMilestoneEmoji(streak), `Milestone Reached: ${streak} Days!`, `Amazing job! You have reached ${streak} Days of speaking life and renewing your mind. Keep walking in His grace.`);
-        }
-      }
-    }
-
-    function getMilestoneEmoji(streak) {
-      if (streak >= 365) return '🏆';
-      if (streak >= 270) return '👑';
-      if (streak >= 180) return '⚡';
-      if (streak >= 90)  return '🥳';
-      if (streak >= 60)  return '🎉';
-      if (streak >= 30)  return '🎈';
-      if (streak >= 7)   return '⭐';
-      return '🎉';
-    }
-
-    function showCelebrationModal(icon, title, text) {
-      const modal = document.getElementById('celebrationModal');
-      document.getElementById('celebrationIcon').innerText = icon;
-      document.getElementById('celebrationTitle').innerText = title;
-      document.getElementById('celebrationText').innerText = text;
-      if (modal) modal.style.display = 'flex';
-    }
-
-    function closeCelebrationModal() {
-      const modal = document.getElementById('celebrationModal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    function launchBalloons() {
-      const count = 35;
-      for (let i = 0; i < count; i++) {
-        createBalloonParticle();
-      }
-    }
-
-    function createBalloonParticle() {
-      const particle = document.createElement('div');
-      particle.style.position = 'fixed';
-      particle.style.width = '14px';
-      particle.style.height = '18px';
-      particle.style.backgroundColor = ['#E07870', '#3FAEC3', '#B48A28', '#35533D', '#42A69A', '#D99B26'][Math.floor(Math.random() * 6)];
-      particle.style.bottom = '-20px';
-      particle.style.left = (Math.random() * 100) + 'vw';
-      particle.style.borderRadius = '50% 50% 50% 50%';
-      particle.style.zIndex = '9999';
-      particle.style.pointerEvents = 'none';
-      document.body.appendChild(particle);
-
-      const speed = Math.random() * 3 + 2;
-      const drift = (Math.random() - 0.5) * 2;
-      let posY = window.innerHeight + 20;
-      let posX = parseFloat(particle.style.left);
-
-      const animation = setInterval(() => {
-        posY -= speed;
-        posX += drift;
-        particle.style.bottom = (window.innerHeight - posY) + 'px';
-        particle.style.left = posX + 'vw';
-
-        if (posY < -30) {
-          clearInterval(animation);
-          particle.remove();
-        }
-      }, 20);
-    }
-
-    function refreshOnWake() {
-      const streak = updateAndGetStreak();
-      const badgeInfo = getAccumulatedMilestoneBadges(streak);
-      const iconEl = document.getElementById('streakIcon');
-      const countEl = document.getElementById('streakCount');
-      if (iconEl && countEl) {
-        iconEl.innerText = badgeInfo.iconStr;
-        countEl.innerText = badgeInfo.textStr;
-      }
-      checkAndTriggerMilestoneCelebration(streak);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') refreshOnWake();
-    });
-    window.addEventListener('focus', refreshOnWake);
-
-    setInterval(() => {
-      const now = new Date();
-      if (now.getHours() === 0 && now.getMinutes() === 0 && now.getSeconds() < 35) {
-        refreshOnWake();
-      }
-    }, 30000);
-
-    function renderCurrentDay() {
-      if (!DEVOTIONS || DEVOTIONS.length === 0) return;
-
-      const day = DEVOTIONS[currentDayIndex];
-      const container = document.getElementById('dailyFeedView');
-      const dateDisplay = document.getElementById('displayDate');
-      const streakBadge = document.getElementById('streakBadge');
-      const btnReturnSaved = document.getElementById('btnReturnSaved');
-      const savedEntryPill = document.getElementById('savedEntryPill');
-
-      const relativeOffset = currentDayIndex - baseTodayIndex;
-
-      const targetDate = new Date();
-      targetDate.setDate(targetDate.getDate() + relativeOffset);
-      const dateOptions = { weekday: 'long', month: 'short', day: 'numeric' };
-      const formattedDate = targetDate.toLocaleDateString('en-US', dateOptions);
-
-      if (relativeOffset === 0) {
-        dateDisplay.innerText = `Today • ${formattedDate}`;
-      } else if (relativeOffset === 1) {
-        dateDisplay.innerText = `Tomorrow • ${formattedDate}`;
-      } else {
-        dateDisplay.innerText = formattedDate;
-      }
-
-      if (isReadingSavedEntry) {
-        streakBadge.style.display = 'none';
-        btnReturnSaved.style.display = 'inline-flex';
-        savedEntryPill.style.display = 'flex';
-      } else {
-        btnReturnSaved.style.display = 'none';
-        savedEntryPill.style.display = 'none';
-        if (relativeOffset === 0) {
-          streakBadge.style.display = 'inline-flex';
-          const streak = updateAndGetStreak();
-          const badgeInfo = getAccumulatedMilestoneBadges(streak);
-          document.getElementById('streakIcon').innerText = badgeInfo.iconStr;
-          document.getElementById('streakCount').innerText = badgeInfo.textStr;
-        } else {
-          streakBadge.style.display = 'none';
-        }
-      }
-
-      const dayOfWeek = targetDate.getDay(); 
-      document.body.style.backgroundColor = DAY_THEME_COLORS[dayOfWeek];
-
-      document.getElementById('prevDayBtn').classList.toggle('disabled', currentDayIndex === 0);
-      
-      const isAtEnd = reviewModeActive 
-        ? (currentDayIndex === DEVOTIONS.length - 1)
-        : (relativeOffset >= 1 || currentDayIndex === DEVOTIONS.length - 1);
-      
-      document.getElementById('nextDayBtn').classList.toggle('disabled', isAtEnd);
-
-      updateBookmarkBtnState();
-
-      let displayQuote = day.quote;
-      let displayAuthor = day.author;
-
-      if (day.ref && day.ref.includes("1 Peter 5:7")) {
-        displayQuote = "“Anxiety does not empty tomorrow of its sorrows, but only empties today of its strength.”";
-        displayAuthor = "Charles Spurgeon";
-      }
-      else if (displayQuote && displayQuote.includes("Plant the seed of life")) {
-        displayQuote = "“Look around and be distressed. Look within and be depressed. Look at Jesus and be at rest.”";
-        displayAuthor = "Corrie ten Boom";
-      }
-
-      const isFutureDay = relativeOffset > 0;
-      const shouldLock = isFutureDay && !reviewModeActive;
-
-      if (shouldLock) {
-        container.innerHTML = `
-          <section class="content-card verse-card">
-            <div class="verse-label">Tomorrow's Living Word Preview</div>
-            <div class="verse-text">${day.verse}</div>
-            <div class="verse-ref">${day.ref}</div>
-          </section>
-
-          <div class="disclaimer-box" style="border:1.5px dashed var(--accent-gold); padding:16px;">
-            🔒 Tomorrow's full Encouraging Word, Quote Of The Day, and 60-second silent Meditation will unlock tomorrow morning. Rest in today's truth!
-          </div>
-
-          <section class="encouragement-card" style="filter:blur(5px); opacity:0.4; user-select:none;">
-            <p>It is an individual race (<span class='scripture-citation'>Galatians 6:4</span>). It has nothing to do with what your neighbor is doing...</p>
-            <div class="quote-box">
-              <div class="quote-text">${displayQuote}</div>
-              <div class="quote-author">— ${displayAuthor}</div>
-            </div>
-          </section>
-        `;
-      } else {
-        let topCardHTML = '';
-
-        if (relativeOffset === 0 && !isReadingSavedEntry) {
-          topCardHTML = `
-            <section class="instruction-card">
-              <div class="instruction-header">The 3-Minute Daily Routine</div>
-              <div class="instruction-subtext">
-                Jesus came so that you can have life and have it more abundantly 
-                <span class="instruction-citation">(John 10:10)</span>. 
-                Build the daily habit of renewing your mind:
-              </div>
-              <div class="routine-steps">
-                <div class="step-item">
-                  <div class="step-num">1</div>
-                  <div class="step-text"><strong>RECEIVE (1 Min 30 Sec):</strong> Read Today's Encouraging Word with an open heart.</div>
-                </div>
-                <div class="step-item">
-                  <div class="step-num">2</div>
-                  <div class="step-text"><strong>RELAX (30 Sec):</strong> Take a couple of deep breaths and quiet your mind before the Lord.</div>
-                </div>
-                <div class="step-item">
-                  <div class="step-num">3</div>
-                  <div class="step-text"><strong>REFLECT (1 Min):</strong> Think silently on what you read using the timer below.</div>
-                </div>
-              </div>
-            </section>
-          `;
-        } else if (relativeOffset < 0 || isReadingSavedEntry) {
-          const pastTopRes = getUniqueResource(Math.abs(relativeOffset) + 1);
-          topCardHTML = `
-            <div class="unobtrusive-affiliate-card">
-              <div class="affiliate-tag">${pastTopRes.tag}</div>
-              <div class="affiliate-row">
-                <div class="affiliate-title">${pastTopRes.title}</div>
-                <a href="${pastTopRes.link}" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
-              </div>
-              <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
-            </div>
-          `;
-        } else {
-          topCardHTML = '';
-        }
-
-        const amenKey = `speakLife_amen_${day.id}`;
-        const hasAmen = localStorage.getItem(amenKey) === 'true';
-
-        const savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
-        const existingNote = savedNotes[day.id] || '';
-        const hasNote = existingNote.trim().length > 0;
-
-        const pastBottomRes = getUniqueResource(Math.abs(relativeOffset) + 5);
-        const pastBottomBannerHTML = (relativeOffset < 0 || isReadingSavedEntry) ? `
-          <div class="unobtrusive-affiliate-card">
-            <div class="affiliate-tag">${pastBottomRes.tag}</div>
-            <div class="affiliate-row">
-              <div class="affiliate-title">${pastBottomRes.title}</div>
-              <a href="${pastBottomRes.link}" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
-            </div>
-            <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
-          </div>
-        ` : '';
-
-        container.innerHTML = `
-          ${topCardHTML}
-
-          <section class="content-card verse-card">
-            <div class="verse-label">Today's Living Word Encouragement</div>
-            <div class="verse-text">${day.verse}</div>
-            <div class="verse-ref">${day.ref}</div>
-          </section>
-
-          <section class="encouragement-card">
-            <p>${day.p1}</p>
-            <p>${day.p2}</p>
-            <p>${day.p3}</p>
-            
-            <div class="quote-box">
-              <div class="quote-text">${displayQuote}</div>
-              ${displayAuthor ? `<div class="quote-author">— ${displayAuthor}</div>` : ''}
-            </div>
-          </section>
-
-          <!-- COLLAPSIBLE NOTE CARD -->
-          <div class="note-card">
-            <div class="note-header" onclick="toggleNoteBox()">
-              <div class="note-header-line">
-                <span>${hasNote ? '⭐ ' : ''}Click To Add A Note</span>
-                <span style="font-size:0.75rem;">▾</span>
-              </div>
-              <div style="font-weight:400; color:var(--text-muted); margin-top:2px;">What is His still small voice saying to you today?</div>
-            </div>
-            <div class="note-body" id="noteBody">
-              <textarea class="note-textarea" id="noteInput" placeholder="Type your personal reflection or prayer here...">${existingNote}</textarea>
-              <button class="note-save-btn" onclick="savePersonalNote('${day.id}')">Save Note And Page</button>
-            </div>
-          </div>
-
-          <section class="meditation-section">
-            <div class="meditation-heading">
-              60 Seconds of Silent Reflective Meditation<br>on Today's Scripture
-            </div>
-            <div class="meditation-timer-display" id="timerDisplay">1:00</div>
-            
-            <div class="timer-buttons-row">
-              <button class="meditation-btn" id="meditationBtn" onclick="toggleTimer()">
-                Start Meditation
-              </button>
-              <button class="reset-btn" id="resetBtn" onclick="resetTimer()">
-                Reset
-              </button>
-            </div>
-          </section>
-
-          <!-- AMEN BUTTON -->
-          <div class="amen-container">
-            <button class="amen-btn ${hasAmen ? 'received' : ''}" id="amenBtn" onclick="triggerAmen('${day.id}')">
-              ${hasAmen ? '✨ Received & Anchored' : '🙏 Amen (I Received This)'}
-            </button>
-          </div>
-
-          ${pastBottomBannerHTML}
-        `;
-        resetTimer();
-      }
-    }
-
-    function toggleNoteBox() {
-      const body = document.getElementById('noteBody');
-      if (body) {
-        body.style.display = body.style.display === 'flex' ? 'none' : 'flex';
-      }
-    }
-
-    function savePersonalNote(dayId) {
-      const input = document.getElementById('noteInput');
-      if (!input) return;
-      const noteText = input.value.trim();
-
-      let savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
-      if (noteText) {
-        savedNotes[dayId] = noteText;
-      } else {
-        delete savedNotes[dayId];
-      }
-      localStorage.setItem('speakLife_savedNotes', JSON.stringify(savedNotes));
-
-      let savedItems = getSavedItems();
-      const existingIndex = savedItems.findIndex(i => i.id === dayId);
-      const targetDay = DEVOTIONS.find(d => d.id === dayId);
-
-      if (targetDay) {
-        const relativeOffset = currentDayIndex - baseTodayIndex;
-        if (existingIndex > -1) {
-          savedItems[existingIndex].note = noteText;
-        } else {
-          savedItems.push({
-            id: targetDay.id,
-            verse: targetDay.verse,
-            ref: targetDay.ref,
-            quote: targetDay.quote,
-            author: targetDay.author,
-            dayOffset: relativeOffset,
-            note: noteText
-          });
-        }
-        localStorage.setItem('speakLife_savedItems', JSON.stringify(savedItems));
-      }
-
-      updateBookmarkBtnState();
-      renderCurrentDay();
-
-      const toast = document.getElementById('toastNotification');
-      if (toast) {
-        toast.classList.add('show');
-        setTimeout(() => { toast.classList.remove('show'); }, 3000);
-      }
-    }
-
-    function triggerAmen(dayId) {
-      const amenKey = `speakLife_amen_${dayId}`;
-      if (localStorage.getItem(amenKey) === 'true') return;
-
-      localStorage.setItem(amenKey, 'true');
-      const btn = document.getElementById('amenBtn');
-      if (btn) {
-        btn.innerText = '✨ Received & Anchored';
-        btn.classList.add('received');
-      }
-
-      launchConfetti();
-    }
-
-    function launchConfetti() {
-      const count = 100;
-      for (let i = 0; i < count; i++) {
-        createConfettiParticle();
-      }
-    }
-
-    function createConfettiParticle() {
-      const particle = document.createElement('div');
-      particle.style.position = 'fixed';
-      particle.style.width = '7px';
-      particle.style.height = '11px';
-      particle.style.backgroundColor = ['#35533D', '#B48A28', '#E07870', '#3FAEC3', '#42A69A', '#D99B26'][Math.floor(Math.random() * 6)];
-      particle.style.top = '-10px';
-      particle.style.left = (Math.random() * 100) + 'vw';
-      particle.style.borderRadius = '2px';
-      particle.style.zIndex = '9999';
-      particle.style.pointerEvents = 'none';
-      document.body.appendChild(particle);
-
-      const speed = Math.random() * 4 + 3.5;
-      const drift = (Math.random() - 0.5) * 3;
-      let posY = -10;
-      let posX = parseFloat(particle.style.left);
-      let rotation = Math.random() * 360;
-      let rotSpeed = (Math.random() - 0.5) * 8;
-
-      const animation = setInterval(() => {
-        posY += speed;
-        posX += drift;
-        rotation += rotSpeed;
-        particle.style.top = posY + 'px';
-        particle.style.left = posX + 'vw';
-        particle.style.transform = `rotate(${rotation}deg)`;
-
-        if (posY > window.innerHeight) {
-          clearInterval(animation);
-          particle.remove();
-        }
-      }, 20);
-    }
-
-    function navigateDay(direction) {
-      if (activeView !== 'today') return;
-      isReadingSavedEntry = false;
-      const newIndex = currentDayIndex + direction;
-      
-      if (newIndex < 0 || newIndex >= DEVOTIONS.length) return;
-
-      const targetRelativeOffset = newIndex - baseTodayIndex;
-      
-      if (!reviewModeActive && targetRelativeOffset > 1) return;
-
-      currentDayIndex = newIndex;
-      renderCurrentDay();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function switchView(viewName) {
-      activeView = viewName;
-      if (viewName !== 'today') isReadingSavedEntry = false;
-
-      const views = ['dailyFeedView', 'savedLibraryView', 'bookstoreView', 'wallArtView'];
-      views.forEach(v => document.getElementById(v).style.display = 'none');
-      
-      document.getElementById('savedEntryPill').style.display = 'none';
-      document.getElementById('btnReturnSaved').style.display = 'none';
-      document.getElementById('displayDate').style.display = (viewName === 'today') ? 'block' : 'none';
-
-      const arrows = document.querySelectorAll('.nav-arrow');
-      arrows.forEach(a => a.style.display = (viewName === 'today') ? 'flex' : 'none');
-
-      const allTabs = ['tabToday', 'tabBookmark', 'tabLibrary', 'tabBookstore', 'tabArt'];
-      allTabs.forEach(id => {
-        document.getElementById(id).classList.remove('active', 'current-screen', 'disabled-tab');
-      });
-
-      if (viewName === 'today') {
-        document.getElementById('dailyFeedView').style.display = 'flex';
-        document.getElementById('tabToday').classList.add('current-screen');
-        renderCurrentDay();
-      } else {
-        if (viewName === 'saved') {
-          document.getElementById('savedLibraryView').style.display = 'flex';
-          document.getElementById('tabLibrary').classList.add('current-screen');
-          document.body.style.backgroundColor = DAY_THEME_COLORS[1];
-          renderSavedLibrary();
-        } else if (viewName === 'bookstore') {
-          document.getElementById('bookstoreView').style.display = 'flex';
-          document.getElementById('tabBookstore').classList.add('current-screen');
-          document.body.style.backgroundColor = COLOR_BOOKSTORE;
-        } else if (viewName === 'wallart') {
-          document.getElementById('wallArtView').style.display = 'flex';
-          document.getElementById('tabArt').classList.add('current-screen');
-          document.body.style.backgroundColor = COLOR_WALL_ART;
-        }
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function getSavedItems() {
-      return JSON.parse(localStorage.getItem('speakLife_savedItems') || '[]');
-    }
-
-    function toggleSaveCurrentDay() {
-      const day = DEVOTIONS[currentDayIndex];
-      const relativeOffset = currentDayIndex - baseTodayIndex;
-      if (relativeOffset > 0 && !reviewModeActive) return;
-
-      let saved = getSavedItems();
-      const existingIndex = saved.findIndex(item => item.id === day.id);
-
-      const savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
-      const currentNote = savedNotes[day.id] || '';
-
-      if (existingIndex > -1) {
-        saved.splice(existingIndex, 1);
-        if (savedNotes[day.id]) {
-          delete savedNotes[day.id];
-          localStorage.setItem('speakLife_savedNotes', JSON.stringify(savedNotes));
-        }
-      } else {
-        saved.push({
-          id: day.id,
-          verse: day.verse,
-          ref: day.ref,
-          quote: day.quote,
-          author: day.author,
-          dayOffset: relativeOffset,
-          note: currentNote
-        });
-      }
-
-      localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
-      updateBookmarkBtnState();
-      renderCurrentDay();
-    }
-
-    function updateBookmarkBtnState() {
-      const bookmarkTab = document.getElementById('tabBookmark');
-      const icon = document.getElementById('bookmarkIcon');
-      const text = document.getElementById('bookmarkText');
-
-      if (activeView === 'saved') {
-        bookmarkTab.classList.add('disabled-tab');
-        icon.innerText = '🔖';
-        text.innerText = 'Save';
-        return;
-      }
-
-      const day = DEVOTIONS[currentDayIndex];
-      const relativeOffset = currentDayIndex - baseTodayIndex;
-
-      if (relativeOffset > 0 && !reviewModeActive) {
-        bookmarkTab.style.display = 'none';
-        return;
-      } else {
-        bookmarkTab.style.display = 'flex';
-        bookmarkTab.classList.remove('disabled-tab');
-      }
-
-      const saved = getSavedItems();
-      const isSaved = saved.some(item => item && item.id === day.id);
-      
-      if (isSaved) {
-        icon.innerText = '⭐';
-        text.innerText = 'Saved';
-      } else {
-        icon.innerText = '🔖';
-        text.innerText = 'Save';
-      }
-    }
-
-    function renderSavedLibrary() {
-      const container = document.getElementById('savedListContainer');
-      const saved = getSavedItems();
-
-      updateBookmarkBtnState();
-
-      if (saved.length === 0) {
-        container.innerHTML = `
-          <div style="text-align:center; padding:30px 10px; color:#000000; font-size:0.95rem; font-weight:500;">
-            No saved devotions yet. Use the <strong>Save Note And Page</strong> button or footer Save icon while reading any past or present day to keep it here in your library!
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = saved.map((item, idx) => `
-        <div class="saved-item-card">
-          <div class="saved-item-ref">${item.ref}</div>
-          <div class="saved-item-verse">${item.verse}</div>
-          <div style="font-size:0.86rem; color:var(--text-muted); font-style:italic;">
-            ${item.quote} ${item.author ? `— ${item.author}` : ''}
-          </div>
-          ${item.note ? `<div class="saved-item-note-preview"><strong>Your Note:</strong> ${item.note}</div>` : ''}
-          <div class="saved-item-actions">
-            <button class="btn-text btn-read" onclick="jumpToSavedDay('${item.id}')">Read Full Day ↗</button>
-            <button class="btn-text btn-delete" onclick="removeSavedItem(${idx})">Remove</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function removeSavedItem(index) {
-      let saved = getSavedItems();
-      const removedItem = saved[index];
-      
-      if (removedItem) {
-        let savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
-        if (savedNotes[removedItem.id]) {
-          delete savedNotes[removedItem.id];
-          localStorage.setItem('speakLife_savedNotes', JSON.stringify(savedNotes));
-        }
-      }
-
-      saved.splice(index, 1);
-      localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
-      
-      renderSavedLibrary();
-      updateBookmarkBtnState();
-      renderCurrentDay(); 
-    }
-
-    function jumpToSavedDay(dayId) {
-      const targetIndex = DEVOTIONS.findIndex(d => d.id === dayId);
-      if (targetIndex > -1) {
-        currentDayIndex = targetIndex;
-        isReadingSavedEntry = true;
-        switchView('today');
-      }
-    }
-
-    function updateSecretBoxUI() {
-      const box = document.getElementById('reviewModeSecretBox');
-      if (box) {
-        box.classList.toggle('active', reviewModeActive);
-      }
-    }
-
-    function toggleReviewMode(e) {
-      if (e) e.stopPropagation();
-      reviewModeActive = !reviewModeActive;
-      localStorage.setItem('speakLife_reviewMode', reviewModeActive);
-      
-      updateSecretBoxUI();
-
-      if (!reviewModeActive) {
-        const relativeOffset = currentDayIndex - baseTodayIndex;
-        if (relativeOffset > 1) {
-          currentDayIndex = baseTodayIndex;
-        }
-      }
-
-      renderCurrentDay();
-      
-      const toast = document.getElementById('toastNotification');
-      if (toast) {
-        toast.innerText = reviewModeActive ? 'Review mode ON: all days unlocked.' : 'Review mode OFF: future days locked.';
-        toast.classList.add('show');
-        setTimeout(() => { toast.classList.remove('show'); }, 3000);
-      }
-    }
-
-    function openSettingsModal() {
-      updateSecretBoxUI();
-      document.getElementById('settingsModal').style.display = 'flex';
-    }
-
-    function closeSettingsModal(e) {
-      if (!e || e.target.id === 'settingsModal' || e.target.classList.contains('modal-close-btn')) {
-        document.getElementById('settingsModal').style.display = 'none';
-      }
-    }
-
-    function clearSavedDataConfirm() {
-      if (confirm('Are you sure you want to reset your daily reading streak, visits, favorites, amens, and notes?')) {
-        const keysToRemove = [];
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          if (key && (key.startsWith('speakLife_') || key.includes('amen'))) {
-            keysToRemove.push(key);
-          }
-        }
-        keysToRemove.forEach(k => localStorage.removeItem(k));
-        
-        const toast = document.getElementById('toastNotification');
-        if (toast) {
-          toast.innerText = 'App Reset Complete: All data cleared.';
-          toast.classList.add('show');
-          setTimeout(() => { toast.classList.remove('show'); }, 3000);
-        }
-        setTimeout(() => { location.reload(); }, 600);
-      }
-    }
-
-    function shareEntry() {
-      const day = DEVOTIONS[currentDayIndex];
-      const shareData = {
-        title: 'Speak Life Devotional',
-        text: `Today's Word on Speak Life:\n\n${day.verse} (${day.ref})\n\n"${day.quote}" — ${day.author || 'Speak Life'}\n\nRead today's encouragement here:`,
-        url: window.location.href
-      };
-
-      if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
-        const toast = document.getElementById('toastNotification');
-        if (toast) {
-          toast.innerText = 'Copied to clipboard!';
-          toast.classList.add('show');
-          setTimeout(() => { toast.classList.remove('show'); }, 3000);
-        }
-      }
-    }
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchEndX = 0;
-    let touchEndY = 0;
-
-    const swipeZone = document.getElementById('swipeArea');
-
-    swipeZone.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-
-    swipeZone.addEventListener('touchend', (e) => {
-      if (activeView !== 'today') return;
-      touchEndX = e.changedTouches[0].screenX;
-      touchEndY = e.changedTouches[0].screenY;
-
-      const diffX = touchEndX - touchStartX;
-      const diffY = touchEndY - touchStartY;
-
-      if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.8) {
-        if (diffX < 0) {
-          const relativeOffset = currentDayIndex - baseTodayIndex;
-          if (!reviewModeActive && relativeOffset >= 1) return;
-          navigateDay(1);
-        } else {
-          navigateDay(-1);
-        }
-      }
-    }, { passive: true });
-
-    let timerStatus = 'idle';
-    let countdownInterval = null;
-    let secondsRemaining = 60;
-
-    function toggleTimer() {
-      if (timerStatus === 'idle' || timerStatus === 'paused') startTimer();
-      else if (timerStatus === 'running') pauseTimer();
-    }
-
-    function startTimer() {
-      const btn = document.getElementById('meditationBtn');
-      const reset = document.getElementById('resetBtn');
-      if (!btn) return;
-
-      timerStatus = 'running';
-      btn.innerText = 'Pause Timer';
-      btn.classList.remove('paused');
-      if (reset) reset.style.display = 'block';
-
-      countdownInterval = setInterval(() => {
-        secondsRemaining--;
-        updateDisplay(secondsRemaining);
-
-        if (secondsRemaining <= 0) {
-          clearInterval(countdownInterval);
-          finishTimer();
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      const btn = document.getElementById('meditationBtn');
-      timerStatus = 'paused';
-      clearInterval(countdownInterval);
-      if (btn) {
-        btn.innerText = 'Resume Timer';
-        btn.classList.add('paused');
-      }
-    }
-
-    function resetTimer() {
-      clearInterval(countdownInterval);
-      timerStatus = 'idle';
-      secondsRemaining = 60;
-      updateDisplay(secondsRemaining);
-      const btn = document.getElementById('meditationBtn');
-      const reset = document.getElementById('resetBtn');
-      if (btn) {
-        btn.innerText = 'Start Meditation';
-        btn.classList.remove('paused');
-        btn.disabled = false;
-      }
-      if (reset) reset.style.display = 'none';
-    }
-
-    function finishTimer() {
-      const display = document.getElementById('timerDisplay');
-      const btn = document.getElementById('meditationBtn');
-      if (display) display.innerText = "Amen";
-      if (btn) {
-        btn.innerText = "Completed";
-        btn.disabled = true;
-      }
-
-      setTimeout(() => {
-        resetTimer();
-      }, 3500);
-    }
-
-    function updateDisplay(seconds) {
-      const display = document.getElementById('timerDisplay');
-      if (display) {
-        const mins = Math.floor(seconds / 60);
-        const secs = seconds % 60;
-        display.innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-      }
-    }
-
-    loadDevotions();
-  </script>
-
-  <!-- Service Worker Registration Script -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
-          .then((reg) => { console.log('ServiceWorker registration successful'); })
-          .catch((err) => { console.log('ServiceWorker registration failed: ', err); });
+          .then(reg => {
+            console.log('Service Worker registered successfully:', reg.scope);
+            reg.update();
+          })
+          .catch(err => console.log('Service Worker registration failed:', err));
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
+        });
       });
+    }
+
+    function checkOnlineLink(event) {
+      if (!navigator.onLine) {
+        event.preventDefault();
+        showOfflineToast();
+      }
+    }
+
+    function showOfflineToast() {
+      const toast = document.getElementById('offlineToast');
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    function openStorePlaceholder(event) {
+      event.preventDefault();
+      if (!navigator.onLine) {
+        showOfflineToast();
+        return;
+      }
+      alert("App Store / Google Play rating link will be available once published!");
+    }
+
+    function clearAllAppData(event) {
+      event.preventDefault();
+      if (confirm("Are you sure you want to clear all personal bests, score history, and saved bookmarks? This cannot be undone.")) {
+        localStorage.clear();
+        alert("All local app data has been cleared.");
+        closeSettingsModal();
+        showHomeScreen();
+      }
+    }
+
+    function toggleReminder(checkbox) {
+      if (checkbox.checked) {
+        alert("Daily reminder preference saved! (Note: Browser reminders require notification permissions).");
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settingsModal').classList.add('active');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('active');
+    }
+
+    function outsideCloseSettings(event) {
+      if (event.target.id === 'settingsModal') {
+        closeSettingsModal();
+      }
+    }
+
+    let currentDifficulty = 'easy';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let maxPossibleScore = 1000;
+    let timeLeft = 15;
+    let timerInterval = null;
+    let currentCard = null;
+
+    const rotatingBooks = [
+      {
+        title: "The ESV Study Bible (Hardcover)",
+        desc: "Comprehensive study notes, maps, and commentary designed to help you understand Scripture in deep, accessible detail.",
+        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
+      },
+      {
+        title: "Daily Faith & Prayer Gratitude Journal",
+        desc: "A guided space to record what God is speaking to your heart, track answers to prayer, and renew your thoughts daily.",
+        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
+      },
+      {
+        title: "Mere Christianity — C.S. Lewis",
+        desc: "The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.",
+        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
+      },
+      {
+        title: "The Pursuit of God — A.W. Tozer",
+        desc: "A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.",
+        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
+      }
+    ];
+
+    function updateRotatingBook() {
+      const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+      const book = rotatingBooks[dayOfYear % rotatingBooks.length];
+      document.getElementById('featBookTitle').textContent = book.title;
+      document.getElementById('featBookDesc').textContent = book.desc;
+      document.getElementById('featBookLink').href = book.link;
+    }
+
+    function setDifficulty(lvl, btnElement) {
+      currentDifficulty = lvl;
+      document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('selected'));
+      if (btnElement) {
+        btnElement.classList.add('selected');
+      }
+    }
+
+    function fisherYatesShuffle(array) {
+      let m = array.length, t, i;
+      while (m) {
+        i = Math.floor(Math.random() * m--);
+        t = array[m];
+        array[m] = array[i];
+        array[i] = t;
+      }
+      return array;
+    }
+
+    function startGame() {
+      if (typeof questionBank === 'undefined' || !Array.isArray(questionBank) || questionBank.length === 0) {
+        alert("Please make sure questions.js is saved in the same folder as index.html!");
+        return;
+      }
+
+      const banner = document.getElementById('categoryBanner');
+      if (currentDifficulty === 'easy') banner.textContent = "EASY CHALLENGE (100 PTS EACH)";
+      else if (currentDifficulty === 'medium') banner.textContent = "MEDIUM CHALLENGE (200 PTS EACH)";
+      else if (currentDifficulty === 'hard') banner.textContent = "HARD CHALLENGE (300 PTS EACH)";
+      else banner.textContent = "RANDOM MIX CHALLENGE";
+
+      let pool = [];
+      if (currentDifficulty === 'random') {
+        pool = [...questionBank];
+      } else {
+        pool = questionBank.filter(q => q.level && q.level.toLowerCase().trim() === currentDifficulty.toLowerCase().trim());
+      }
+
+      if (pool.length === 0) {
+        alert("Error: No questions found for difficulty: " + currentDifficulty + ". Total questionBank length is " + questionBank.length);
+        return;
+      }
+
+      pool = fisherYatesShuffle(pool);
+      currentQuestions = [];
+      let selectedAnswers = new Set();
+
+      for (let item of pool) {
+        if (!selectedAnswers.has(item.answer)) {
+          currentQuestions.push(item);
+          selectedAnswers.add(item.answer);
+        }
+        if (currentQuestions.length === 10) break;
+      }
+
+      if (currentQuestions.length < 10) {
+        currentQuestions = pool.slice(0, 10);
+      }
+
+      maxPossibleScore = currentQuestions.reduce((sum, q) => {
+        const pts = q.level === 'easy' ? 100 : q.level === 'medium' ? 200 : 300;
+        return sum + pts;
+      }, 0);
+
+      currentIndex = 0;
+      score = 0;
+
+      document.querySelector('.bottom-nav-wrapper').style.display = 'none';
+      showScreen('gameScreen');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = currentQuestions[currentIndex];
+      currentCard = q;
+
+      document.getElementById('qCounter').textContent = `Q ${currentIndex + 1}/10`;
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} of ${maxPossibleScore}`;
+      document.getElementById('qText').textContent = q.q;
+
+      document.getElementById('resultBanner').style.display = 'none';
+      document.getElementById('studyBox').style.display = 'none';
+      document.getElementById('starBtn').textContent = "⭐ Save";
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentIndex === currentQuestions.length - 1) {
+        nextBtn.textContent = "See Final Score 🏆";
+      } else {
+        nextBtn.textContent = "Next Question ➔";
+      }
+
+      const shuffledOptions = fisherYatesShuffle([...q.options]);
+      const optionsBox = document.getElementById('optionsContainer');
+      optionsBox.innerHTML = '';
+      
+      shuffledOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.disabled = false;
+        btn.onclick = () => selectAnswer(btn, opt, q);
+        optionsBox.appendChild(btn);
+      });
+
+      resetTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 15;
+      const display = document.getElementById('timerDisplay');
+      display.textContent = `${timeLeft}s`;
+      display.classList.remove('flash');
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        display.textContent = `${timeLeft}s`;
+
+        if (timeLeft <= 5 && timeLeft > 0) {
+          display.classList.add('flash');
+          setTimeout(() => display.classList.remove('flash'), 300);
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function selectAnswer(btnElement, selectedOpt, questionObj) {
+      clearInterval(timerInterval);
+
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(btn => btn.disabled = true);
+
+      const banner = document.getElementById('resultBanner');
+      banner.className = 'result-banner';
+
+      if (selectedOpt === questionObj.answer) {
+        btnElement.classList.add('correct-glow');
+        const points = questionObj.level === 'easy' ? 100 : questionObj.level === 'medium' ? 200 : 300;
+        score += points;
+        document.getElementById('scoreDisplay').textContent = `Score: ${score} of ${maxPossibleScore}`;
+        banner.classList.add('correct');
+        banner.textContent = `✓ Correct! (+${points} pts)`;
+      } else {
+        btnElement.classList.add('wrong-glow');
+        allBtns.forEach(btn => {
+          if (btn.textContent === questionObj.answer) {
+            btn.classList.add('correct-glow');
+          }
+        });
+        banner.classList.add('incorrect');
+        banner.textContent = `✗ Incorrect`;
+      }
+
+      banner.style.display = 'block';
+      revealStudyBox(questionObj);
+    }
+
+    function handleTimeOut() {
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === currentCard.answer) {
+          btn.classList.add('correct-glow');
+        }
+      });
+
+      const banner = document.getElementById('resultBanner');
+      banner.className = 'result-banner timeout';
+      banner.textContent = `⏰ Time's Up!`;
+      banner.style.display = 'block';
+
+      revealStudyBox(currentCard);
+    }
+
+    function revealStudyBox(q) {
+      const studyBox = document.getElementById('studyBox');
+      document.getElementById('verseRef').textContent = `📖 ${q.ref}`;
+      document.getElementById('bibleFact').textContent = q.fact;
+      studyBox.style.display = 'block';
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        loadQuestion();
+      } else {
+        endGame();
+      }
+    }
+
+    function confirmQuit() {
+      if (confirm("Quit this game and return to the main menu?")) {
+        clearInterval(timerInterval);
+        showHomeScreen();
+      }
+    }
+
+    function endGame() {
+      clearInterval(timerInterval);
+      document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
+      document.getElementById('finalScoreText').textContent = score;
+
+      const ratio = score / maxPossibleScore;
+      const encText = document.getElementById('encouragementText');
+      const encVerse = document.getElementById('encouragementVerse');
+
+      if (ratio >= 0.9) {
+        encText.textContent = "Outstanding! Your heart and mind are richly rooted in Scripture.";
+        encVerse.textContent = "“Your word is a lamp for my feet, a light on my path.” — Psalm 119:105";
+      } else if (ratio >= 0.7) {
+        encText.textContent = "Great effort! You have a solid grasp of God’s Word. Keep building on this truth!";
+        encVerse.textContent = "“Let the message of Christ dwell among you richly.” — Colossians 3:16";
+      } else if (ratio >= 0.4) {
+        encText.textContent = "Good effort! Every question is another seed of truth planted in your heart.";
+        encVerse.textContent = "“Grow in the grace and knowledge of our Lord.” — 2 Peter 3:18";
+      } else {
+        encText.textContent = "A wonderful start! The beauty of Scripture is the adventure of discovery. Keep reading!";
+        encVerse.textContent = "“Seek, and you will find; knock, and it will be opened to you.” — Matthew 7:7";
+      }
+
+      let pbs = JSON.parse(localStorage.getItem('bstPersonalBests') || '{}');
+      let currentPB = pbs[currentDifficulty] || 0;
+      let isNewPB = score > currentPB && score > 0;
+
+      if (isNewPB) {
+        pbs[currentDifficulty] = score;
+        localStorage.setItem('bstPersonalBests', JSON.stringify(pbs));
+        document.getElementById('pbBanner').style.display = 'block';
+      } else {
+        document.getElementById('pbBanner').style.display = 'none';
+      }
+
+      let historyKey = `bstHistory_${currentDifficulty}`;
+      let history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+      history.push({ score: score, max: maxPossibleScore, date: new Date().toLocaleDateString() });
+      history.sort((a, b) => b.score - a.score);
+      if (history.length > 5) history = history.slice(0, 5);
+      localStorage.setItem(historyKey, JSON.stringify(history));
+
+      document.getElementById('saveScoreBtn').textContent = "⭐ Save Page";
+      showScreen('gameOverScreen');
+    }
+
+    function toggleSaveCurrentCard() {
+      if (!currentCard) return;
+      let saved = JSON.parse(localStorage.getItem('bstSavedCards') || '[]');
+      const exists = saved.some(item => item.ref === currentCard.ref);
+      if (!exists) {
+        saved.push(currentCard);
+        localStorage.setItem('bstSavedCards', JSON.stringify(saved));
+        document.getElementById('starBtn').textContent = "⭐ Saved!";
+      } else {
+        document.getElementById('starBtn').textContent = "⭐ Saved!";
+      }
+    }
+
+    function saveScorePage() {
+      const record = {
+        ref: `Round: ${currentDifficulty.toUpperCase()} (${score} pts)`,
+        q: `Scored ${score} of ${maxPossibleScore} points on ${currentDifficulty.toUpperCase()} difficulty.`,
+        answer: document.getElementById('encouragementText').textContent,
+        fact: document.getElementById('encouragementVerse').textContent
+      };
+      let saved = JSON.parse(localStorage.getItem('bstSavedCards') || '[]');
+      saved.push(record);
+      localStorage.setItem('bstSavedCards', JSON.stringify(saved));
+      document.getElementById('saveScoreBtn').textContent = "⭐ Page Saved!";
+    }
+
+    function shareScore() {
+      const shareMsg = `I just scored ${score} of ${maxPossibleScore} points on Bible Scripture Trivia (BST)! Can you beat my score?`;
+      if (navigator.share) {
+        navigator.share({
+          title: 'Bible Scripture Trivia (BST)',
+          text: shareMsg,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(`${shareMsg} ${window.location.href}`);
+        alert("Score and link copied to clipboard!");
+      }
+    }
+
+    function removeSingleCard(refToDelete) {
+      let saved = JSON.parse(localStorage.getItem('bstSavedCards') || '[]');
+      saved = saved.filter(item => item.ref !== refToDelete);
+      localStorage.setItem('bstSavedCards', JSON.stringify(saved));
+      renderSavedCards();
+    }
+
+    function clearSavedCards() {
+      if (confirm("Remove all saved questions & pages?")) {
+        localStorage.removeItem('bstSavedCards');
+        renderSavedCards();
+      }
+    }
+
+    function renderSavedCards() {
+      const container = document.getElementById('savedCardsContainer');
+      const saved = JSON.parse(localStorage.getItem('bstSavedCards') || '[]');
+      container.innerHTML = '';
+
+      if (saved.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align:center; padding:12px;">No saved items yet. Trial ⭐ Save during any quiz or score screen!</p>`;
+        return;
+      }
+
+      saved.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'saved-card';
+        div.innerHTML = `
+          <div class="saved-card-header">
+            <span class="verse-badge">📖 ${item.ref}</span>
+            <button class="btn-remove" onclick="removeSingleCard('${item.ref}')">✕ Remove</button>
+          </div>
+          <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 2px;">${item.q}</div>
+          <div style="font-size: 0.85rem; color: var(--correct); font-weight: 700; margin-bottom: 6px;">${item.answer}</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">${item.fact}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderPersonalBests() {
+      let pbs = JSON.parse(localStorage.getItem('bstPersonalBests') || '{}');
+      document.getElementById('pbEasy').textContent = pbs['easy'] ? `${pbs['easy']} pts` : '----';
+      document.getElementById('pbMedium').textContent = pbs['medium'] ? `${pbs['medium'] } pts` : '----';
+      document.getElementById('pbHard').textContent = pbs['hard'] ? `${pbs['hard']} pts` : '----';
+      document.getElementById('pbRandom').textContent = pbs['random'] ? `${pbs['random']} pts` : '----';
+
+      renderHistoryList('easy', 'historyEasy');
+      renderHistoryList('medium', 'historyMedium');
+      renderHistoryList('hard', 'historyHard');
+      renderHistoryList('random', 'historyRandom');
+    }
+
+    function renderHistoryList(level, elementId) {
+      const listEl = document.getElementById(elementId);
+      const history = JSON.parse(localStorage.getItem(`bstHistory_${level}`) || '[]');
+      listEl.innerHTML = '';
+
+      if (history.length === 0) {
+        listEl.innerHTML = `<li style="color: var(--text-muted); font-style: italic;">No games played yet.</li>`;
+        return;
+      }
+
+      history.forEach((h, idx) => {
+        const li = document.createElement('li');
+        if (idx === 0) li.className = 'top-score';
+        li.innerHTML = `<span>#${idx + 1} Best: ${h.score} pts</span> <span>(${h.date})</span>`;
+        listEl.appendChild(li);
+      });
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function setActiveNav(navId) {
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+      if (document.getElementById(navId)) {
+        document.getElementById(navId).classList.add('active');
+      }
+    }
+
+    function showHomeScreen() {
+      clearInterval(timerInterval);
+      document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
+      setActiveNav('navGame');
+      showScreen('homeScreen');
+    }
+
+    function showPersonalBestScreen() {
+      clearInterval(timerInterval);
+      document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
+      setActiveNav('navBest');
+      renderPersonalBests();
+      updateRotatingBook();
+      showScreen('bestScoreScreen');
+    }
+
+    function showSavedScreen() {
+      clearInterval(timerInterval);
+      document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
+      setActiveNav('navSaved');
+      renderSavedCards();
+      showScreen('savedScreen');
+    }
+
+    function showBookstoreScreen() {
+      clearInterval(timerInterval);
+      document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
+      setActiveNav('navBookstore');
+      showScreen('bookstoreScreen');
+    }
+
+    function showWallArtScreen() {
+      clearInterval(timerInterval);
+      document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
+      setActiveNav('navWallArt');
+      showScreen('wallArtScreen');
     }
   </script>
 

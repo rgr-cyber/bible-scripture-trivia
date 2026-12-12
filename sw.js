@@ -1,13 +1,11 @@
-const CACHE_NAME = 'speaklife-cache-v5.4';
+const CACHE_NAME = 'bst-cache-v5.2.1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './devotions.json',
-  './art1.jpg',
-  './art2.jpg'
+  './questions.js'
 ];
 
-/* Install Event: Pre-cache App Shell and Devotions */
+/* Install Event: Pre-cache App Shell */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -47,11 +45,8 @@ self.addEventListener('fetch', (event) => {
       if (cachedResponse) {
         return cachedResponse;
       }
-      return fetch(event.request).then((networkResponse) => {
-        return networkResponse;
-      }).catch(() => {
-        // Fallback for offline HTML page navigation requests
-        if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
+      return fetch(event.request).catch(() => {
+        if (event.request.headers.get('accept').includes('text/html')) {
           return caches.match('./index.html');
         }
       });
