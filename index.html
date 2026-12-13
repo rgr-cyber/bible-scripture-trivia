@@ -9,7 +9,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
-  <title>Bible Scripture Trivia (BST)</title>
+  <title>Bible Scripture Trivia</title>
   <style>
     :root {
       --bg: #8cd2d6;
@@ -52,14 +52,23 @@
 
     header {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 18px 22px;
+      padding: 14px 20px 10px;
       background-color: #FFFFFF;
       border-bottom: 1.5px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 25;
+      gap: 4px;
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      gap: 8px; /* Gear icon placed comfortably right next to the title */
     }
 
     .app-title {
@@ -68,16 +77,12 @@
       letter-spacing: -0.3px;
       color: var(--primary-maroon);
       text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
     }
 
     .btn-gear {
       background: none;
       border: none;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       cursor: pointer;
       color: var(--text-muted);
       width: 32px;
@@ -86,41 +91,40 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      transition: background 0.15s ease;
-      vertical-align: middle;
+      transition: transform 0.15s ease;
     }
 
     .btn-gear:active {
-      background: #F1F5F9;
-      color: var(--primary-maroon);
+      transform: rotate(25deg);
+    }
+
+    .header-sub-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
     }
 
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 18px;
+      padding: 18px 18px 110px;
       max-width: 440px;
       width: 100%;
       margin: 0 auto;
-      padding-bottom: 100px;
     }
 
     .screen {
       display: none;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px; /* 1.5 line vertical spacing between areas */
       animation: fadeIn 0.2s ease-in-out;
     }
 
     .screen.active {
       display: flex;
-    }
-
-    #homeScreen.active {
-      min-height: calc(100vh - 180px);
-      justify-content: space-evenly;
-      gap: 20px;
     }
 
     @keyframes fadeIn {
@@ -136,16 +140,71 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
+    /* Highlighter Pure Yellow (#FFFF00) Tester Banner */
+    .tester-banner {
+      background: #FEF9E7;
+      border: 2.5px solid #EAB308;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.35);
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+      transition: transform 0.15s ease;
+    }
+
+    .tester-banner:active {
+      transform: scale(0.99);
+    }
+
+    .tester-banner-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--primary-maroon);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tester-banner-desc {
+      font-size: 0.94rem;
+      color: #000000;
+      line-height: 1.5;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .tester-click-pill {
+      display: inline-block;
+      background: var(--primary-maroon);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 9px 18px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(131, 24, 67, 0.3);
+    }
+
+    .section-divider {
+      border-bottom: 2px dashed #94A3B8;
+      margin: 4px 0;
+      opacity: 0.6;
+    }
+
     .home-hero-title {
       font-size: 1.45rem;
       font-weight: 800;
       color: var(--primary-maroon);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .home-hero-sub {
       color: #334155;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       font-style: italic;
     }
@@ -185,22 +244,6 @@
       font-weight: 800;
     }
 
-    .home-study-tip {
-      background: #FFFDF7;
-      border: 1.5px solid #FEF08A;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      margin-top: 8px;
-      font-size: 0.85rem;
-    }
-
-    .home-study-tip a {
-      color: #065F46;
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
     .btn-start-pill {
       background: var(--primary-maroon);
       color: #FFFFFF;
@@ -225,55 +268,56 @@
       transform: scale(0.98);
     }
 
-    .quiz-category-badge {
-      display: inline-block;
-      width: 100%;
-      text-align: center;
-      background: var(--soft-maroon-bg);
-      color: var(--primary-maroon);
-      font-size: 0.88rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
+    .quiz-sticky-header {
+      position: sticky;
+      top: 60px;
+      background: #FFFFFF;
       border: 1.5px solid var(--border);
-    }
-
-    .question-header {
+      border-radius: 14px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
 
     .timer-badge {
       background: var(--timer-yellow);
       color: #000000;
-      padding: 8px 16px;
-      border-radius: 18px;
+      padding: 6px 14px;
+      border-radius: 16px;
       font-weight: 900;
       font-size: 1.15rem;
       letter-spacing: 0.5px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
       border: 1.5px solid #FACC15;
-      transition: all 0.2s ease;
     }
 
     .timer-badge.flash {
       background: var(--wrong) !important;
       color: #FFFFFF !important;
       border-color: var(--wrong) !important;
-      transform: scale(1.1);
+      transform: scale(1.08);
     }
 
     .q-meta {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--text-muted);
-      text-transform: uppercase;
       text-align: right;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .btn-quit-header {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     .question-title {
@@ -372,24 +416,6 @@
       line-height: 1.5;
     }
 
-    .game-study-tip {
-      background: #FFFDF7;
-      border: 1.5px solid #FEF08A;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.82rem;
-      color: #334155;
-      margin-top: 12px;
-      line-height: 1.4;
-      text-align: center;
-    }
-
-    .game-study-tip a {
-      color: #065F46;
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
     .card-actions {
       display: flex;
       justify-content: space-between;
@@ -419,27 +445,6 @@
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    .btn-quit-study {
-      display: block;
-      width: 100%;
-      background: #FFFFFF;
-      color: var(--text-muted);
-      border: 1.5px solid var(--border);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      margin-top: 14px;
-      transition: all 0.15s ease;
-    }
-
-    .btn-quit-study:hover {
-      background: #F8FAFC;
-      color: var(--wrong);
     }
 
     .encouragement-card {
@@ -482,11 +487,6 @@
       font-weight: 800;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .btn-score-action:active {
-      background: var(--soft-maroon-bg);
     }
 
     .btn-history-link {
@@ -502,154 +502,58 @@
       cursor: pointer;
       text-align: center;
       margin-top: 12px;
-      transition: all 0.15s ease;
     }
 
-    .btn-history-link:active {
-      background: var(--gold-light);
-    }
-
-    .pb-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .pb-box {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .pb-box label {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .pb-box span {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--primary-maroon);
-    }
-
-    .progress-card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .progress-card-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--primary-maroon);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1.5px solid var(--border);
-      padding-bottom: 6px;
-    }
-
-    .progress-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .progress-list li {
-      font-size: 0.88rem;
-      display: flex;
-      justify-content: space-between;
-      color: #334155;
-      font-weight: 600;
-    }
-
-    .progress-list li.top-score {
-      color: var(--accent-gold);
-      font-weight: 800;
-    }
-
-    .featured-amazon-card {
-      background: #FFFDF7;
-      border: 1.5px solid #FEF08A;
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 12px;
-    }
-
-    .featured-tag {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent-gold);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    .featured-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .featured-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
-
-    .btn-amazon-pill {
-      display: inline-block;
-      background: #065F46;
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .art-header-pill {
-      background: #c72a59;
+    .vibrant-banner-pill {
+      background: #C72A59;
       color: #FFFFFF;
       padding: 16px;
       border-radius: 16px;
       text-align: center;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(199, 42, 89, 0.25);
+      margin-bottom: 4px;
+      box-shadow: 0 4px 14px rgba(199, 42, 89, 0.25);
     }
 
-    .art-header-pill h3 {
+    .vibrant-banner-pill h3 {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
 
-    .art-header-pill p {
-      font-size: 0.82rem;
+    .vibrant-banner-pill p {
+      font-size: 0.84rem;
       opacity: 0.95;
     }
 
-    .art-intro-text {
+    /* Warm Terracotta Coral (#E07A5F) for SAVED Screen */
+    .saved-banner-pill {
+      background: #E07A5F;
+      box-shadow: 0 4px 14px rgba(224, 122, 95, 0.25);
+    }
+
+    .quote-intro-box {
+      background: #FDF1E2;
+      border: 1.5px solid #F0DA8B;
+      border-radius: 14px;
+      padding: 16px;
       font-size: 0.92rem;
       font-weight: 700;
       color: #0F172A;
       text-align: center;
       line-height: 1.45;
-      margin-bottom: 16px;
-      padding: 0 10px;
+    }
+
+    .disclaimer-box {
+      border: 1.5px dashed var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0F172A;
+      text-align: center;
+      line-height: 1.45;
     }
 
     .art-card {
@@ -657,7 +561,6 @@
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
@@ -698,7 +601,7 @@
     .btn-full-etsy-collection {
       display: block;
       width: 100%;
-      background: #c72a59;
+      background: #C72A59;
       color: #FFFFFF;
       text-decoration: none;
       text-align: center;
@@ -706,8 +609,8 @@
       border-radius: 28px;
       font-size: 0.98rem;
       font-weight: 800;
-      margin-top: 10px;
       box-shadow: 0 4px 12px rgba(199, 42, 89, 0.3);
+      line-height: 1.4;
     }
 
     .saved-card {
@@ -715,8 +618,7 @@
       border: 1.5px solid var(--border);
       padding: 16px;
       border-radius: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
     .saved-card-header {
@@ -724,6 +626,21 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
+    }
+
+    .saved-card-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-card-share {
+      background: none;
+      border: none;
+      color: var(--primary-maroon);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .btn-remove {
@@ -735,98 +652,140 @@
       cursor: pointer;
     }
 
-    .store-banner {
-      background: #168661;
-      color: #FFFFFF;
-      padding: 18px;
-      border-radius: 16px;
-      text-align: center;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(22, 134, 97, 0.2);
-    }
-
-    .store-banner h3 {
-      font-size: 1.3rem;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-
-    .store-banner p {
-      font-size: 0.88rem;
-      opacity: 0.95;
-    }
-
-    .section-category {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #0F172A;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 16px 0 10px 0;
-    }
-
-    .book-item-card {
+    .progress-card {
       background: #FFFFFF;
-      border: 1.5px solid var(--border);
+      border: 1.8px solid var(--primary-maroon);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(131, 24, 67, 0.06);
     }
 
-    .book-item-card h4 {
-      font-size: 1rem;
+    .progress-card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-maroon);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .progress-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-list li {
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .progress-list li.top-score {
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .pb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pb-box {
+      background: #FFFFFF;
+      border: 2px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .pb-box label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      display: block;
       margin-bottom: 6px;
     }
 
-    .book-item-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin-bottom: 12px;
+    .pb-box span {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary-maroon);
     }
 
-    .disclaimer-box {
-      border: 1.5px dashed var(--border);
-      background: rgba(255, 255, 255, 0.85);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      color: #000000;
-      text-align: center;
-      line-height: 1.4;
-      margin-top: 14px;
+    /* IN-GAME CELEBRATION MODAL (Personal Best Modal Popup) */
+    .celebration-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
     }
 
-    .cross-promo-card {
+    .celebration-modal.active {
+      display: flex;
+    }
+
+    .celebration-card {
       background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 24px;
+      padding: 28px 22px;
+      max-width: 360px;
+      width: 100%;
       text-align: center;
-      margin-top: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      border: 2.5px solid var(--accent-gold);
+      animation: bounceIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    .cross-promo-card p {
-      font-size: 0.88rem;
+    @keyframes bounceIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .celebration-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary-maroon);
+      margin-bottom: 8px;
+    }
+
+    .celebration-body {
+      font-size: 0.95rem;
       color: #334155;
       line-height: 1.45;
-      margin-bottom: 10px;
+      margin-bottom: 18px;
     }
 
-    .btn-cross-promo {
-      display: inline-block;
-      background: #FFFFFF;
-      color: var(--primary-maroon);
-      border: 1.5px solid var(--primary-maroon);
-      padding: 10px 18px;
-      border-radius: 20px;
-      font-size: 0.85rem;
+    .btn-celebration-continue {
+      background: var(--primary-maroon);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 25px;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-      text-decoration: none;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(131, 24, 67, 0.25);
     }
 
+    /* SETTINGS MODAL */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -867,13 +826,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1.5px solid var(--border);
-      padding-bottom: 12px;
+      padding-bottom: 10px;
     }
 
     .modal-title {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 900;
       color: var(--primary-maroon);
     }
@@ -886,6 +845,32 @@
       cursor: pointer;
       color: var(--text-muted);
       padding: 4px 8px;
+    }
+
+    .about-box {
+      background: #FDF9FA;
+      border-left: 4px solid var(--primary-maroon);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .instruction-guide-card {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .guide-step {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.45;
+      margin-bottom: 8px;
     }
 
     .settings-section-title {
@@ -909,27 +894,11 @@
       text-decoration: none;
     }
 
-    .settings-item span.link-arrow {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
     .settings-desc {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       line-height: 1.4;
-      margin-bottom: 10px;
-    }
-
-    .about-box {
-      background: #FDF9FA;
-      border-left: 4px solid var(--primary-maroon);
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: #334155;
-      line-height: 1.5;
-      margin-bottom: 12px;
+      margin-top: 2px;
     }
 
     .offline-toast {
@@ -950,6 +919,7 @@
       max-width: 90%;
     }
 
+    /* 5-BUTTON BALANCED FOOTER PILL (Trivia, History, Saved, Art, Share) */
     .bottom-nav-wrapper {
       position: fixed;
       bottom: 12px;
@@ -963,8 +933,8 @@
 
     nav.bottom-nav {
       pointer-events: auto;
-      max-width: 420px;
-      width: calc(100% - 24px);
+      max-width: 440px;
+      width: calc(100% - 20px);
       height: 65px;
       background: #FFFFFF;
       border-radius: 32px;
@@ -973,7 +943,7 @@
       align-items: center;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
       border: 1.5px solid #CBD5E1;
-      padding: 0 8px;
+      padding: 0 6px;
     }
 
     .nav-item {
@@ -985,9 +955,9 @@
       border: none;
       color: #64748B;
       cursor: pointer;
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       font-weight: 700;
-      gap: 4px;
+      gap: 3px;
       width: 20%;
       height: 100%;
       transition: all 0.15s ease;
@@ -998,23 +968,44 @@
       line-height: 1;
     }
 
-    .nav-item.active {
-      color: var(--primary-maroon);
-      font-weight: 800;
+    /* Active screen grayed out / disabled for access */
+    .nav-item.current-screen {
+      opacity: 0.35 !important;
+      pointer-events: none !important;
+      cursor: default !important;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="app-title">
-      <span>Bible Scripture Trivia (BST)</span>
+    <div class="header-top-row">
+      <span class="app-title">Bible Scripture Trivia</span>
       <button class="btn-gear" onclick="openSettingsModal()" aria-label="Settings">⚙️</button>
     </div>
+    <div class="header-sub-tag">📶 Play Online or Offline • No Internet Needed • No Sign-In Required</div>
   </header>
 
   <main>
+    <!-- SCREEN 1: HOME -->
     <div id="homeScreen" class="screen active">
+      
+      <!-- Highlighter Pure Yellow (#FFFF00) Tester Banner with Direct Google Form Link -->
+      <a href="https://forms.gle/RKFwXWfKqGRRRh8d7" target="_blank" rel="noopener noreferrer" class="tester-banner" onclick="checkOnlineLink(event)">
+        <div class="tester-banner-title">
+          <span>✨</span>
+          <span>Help Us Test Bible Scripture Trivia!</span>
+          <span>✨</span>
+        </div>
+        <p class="tester-banner-desc">
+          We would love your assistance before our official App Store release! Please take 5 minutes to share your feedback by tapping here or selecting the gear icon ⚙️. Thank you in advance!
+        </p>
+        <span class="tester-click-pill">Click here to open the feedback form ↗</span>
+      </a>
+
+      <!-- Clean Divider Line separating tester box from the game -->
+      <div class="section-divider"></div>
+
       <div class="card" style="text-align: center;">
         <h2 class="home-hero-title">Word & Truth Challenge</h2>
         <p class="home-hero-sub">10 scripture questions. 15 seconds per question.</p>
@@ -1030,28 +1021,24 @@
         </div>
       </div>
 
-      <div class="home-study-tip">
-        📖 Suggested Study: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible</a> — Verse-by-verse notes & maps
-        <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.78rem;">
-          As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
-        </div>
-      </div>
-
       <button class="btn-start-pill" onclick="startGame()">START GAME (10 QUESTIONS)</button>
     </div>
 
+    <!-- SCREEN 2: GAMEPLAY -->
     <div id="gameScreen" class="screen">
-      <div class="card">
-        <div id="categoryBanner" class="quiz-category-badge">EASY CHALLENGE (100 PTS EACH)</div>
-
-        <div class="question-header">
-          <div id="timerDisplay" class="timer-badge">15s</div>
-          <div class="q-meta">
-            <span id="qCounter">Q 1/10</span><br/>
-            <span id="scoreDisplay">Score: 0 of 1000</span>
-          </div>
+      
+      <!-- Sticky Question Header so timer and quit are always visible -->
+      <div class="quiz-sticky-header">
+        <div id="timerDisplay" class="timer-badge">15s</div>
+        <div class="q-meta">
+          <span id="qCounter">QUESTION 1 OF 10</span><br/>
+          <span id="scoreDisplay">Score: 0 of 1000</span>
         </div>
+        <button class="btn-quit-header" onclick="confirmQuit()">Quit</button>
+      </div>
 
+      <div class="card">
+        <div id="categoryBanner" class="quiz-category-badge" style="display:none;">EASY CHALLENGE (100 PTS EACH)</div>
         <div id="qText" class="question-title">Loading Question...</div>
 
         <div id="optionsContainer" class="options-grid"></div>
@@ -1061,23 +1048,16 @@
         <div id="studyBox" class="study-box">
           <span id="verseRef" class="verse-badge">📖 Genesis 1:1</span>
           <div id="bibleFact" class="bible-fact"></div>
-          
-          <div class="game-study-tip">
-            🔍 Deepen Your Study: Explore this chapter further in <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">The ESV Study Bible on Amazon ↗</a>
-            <div class="disclaimer-box" style="margin-top: 8px; font-size: 0.76rem;">
-              As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
-            </div>
-          </div>
 
           <div class="card-actions">
             <button id="starBtn" class="btn-star" onclick="toggleSaveCurrentCard()">⭐ Save</button>
             <button id="nextBtn" class="btn-next-action" onclick="nextQuestion()">Next Question ➔</button>
           </div>
-          <button class="btn-quit-study" onclick="confirmQuit()">Quit - Go To Main Menu</button>
         </div>
       </div>
     </div>
 
+    <!-- SCREEN 3: GAME OVER -->
     <div id="gameOverScreen" class="screen">
       <div class="card" style="text-align: center;">
         <h2 style="color: var(--primary-maroon); font-size: 1.6rem;">Round Completed!</h2>
@@ -1087,8 +1067,6 @@
           <div id="encouragementText" class="encouragement-text"></div>
           <div id="encouragementVerse" class="encouragement-verse"></div>
         </div>
-
-        <div id="pbBanner" style="display: none; margin-top: 14px; background: var(--gold-light); color: var(--accent-gold); padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.92rem;">🎉 New Personal Best!</div>
 
         <div class="score-actions-row">
           <button id="saveScoreBtn" class="btn-score-action" onclick="saveScorePage()">⭐ Save Page</button>
@@ -1101,9 +1079,17 @@
       <button class="btn-start-pill" onclick="startGame()">PLAY AGAIN (10 QUESTIONS)</button>
     </div>
 
+    <!-- SCREEN 4: PERSONAL BESTS & SCORE HISTORY -->
     <div id="bestScoreScreen" class="screen">
-      <div class="card">
-        <label class="section-label">🏆 Personal Best Scores</label>
+      <!-- Teal Header Pill for Score Dashboard -->
+      <div class="vibrant-banner-pill" style="background: #168661;">
+        <h3>🏆 SCORE DASHBOARD</h3>
+        <p>Personal Records & Recent Achievements</p>
+      </div>
+
+      <!-- Box 1 retains warm gold outline -->
+      <div class="card" style="border: 2px solid var(--accent-gold);">
+        <label class="section-label">All-Time High Scores</label>
         <div class="pb-grid">
           <div class="pb-box"><label>Easy</label><span id="pbEasy">----</span></div>
           <div class="pb-box"><label>Medium</label><span id="pbMedium">----</span></div>
@@ -1112,153 +1098,109 @@
         </div>
       </div>
 
-      <div class="featured-amazon-card">
-        <div class="featured-tag">📚 Suggested Study Resource</div>
-        <div id="featBookTitle" class="featured-title">The ESV Study Bible (Hardcover)</div>
-        <div id="featBookDesc" class="featured-desc">Comprehensive study notes and maps designed to help you understand Scripture in deep detail.</div>
-        <a id="featBookLink" href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
-        <div class="disclaimer-box" style="margin-top: 12px; font-size: 0.8rem; background: rgba(255, 255, 255, 0.7);">
-          As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
-        </div>
+      <!-- History Boxes with Clean Maroon Outline -->
+      <div class="progress-card">
+        <div class="progress-card-title"><span>Easy Challenge History</span><span>Max: 1000 pts</span></div>
+        <ul id="historyEasy" class="progress-list"></ul>
       </div>
 
-      <div class="card">
-        <label class="section-label">📜 Score History (Top 5 Scores)</label>
-
-        <div class="progress-card" style="margin-top: 12px;">
-          <div class="progress-card-title"><span>Easy Challenge</span><span>Max: 1000 pts</span></div>
-          <ul id="historyEasy" class="progress-list"></ul>
-        </div>
-
-        <div class="progress-card">
-          <div class="progress-card-title"><span>Medium Challenge</span><span>Max: 2000 pts</span></div>
-          <ul id="historyMedium" class="progress-list"></ul>
-        </div>
-
-        <div class="progress-card">
-          <div class="progress-card-title"><span>Hard Challenge</span><span>Max: 3000 pts</span></div>
-          <ul id="historyHard" class="progress-list"></ul>
-        </div>
-
-        <div class="progress-card">
-          <div class="progress-card-title"><span>Random Mix</span><span>Dynamic Max</span></div>
-          <ul id="historyRandom" class="progress-list"></ul>
-        </div>
+      <div class="progress-card">
+        <div class="progress-card-title"><span>Medium Challenge History</span><span>Max: 2000 pts</span></div>
+        <ul id="historyMedium" class="progress-list"></ul>
       </div>
 
-      <div class="cross-promo-card">
-        <p>📖 Looking to strengthen your daily study with trusted Bibles and devotional books?</p>
-        <button class="btn-cross-promo" onclick="showBookstoreScreen()">📚 Explore Curated Bookstore</button>
+      <div class="progress-card">
+        <div class="progress-card-title"><span>Hard Challenge History</span><span>Max: 3000 pts</span></div>
+        <ul id="historyHard" class="progress-list"></ul>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-card-title"><span>Random Mix History</span><span>Dynamic Max</span></div>
+        <ul id="historyRandom" class="progress-list"></ul>
       </div>
     </div>
 
+    <!-- SCREEN 5: SAVED ITEMS -->
     <div id="savedScreen" class="screen">
-      <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <label class="section-label">📁 Saved Questions & Rounds</label>
-          <button onclick="clearSavedCards()" style="background:none; border:none; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; text-decoration: underline;">Clear All</button>
-        </div>
-        
-        <div class="home-study-tip" style="margin-top: 0; margin-bottom: 14px;">
-          ✍️ Recommended Devotional: <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" onclick="checkOnlineLink(event)">Daily Faith & Prayer Gratitude Journal</a>
-          <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.78rem;">
-            As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
-          </div>
-        </div>
-
-        <div id="savedCardsContainer"></div>
+      <!-- Warm Terracotta Coral Pill (#E07A5F) for SAVED Screen -->
+      <div class="vibrant-banner-pill saved-banner-pill">
+        <h3>SAVED</h3>
+        <p>Your Bookmarked Scripture Verses & Quiz Rounds</p>
       </div>
 
-      <div class="cross-promo-card">
-        <p>🖼️ Fill your prayer space or home with scripture declarations.</p>
-        <button class="btn-cross-promo" onclick="showWallArtScreen()">🖼️ Browse Scripture Wall Art</button>
+      <!-- Informational Device Storage & Share Tip Box -->
+      <div class="disclaimer-box">
+        Your bookmarked scriptures and saved score pages are stored securely on this device. Clearing your browser data will clear this list.<br/><br/>
+        <em>Tip: To keep a permanent record of your favorite reflections, use the Share button on any score card to email or text them to yourself.</em>
       </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px;">
+        <span class="section-label">Saved Collection</span>
+        <button onclick="clearSavedCards()" style="background:none; border:none; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; text-decoration: underline;">Clear All</button>
+      </div>
+
+      <!-- Each item is a separate elevated card -->
+      <div id="savedCardsContainer" style="display: flex; flex-direction: column; gap: 14px;"></div>
+
+      <!-- Etsy Ad placed cleanly on Saved page -->
+      <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" target="_blank" rel="noopener noreferrer" class="btn-full-etsy-collection" onclick="checkOnlineLink(event)">
+        🛍️ Explore Scripture Wall Art on Etsy ↗
+      </a>
     </div>
 
-    <div id="bookstoreScreen" class="screen">
-      <div class="store-banner">
-        <h3>BOOKSTORE</h3>
-        <p>Curated Bibles & Resources To Strengthen Your Walk</p>
-      </div>
-
-      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
-        As an Amazon Associate I earn from qualifying purchases.<br/>(Tester note: Affiliation is not active / future enhancement.)
-      </div>
-
-      <div class="section-category">Study Bibles</div>
-      <div class="book-item-card">
-        <h4>The ESV Study Bible (Hardcover)</h4>
-        <p>Comprehensive study notes, maps, and commentary designed to help you understand Scripture in deep, accessible detail.</p>
-        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
-      </div>
-      <div class="book-item-card">
-        <h4>The MacArthur Study Bible (NKJV)</h4>
-        <p>Uncompromising verse-by-verse theological explanations from one of the most trusted pastors of our generation.</p>
-        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
-      </div>
-
-      <div class="section-category">Prayer & Reflection</div>
-      <div class="book-item-card">
-        <h4>Daily Faith & Prayer Gratitude Journal</h4>
-        <p>A guided space to record what God is speaking to your heart, track answers to prayer, and renew your thoughts daily.</p>
-        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
-      </div>
-
-      <div class="section-category">Additional Books</div>
-      <div class="book-item-card">
-        <h4>Mere Christianity — C.S. Lewis</h4>
-        <p>The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.</p>
-        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
-      </div>
-      <div class="book-item-card">
-        <h4>The Pursuit of God — A.W. Tozer</h4>
-        <p>A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</p>
-        <a href="https://www.amazon.com?tag=YOUR_AFFILIATE_ID" target="_blank" rel="noopener noreferrer" class="btn-amazon-pill" onclick="checkOnlineLink(event)">View on Amazon ↗</a>
-      </div>
-
-      <div class="cross-promo-card">
-        <p>🖼️ Want to add scripture art to your living room or office?</p>
-        <button class="btn-cross-promo" onclick="showWallArtScreen()">🖼️ Explore Handcrafted Faith Prints</button>
-      </div>
-    </div>
-
+    <!-- SCREEN 6: WALL ART -->
     <div id="wallArtScreen" class="screen">
-      <div class="art-header-pill">
+      <!-- BOX 1: Header Pill -->
+      <div class="vibrant-banner-pill">
         <h3>INSPIRED FAITH PRINTS</h3>
-        <p>Scripture Art & Inspiring Decor For Your Home</p>
+        <p>Handcrafted Faith Prints for Your Home or Office</p>
       </div>
 
-      <p class="art-intro-text">
-        Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
-      </p>
-
-      <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 16px;">
-        This link goes to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
+      <!-- BOX 2: Intro Statement -->
+      <div class="quote-intro-box">
+        Transform your living room, office, or prayer space into a sanctuary of faith. Explore our complete collection featuring 37 Biblical Inspiration pieces to uplift your spirit, plus 156 Inspiring Photographs curated to bring peace and beauty to your surroundings.
       </div>
 
+      <!-- BOX 3: Creator Disclosure -->
+      <div class="disclaimer-box">
+        The links below go to an Etsy shop operated by the creator of the Bible Scripture Trivia app.
+      </div>
+
+      <!-- Art Card 1 -->
       <div class="art-card">
         <img src="art1.jpg?v=2" alt="Be Of Good Cheer Art" onerror="this.src='https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80';" />
         <h4>Be Of Good Cheer — John 16:33</h4>
         <p>Floral geometric watercolor printable scripture decor declaring Christ’s victory over the world.</p>
-        <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall" target="_blank" rel="noopener noreferrer" class="btn-etsy-pill" onclick="checkOnlineLink(event)">View on Etsy ↗</a>
+        <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall" target="_blank" rel="noopener noreferrer" class="btn-etsy-pill" onclick="checkOnlineLink(event)">🖼️ View on Etsy ↗</a>
       </div>
 
+      <!-- Art Card 2 -->
       <div class="art-card">
         <img src="art2.jpg?v=2" alt="LOVE Botanical Art" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80';" />
         <h4>"LOVE" — 1 Corinthians 13:4–8</h4>
         <p>Serene botanical wall art print with the timeless scripture declaration that love never fails.</p>
-        <a href="https://www.etsy.com/listing/1378153574/download-print-hang-love-faith-based" target="_blank" rel="noopener noreferrer" class="btn-etsy-pill" onclick="checkOnlineLink(event)">View on Etsy ↗</a>
+        <a href="https://www.etsy.com/listing/1378153574/download-print-hang-love-faith-based" target="_blank" rel="noopener noreferrer" class="btn-etsy-pill" onclick="checkOnlineLink(event)">🖼️ View on Etsy ↗</a>
       </div>
 
-      <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn-full-etsy-collection" onclick="checkOnlineLink(event)">🛍️ Explore The Entire Wall Art Collection on Etsy ↗</a>
-
-      <div class="cross-promo-card">
-        <p>📚 Looking for trusted Study Bibles and reflection journals to deepen your walk?</p>
-        <button class="btn-cross-promo" onclick="showBookstoreScreen()">📚 Visit The BST Bookstore</button>
-      </div>
+      <!-- Bottom Collection Pill -->
+      <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" target="_blank" rel="noopener noreferrer" class="btn-full-etsy-collection" onclick="checkOnlineLink(event)">
+        Surround your household with life–giving truth. Explore our full Etsy collection of inspiring scripture decor and find your favorite verse framed in beautiful design today—featuring 37 Christian prints and 156 other captivating photographs ↗
+      </a>
     </div>
+
   </main>
 
+  <!-- IN-GAME CELEBRATION MODAL (Personal Best Celebration Popup) -->
+  <div id="celebrationModal" class="celebration-modal" onclick="closeCelebrationModal()">
+    <div class="celebration-card" onclick="event.stopPropagation()">
+      <div id="celebrationIcon" style="font-size: 3rem; margin-bottom: 8px;">🎈🎉</div>
+      <div id="celebrationTitle" class="celebration-title">New Personal Best!</div>
+      <p id="celebrationBody" class="celebration-body">You set a brand-new high score! Praise God for your growth in His Word.</p>
+      <button class="btn-celebration-continue" onclick="closeCelebrationModal()">Continue ➔</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS & INFO MODAL (Clean layout matching Speak Life formatting) -->
   <div id="settingsModal" class="modal-overlay" onclick="outsideCloseSettings(event)">
     <div class="modal-card">
       <div class="modal-header">
@@ -1266,9 +1208,10 @@
         <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
       </div>
 
-      <div class="settings-section-title">About the App</div>
+      <!-- 1. ABOUT AT THE TOP -->
+      <div class="settings-section-title">About Bible Scripture Trivia</div>
       <div class="about-box">
-        <strong>Bible Scripture Trivia (BST)</strong> is an uplifting, engaging way to discover, learn, and grow in the Word of God. We believe studying the Bible should never feel dry, boring, or intimidating—it should be an exciting journey of discovery that sparks curiosity and deepens your faith.<br/><br/>
+        <strong>Bible Scripture Trivia</strong> is an uplifting, engaging way to discover, learn, and grow in the Word of God. We believe studying the Bible should never feel dry, boring, or intimidating—it should be an exciting journey of discovery that sparks curiosity and deepens your faith.<br/><br/>
         • <strong>Learn & Memorize:</strong> Designed to teach and educate believers of all ages, helping you hide God’s timeless truth in your heart through quick, active recall.<br/>
         • <strong>The Scripture Standard:</strong> Every single question connects directly to primary chapter-and-verse proof text, turning every quiz round into a genuine mini-Bible study.<br/>
         • <strong>Pure Truth, Zero Clutter:</strong> No trick questions, no tedious filler, and no intrusive ads—just life-giving Scripture across all 66 books of the Bible, ready whenever and wherever you have a few minutes.<br/><br/>
@@ -1276,71 +1219,74 @@
         <em>“Your word is a lamp for my feet, a light on my path.” — Psalm 119:105</em>
       </div>
 
-      <div class="settings-section-title">App Settings</div>
-      <a href="#" class="settings-item" onclick="openStorePlaceholder(event)">
-        <span>Rate the App ★★★★★</span>
-        <span class="link-arrow">↗</span>
-      </a>
-      <div class="settings-item">
-        <span>Daily Reminders</span>
-        <input type="checkbox" id="dailyReminderToggle" onchange="toggleReminder(this)" style="width: 20px; height: 20px; accent-color: var(--primary-maroon); cursor: pointer;" />
+      <!-- 2. QUICK INSTRUCTIONS & HOW TO PLAY -->
+      <div class="settings-section-title">How to Play & Navigate</div>
+      <div class="instruction-guide-card">
+        <div class="guide-step">🎯 <strong>How to Play:</strong> Select a difficulty level (Easy, Medium, Hard, or Random Mix) on the home screen and tap "START GAME". You will face a 10-question Scripture sprint with 15 seconds per question. Read the prompt, select your answer, and review the revealed Scripture chapter-and-verse proof text to deepen your Bible knowledge!</div>
+        <div class="guide-step">📖 <strong>Trivia Tab:</strong> Return to the main menu at any time to start a new quiz round.</div>
+        <div class="guide-step">🏆 <strong>Score History:</strong> Tracks your personal best high scores and top 5 recent rounds.</div>
+        <div class="guide-step">📁 <strong>Saved Tab:</strong> Tap ⭐ Save on any question card or score round to keep it for reflection.</div>
+        <div class="guide-step">🖼️ <strong>Wall Art Tab:</strong> Explore handcrafted scripture wall art prints for your home or office.</div>
+        <div class="guide-step">📤 <strong>Share Tab:</strong> Share your active screen, scripture insights, or high score with friends!</div>
       </div>
-      <div class="settings-desc">Receive gentle daily reminders to spend time in God's Word.</div>
-      <a href="#" class="settings-item" onclick="clearAllAppData(event)" style="color: var(--wrong);">
-        <span>Clear Saved Local Data</span>
-        <span class="link-arrow">🗑️</span>
-      </a>
-      <div class="settings-desc">Resets personal bests, score history, and saved bookmarks.</div>
 
-      <div class="settings-section-title">Policies & Disclosures</div>
-      <a href="https://your-privacy-policy-link-here" target="_blank" rel="noopener noreferrer" class="settings-item" onclick="checkOnlineLink(event)">
-        <span>Privacy Policy</span>
-        <span class="link-arrow">↗</span>
+      <!-- 3. SEND FEEDBACK (Clean Speak Life Row Format) -->
+      <div class="settings-section-title">Feedback & Support</div>
+      <a href="https://forms.gle/RKFwXWfKqGRRRh8d7" target="_blank" rel="noopener noreferrer" class="settings-item" onclick="checkOnlineLink(event)">
+        <div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main);">Send Feedback / Bug Report</div>
+          <div class="settings-desc">Help us test and improve before our App Store release.</div>
+        </div>
+        <span style="font-size: 1.15rem; color: var(--text-muted); font-weight: 800;">↗</span>
       </a>
+
+      <!-- 4. APP DATA RESET -->
+      <div class="settings-section-title">App Data</div>
+      <a href="#" class="settings-item" onclick="clearAllAppData(event)" style="color: var(--wrong);">
+        <div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--wrong);">Clear Saved Local Data</div>
+          <div class="settings-desc">Resets personal bests, score history, and saved bookmarks.</div>
+        </div>
+        <span>🗑️</span>
+      </a>
+
+      <!-- 5. POLICIES & DISCLOSURES -->
+      <div class="settings-section-title">Policies & Disclosures</div>
       <div class="settings-item" style="cursor: default; border-bottom: none;">
-        <span>Affiliate & Shop Disclosures</span>
+        <span>Shop & Affiliate Disclosure</span>
       </div>
-      <div class="settings-desc">Bible Scripture Trivia participates in affiliate partner programs with Amazon and Etsy, earning a small commission on qualifying purchases at no extra cost to you.</div>
+      <div class="settings-desc">The links inside the Wall Art section lead to an Etsy shop owned and operated by the creator of Bible Scripture Trivia.</div>
       <div class="settings-item" style="cursor: default; border-bottom: none;">
         <span>Copyright Notice</span>
       </div>
-      <div class="settings-desc">© 2026 Bible Scripture Trivia (BST). All Scripture quotations are used for educational and devotional purposes.</div>
-
-      <div class="settings-section-title">Feedback & Contact</div>
-      <a href="https://forms.gle/your-google-form-here" target="_blank" rel="noopener noreferrer" class="settings-item" onclick="checkOnlineLink(event)">
-        <span>Send Feedback / Bug Report</span>
-        <span class="link-arrow">↗</span>
-      </a>
-      <a href="mailto:support@yourdomain.com" class="settings-item">
-        <span>Support Email</span>
-        <span class="link-arrow">✉️</span>
-      </a>
+      <div class="settings-desc">© 2026 Bible Scripture Trivia. All Scripture quotations are used for educational and devotional purposes.</div>
     </div>
   </div>
 
   <div id="offlineToast" class="offline-toast">You are offline. Connect to the internet to view external links.</div>
 
+  <!-- FLOATING BOTTOM NAVIGATION (5-BUTTON BALANCED FOOTER PILL WITH DYNAMIC SHARE) -->
   <div class="bottom-nav-wrapper">
     <nav id="bottomNav" class="bottom-nav">
-      <button id="navGame" class="nav-item active" onclick="showHomeScreen()">
+      <button id="navGame" class="nav-item current-screen" onclick="showHomeScreen()">
         <span class="nav-icon">📖</span>
         <span>Trivia</span>
       </button>
       <button id="navBest" class="nav-item" onclick="showPersonalBestScreen()">
         <span class="nav-icon">🏆</span>
-        <span>Score History</span>
+        <span>History</span>
       </button>
       <button id="navSaved" class="nav-item" onclick="showSavedScreen()">
         <span class="nav-icon">📁</span>
-        <span>Saved Pages</span>
-      </button>
-      <button id="navBookstore" class="nav-item" onclick="showBookstoreScreen()">
-        <span class="nav-icon">📚</span>
-        <span>Bookstore</span>
+        <span>Saved</span>
       </button>
       <button id="navWallArt" class="nav-item" onclick="showWallArtScreen()">
         <span class="nav-icon">🖼️</span>
         <span>Wall Art</span>
+      </button>
+      <button id="navShare" class="nav-item" onclick="triggerDynamicScreenShare()">
+        <span class="nav-icon">📤</span>
+        <span>Share</span>
       </button>
     </nav>
   </div>
@@ -1382,29 +1328,14 @@
       }, 3000);
     }
 
-    function openStorePlaceholder(event) {
-      event.preventDefault();
-      if (!navigator.onLine) {
-        showOfflineToast();
-        return;
-      }
-      alert("App Store / Google Play rating link will be available once published!");
-    }
-
+    /* Seamless data reset: zero browser popups */
     function clearAllAppData(event) {
       event.preventDefault();
-      if (confirm("Are you sure you want to clear all personal bests, score history, and saved bookmarks? This cannot be undone.")) {
-        localStorage.clear();
-        alert("All local app data has been cleared.");
-        closeSettingsModal();
-        showHomeScreen();
-      }
-    }
-
-    function toggleReminder(checkbox) {
-      if (checkbox.checked) {
-        alert("Daily reminder preference saved! (Note: Browser reminders require notification permissions).");
-      }
+      localStorage.clear();
+      showOfflineToast();
+      document.getElementById('offlineToast').textContent = "All local data has been reset.";
+      closeSettingsModal();
+      showHomeScreen();
     }
 
     function openSettingsModal() {
@@ -1421,6 +1352,19 @@
       }
     }
 
+    /* In-Game Modal for Personal Best */
+    function openCelebrationModal(title, body, icon) {
+      document.getElementById('celebrationTitle').textContent = title;
+      document.getElementById('celebrationBody').textContent = body;
+      document.getElementById('celebrationIcon').textContent = icon || '🎈🎉';
+      document.getElementById('celebrationModal').classList.add('active');
+    }
+
+    function closeCelebrationModal() {
+      document.getElementById('celebrationModal').classList.remove('active');
+    }
+
+    let activeScreenId = 'homeScreen';
     let currentDifficulty = 'easy';
     let currentQuestions = [];
     let currentIndex = 0;
@@ -1429,37 +1373,6 @@
     let timeLeft = 15;
     let timerInterval = null;
     let currentCard = null;
-
-    const rotatingBooks = [
-      {
-        title: "The ESV Study Bible (Hardcover)",
-        desc: "Comprehensive study notes, maps, and commentary designed to help you understand Scripture in deep, accessible detail.",
-        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
-      },
-      {
-        title: "Daily Faith & Prayer Gratitude Journal",
-        desc: "A guided space to record what God is speaking to your heart, track answers to prayer, and renew your thoughts daily.",
-        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
-      },
-      {
-        title: "Mere Christianity — C.S. Lewis",
-        desc: "The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.",
-        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
-      },
-      {
-        title: "The Pursuit of God — A.W. Tozer",
-        desc: "A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.",
-        link: "https://www.amazon.com?tag=YOUR_AFFILIATE_ID"
-      }
-    ];
-
-    function updateRotatingBook() {
-      const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
-      const book = rotatingBooks[dayOfYear % rotatingBooks.length];
-      document.getElementById('featBookTitle').textContent = book.title;
-      document.getElementById('featBookDesc').textContent = book.desc;
-      document.getElementById('featBookLink').href = book.link;
-    }
 
     function setDifficulty(lvl, btnElement) {
       currentDifficulty = lvl;
@@ -1482,15 +1395,10 @@
 
     function startGame() {
       if (typeof questionBank === 'undefined' || !Array.isArray(questionBank) || questionBank.length === 0) {
-        alert("Please make sure questions.js is saved in the same folder as index.html!");
+        showOfflineToast();
+        document.getElementById('offlineToast').textContent = "Questions file loading. Please wait...";
         return;
       }
-
-      const banner = document.getElementById('categoryBanner');
-      if (currentDifficulty === 'easy') banner.textContent = "EASY CHALLENGE (100 PTS EACH)";
-      else if (currentDifficulty === 'medium') banner.textContent = "MEDIUM CHALLENGE (200 PTS EACH)";
-      else if (currentDifficulty === 'hard') banner.textContent = "HARD CHALLENGE (300 PTS EACH)";
-      else banner.textContent = "RANDOM MIX CHALLENGE";
 
       let pool = [];
       if (currentDifficulty === 'random') {
@@ -1500,7 +1408,8 @@
       }
 
       if (pool.length === 0) {
-        alert("Error: No questions found for difficulty: " + currentDifficulty + ". Total questionBank length is " + questionBank.length);
+        showOfflineToast();
+        document.getElementById('offlineToast').textContent = "Loading question category...";
         return;
       }
 
@@ -1537,7 +1446,7 @@
       const q = currentQuestions[currentIndex];
       currentCard = q;
 
-      document.getElementById('qCounter').textContent = `Q ${currentIndex + 1}/10`;
+      document.getElementById('qCounter').textContent = `QUESTION ${currentIndex + 1} OF 10`;
       document.getElementById('scoreDisplay').textContent = `Score: ${score} of ${maxPossibleScore}`;
       document.getElementById('qText').textContent = q.q;
 
@@ -1591,6 +1500,79 @@
       }, 1000);
     }
 
+    /* Falling Confetti Animation for Perfect 10/10 Score */
+    function launchConfetti() {
+      const count = 90;
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'fixed';
+        particle.style.width = '8px';
+        particle.style.height = '12px';
+        particle.style.backgroundColor = ['#831843', '#D97706', '#16A34A', '#51B6BE', '#FEF08A'][Math.floor(Math.random() * 5)];
+        particle.style.top = '-15px';
+        particle.style.left = (Math.random() * 100) + 'vw';
+        particle.style.borderRadius = '2px';
+        particle.style.zIndex = '9999';
+        particle.style.pointerEvents = 'none';
+        document.body.appendChild(particle);
+
+        const speed = Math.random() * 4 + 3.5;
+        const drift = (Math.random() - 0.5) * 3;
+        let posY = -15;
+        let posX = parseFloat(particle.style.left);
+        let rotation = Math.random() * 360;
+
+        const anim = setInterval(() => {
+          posY += speed;
+          posX += drift;
+          rotation += 6;
+          particle.style.top = posY + 'px';
+          particle.style.left = posX + 'vw';
+          particle.style.transform = `rotate(${rotation}deg)`;
+
+          if (posY > window.innerHeight) {
+            clearInterval(anim);
+            particle.remove();
+          }
+        }, 20);
+      }
+    }
+
+    /* Drifting Balloon Drop for New Personal Best */
+    function launchBalloonDrop() {
+      const balloons = ['🎈', '🎉', '🎊', '🎈', '🎈'];
+      const count = 35;
+      for (let i = 0; i < count; i++) {
+        const balloon = document.createElement('div');
+        balloon.style.position = 'fixed';
+        balloon.style.fontSize = (Math.random() * 1.4 + 1.6) + 'rem';
+        balloon.textContent = balloons[Math.floor(Math.random() * balloons.length)];
+        balloon.style.top = '-50px';
+        balloon.style.left = (Math.random() * 95) + 'vw';
+        balloon.style.zIndex = '9999';
+        balloon.style.pointerEvents = 'none';
+        balloon.style.opacity = '0.9';
+        document.body.appendChild(balloon);
+
+        const speed = Math.random() * 2.8 + 2.2;
+        const drift = (Math.random() - 0.5) * 2;
+        let posY = -50;
+        let posX = parseFloat(balloon.style.left);
+
+        const anim = setInterval(() => {
+          posY += speed;
+          posX += drift;
+          balloon.style.top = posY + 'px';
+          balloon.style.left = posX + 'vw';
+
+          if (posY > window.innerHeight) {
+            clearInterval(anim);
+            balloon.remove();
+          }
+        }, 25);
+      }
+    }
+
     function selectAnswer(btnElement, selectedOpt, questionObj) {
       clearInterval(timerInterval);
 
@@ -1607,6 +1589,11 @@
         document.getElementById('scoreDisplay').textContent = `Score: ${score} of ${maxPossibleScore}`;
         banner.classList.add('correct');
         banner.textContent = `✓ Correct! (+${points} pts)`;
+
+        /* Immediate Confetti Drop upon answering the 10th question with a perfect score */
+        if (currentIndex === 9 && score === maxPossibleScore) {
+          launchConfetti();
+        }
       } else {
         btnElement.classList.add('wrong-glow');
         allBtns.forEach(btn => {
@@ -1655,11 +1642,10 @@
       }
     }
 
+    /* Seamless quit: zero browser popups */
     function confirmQuit() {
-      if (confirm("Quit this game and return to the main menu?")) {
-        clearInterval(timerInterval);
-        showHomeScreen();
-      }
+      clearInterval(timerInterval);
+      showHomeScreen();
     }
 
     function endGame() {
@@ -1692,9 +1678,9 @@
       if (isNewPB) {
         pbs[currentDifficulty] = score;
         localStorage.setItem('bstPersonalBests', JSON.stringify(pbs));
-        document.getElementById('pbBanner').style.display = 'block';
-      } else {
-        document.getElementById('pbBanner').style.display = 'none';
+        /* Triggers falling balloons & celebratory in-game modal on Score Page */
+        launchBalloonDrop();
+        openCelebrationModal("New Personal Best!", `You set a brand-new high score of ${score} points! Praise God for your growth in His Word.`, "🎈🎉");
       }
 
       let historyKey = `bstHistory_${currentDifficulty}`;
@@ -1735,16 +1721,45 @@
     }
 
     function shareScore() {
-      const shareMsg = `I just scored ${score} of ${maxPossibleScore} points on Bible Scripture Trivia (BST)! Can you beat my score?`;
+      const shareMsg = `I just scored ${score} of ${maxPossibleScore} points on Bible Scripture Trivia! Can you beat my score?`;
+      executeShare('Bible Scripture Trivia', shareMsg, window.location.href);
+    }
+
+    /* Share specific individual item from Saved Collection */
+    function shareIndividualSavedItem(ref, q, answer, fact) {
+      const msg = `📖 Saved on Bible Scripture Trivia:\n\n${q}\nAnswer: ${answer}\n${fact} (${ref})\n\nTest your Bible knowledge here:`;
+      executeShare('Bible Scripture Trivia', msg, window.location.href);
+    }
+
+    /* Dynamic Screen Share: Shares whatever screen the user is currently viewing */
+    function triggerDynamicScreenShare() {
+      let title = "Bible Scripture Trivia";
+      let text = "Test your Bible knowledge with me on Bible Scripture Trivia! Play online or offline:";
+      let url = window.location.href;
+
+      if (activeScreenId === 'savedScreen') {
+        text = "I'm reviewing my bookmarked scriptures and quiz rounds on Bible Scripture Trivia! Join me:";
+      } else if (activeScreenId === 'bestScoreScreen') {
+        let pbs = JSON.parse(localStorage.getItem('bstPersonalBests') || '{}');
+        let easyScore = pbs['easy'] || 0;
+        let medScore = pbs['medium'] || 0;
+        text = `Check out my high scores on Bible Scripture Trivia (Easy: ${easyScore} pts, Medium: ${medScore} pts)! Can you beat me?`;
+      } else if (activeScreenId === 'wallArtScreen') {
+        title = "Inspired Faith Prints";
+        text = "Surround your home with God's Word! Explore handcrafted scripture wall art prints from Inspired Faith Prints:";
+        url = "https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090";
+      }
+
+      executeShare(title, text, url);
+    }
+
+    function executeShare(title, text, url) {
       if (navigator.share) {
-        navigator.share({
-          title: 'Bible Scripture Trivia (BST)',
-          text: shareMsg,
-          url: window.location.href
-        }).catch(() => {});
+        navigator.share({ title: title, text: text, url: url }).catch(() => {});
       } else {
-        navigator.clipboard.writeText(`${shareMsg} ${window.location.href}`);
-        alert("Score and link copied to clipboard!");
+        navigator.clipboard.writeText(`${text} ${url}`);
+        showOfflineToast();
+        document.getElementById('offlineToast').textContent = "Share link copied to clipboard!";
       }
     }
 
@@ -1756,19 +1771,18 @@
     }
 
     function clearSavedCards() {
-      if (confirm("Remove all saved questions & pages?")) {
-        localStorage.removeItem('bstSavedCards');
-        renderSavedCards();
-      }
+      localStorage.removeItem('bstSavedCards');
+      renderSavedCards();
     }
 
+    /* Each saved item rendered with its own working Share and Remove buttons */
     function renderSavedCards() {
       const container = document.getElementById('savedCardsContainer');
       const saved = JSON.parse(localStorage.getItem('bstSavedCards') || '[]');
       container.innerHTML = '';
 
       if (saved.length === 0) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align:center; padding:12px;">No saved items yet. Trial ⭐ Save during any quiz or score screen!</p>`;
+        container.innerHTML = `<div class="card" style="text-align:center; color: var(--text-muted); font-size: 0.9rem;">No saved items yet. Tap ⭐ Save during any quiz or score screen!</div>`;
         return;
       }
 
@@ -1778,11 +1792,14 @@
         div.innerHTML = `
           <div class="saved-card-header">
             <span class="verse-badge">📖 ${item.ref}</span>
-            <button class="btn-remove" onclick="removeSingleCard('${item.ref}')">✕ Remove</button>
+            <div class="saved-card-actions">
+              <button class="btn-card-share" onclick="shareIndividualSavedItem('${item.ref}', '${item.q.replace(/'/g, "\\'")}', '${item.answer.replace(/'/g, "\\'")}', '${item.fact.replace(/'/g, "\\'")}')">📤 Share</button>
+              <button class="btn-remove" onclick="removeSingleCard('${item.ref}')">✕ Remove</button>
+            </div>
           </div>
-          <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 2px;">${item.q}</div>
-          <div style="font-size: 0.85rem; color: var(--correct); font-weight: 700; margin-bottom: 6px;">${item.answer}</div>
-          <div style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">${item.fact}</div>
+          <div style="font-size: 0.95rem; font-weight: 800; margin-bottom: 4px;">${item.q}</div>
+          <div style="font-size: 0.88rem; color: var(--correct); font-weight: 800; margin-bottom: 6px;">${item.answer}</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.45;">${item.fact}</div>
         `;
         container.appendChild(div);
       });
@@ -1820,15 +1837,19 @@
     }
 
     function showScreen(screenId) {
+      activeScreenId = screenId;
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(screenId).classList.add('active');
       window.scrollTo(0, 0);
     }
 
+    /* Grays out and disables current active tab */
     function setActiveNav(navId) {
-      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('current-screen');
+      });
       if (document.getElementById(navId)) {
-        document.getElementById(navId).classList.add('active');
+        document.getElementById(navId).classList.add('current-screen');
       }
     }
 
@@ -1844,7 +1865,6 @@
       document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
       setActiveNav('navBest');
       renderPersonalBests();
-      updateRotatingBook();
       showScreen('bestScoreScreen');
     }
 
@@ -1854,13 +1874,6 @@
       setActiveNav('navSaved');
       renderSavedCards();
       showScreen('savedScreen');
-    }
-
-    function showBookstoreScreen() {
-      clearInterval(timerInterval);
-      document.querySelector('.bottom-nav-wrapper').style.display = 'flex';
-      setActiveNav('navBookstore');
-      showScreen('bookstoreScreen');
     }
 
     function showWallArtScreen() {

@@ -1,0 +1,742 @@
+================================================================================
+Version: 2 (Testing Phase for 1 and development for 2)
+PROJECT HANDOFF SUMMARY: BIBLE SCRIPTURE TRIVIA (BST)
+================================================================================
+
+1. VERSION & WORKFLOW CONTEXT
+--------------------------------------------------------------------------------
+* Current State: Version 1 Testing Phase (preparing development for Version 2).
+* App Name: Bible Scripture Trivia (BST)
+* Project Folder on Computer: "bible-scripture-trivia"
+* Developer Workflow:
+  - Code is built and edited locally on a computer using Visual Studio Code (VS Code).
+  - Local testing is done in the browser using the VS Code "Live Server" extension.
+  - Project files (index.html, questions.js, images/) are stored directly on the user's hard drive.
+  - When switching AI chat sessions, the user uploads project files directly into the prompt.
+  - Next deployment step will be pushing to GitHub Pages to test as a mobile Progressive Web App (PWA) on an actual phone.
+
+
+2. APP OVERVIEW & CORE RULES
+--------------------------------------------------------------------------------
+* Purpose: A fast, encouraging, educational Christian trivia app designed to teach, train, and help users memorize Scripture.
+* Tech Stack: Clean, modern, lightweight Progressive Web App (PWA) built using vanilla HTML5, CSS3, and JavaScript. Zero external frameworks, zero API keys required during gameplay. Ready for Capacitor or PWABuilder store-wrapping later.
+* Visual Styling & Colors:
+  - Clean & Light Theme: Soft warm blush/cream background (#FDFBFB) with crisp white cards (#FFFFFF).
+  - Primary Brand Accent: Rich, warm, enthusiastic Maroon (#831843).
+  - Highlight Accent: Warm Honey Amber (#D97706).
+  - Urgency Timer: High-contrast Sunflower Yellow badge (#FACC15) with bold dark text (#0F172A).
+  - Feedback Colors: Friendly Green (#16A34A) for correct, gentle Red (#DC2626) for incorrect.
+* UI/UX Rules:
+  - Mobile-First: Sized comfortably for phone screens (max container width: 440px).
+  - Header: Centered title "Bible Scripture Trivia (BST)", with tagline removed.
+  - White Space: Generous spacing (two lines of separation) between content card boxes.
+  - Question Header: 15-second yellow countdown timer sits directly inside the question card header next to the question counter (eliminates eye travel lag).
+  - Answer Locking: Buttons lock immediately upon selection to prevent multiple taps.
+  - Wording Rule: Always use the word "Incorrect"—never use the word "Wrong".
+  - Scripture Standard: Every question card must quote or cite the exact chapter and verse that explicitly proves the correct answer (no vague background trivia).
+
+
+3. WHAT HAS BEEN CODED & COMPLETED (VERSION 1)
+--------------------------------------------------------------------------------
+* Screen 1: Home / Menu
+  - Heading: "Bible Scripture Trivia" with bold, italicized subtitle: "10 scripture questions. 10 seconds per question."
+  - Difficulty Selector: 4 softened pill buttons: Easy (100 pts), Medium (200 pts), Hard (300 pts), and Random Mix.
+  - Centered Start Pill: A compact, centered pill button labeled "START GAME (10 QUESTIONS)".
+  - Duplicate "View Personal Bests" button has been removed from this screen (now lives in the bottom nav).
+
+* Screen 2: Active Gameplay Screen
+  - Integrated header with question counter (e.g., "Q 1/10"), current score, and yellow 15-second countdown timer.
+  - 15-Second Timer: Flashes red with urgency during the final 5 seconds. Freezes instantly when an answer is tapped or time expires.
+  - Options Grid: 4 multiple-choice or True/False buttons that highlight green for correct and red for incorrect.
+  - Answer Status Banner: Sits directly between the answer buttons and the study card ("✓ Correct! (+pts)", "✗ Incorrect", or "⏰ Time's Up!").
+  - Scripture Study Box: Features a top hero badge with exact Book, Chapter, and Verse (e.g., 📖 GENESIS 37:3), followed by direct Scripture proof text.
+  - Action Buttons: "⭐ Save" button (toggles to "⭐ Saved!" when tapped) and a navigation button:
+    * Displays "Next Question ➔" on Questions 1 through 9.
+    * Automatically switches to "See Final Score 🏆" on Question 10.
+  - Top "← Quit" button: Safely pauses the timer and returns to the home menu.
+
+* Screen 3: Game Over Screen
+  - Displays final score and a "New Personal Best!" banner if the high score was broken.
+  - Tiered Biblical Encouragement System: Automatically evaluates the user's score and displays an authentic, appropriate spiritual encouragement with Scripture:
+    * Tier 1 (9-10 correct): Psalm 119:105
+    * Tier 2 (7-8 correct): Colossians 3:16
+    * Tier 3 (4-6 correct): 2 Peter 3:18
+    * Tier 4 (0-3 correct): Matthew 7:7
+  - Navigation buttons: "PLAY AGAIN (10 QUESTIONS)", "VIEW PERSONAL BESTS", and "Back to Main Menu".
+
+* Screen 4: Personal Best Screen
+  - 4-box dashboard displaying best scores for Easy, Medium, Hard, and Random (shows "----" if unplayed).
+  - Middle Featured Amazon Card: Sits directly between Personal Bests and the back button.
+  - Automatic Rotation: Automatically cycles through recommended Christian study books/journals every few days based on the calendar date.
+  - Button: "View on Amazon ↗" formatted for future Amazon affiliate tracking.
+
+* Screen 5: Saved Questions Screen
+  - Displays cards saved during gameplay with the Scripture reference, question, correct answer, and study note.
+  - Individual Delete: Every saved card has an individual "✕ Remove" button.
+  - Clear All button with confirmation popup.
+
+* Screen 6: Bookstore Screen (Mirrored from Speak-Life app)
+  - Curved teal header banner: "BOOKSTORE / Curated Bibles & Resources To Strengthen Your Walk".
+  - Structured categories: "Study Bibles", "Prayer & Reflection", "Additional Books".
+  - Clean cards with book titles, descriptions, and "View on Amazon ↗" buttons.
+  - Amazon Affiliate Legal Disclaimer box with dashed borders at the bottom.
+
+* Screen 7: Wall Art Screen (Mirrored from Speak-Life app)
+  - Displays art showcase cards pulling images from the local "images/" folder (e.g., art1.jpg, art2.jpg) with purchase/order buttons.
+
+* Screen 8: Mirrored 6-Button Bottom Navigation Bar
+  - Fixed compact bar at the bottom with 6 icons:
+    1. Game (Trivia home)
+    2. Personal Bests (Trophy icon)
+    3. Saved Qs (Folder icon)
+    4. Bookstore (Books icon)
+    5. Wall Art (Framed picture icon)
+    6. Share (Native device share sheet)
+  - Auto-Hide Safety: Footer automatically hides during the 15-second question countdown to prevent misclicks, reappearing when the answer is revealed.
+
+* Game Logic:
+  - True Fisher-Yates smart shuffle algorithm.
+  - "Recent Question Memory": Tracks recently seen questions to prevent back-to-back repeats between games.
+
+
+4. CURRENTLY WORKING ON
+--------------------------------------------------------------------------------
+* Fixing the question bank loading error so the app starts cleanly without any popups.
+* Verifying that the 15-second timer, randomized questions, and all 6 footer tabs work in harmony in local testing.
+
+
+5. KNOWN BUGS, OUTSTANDING ISSUES & TECHNICAL DEBT
+--------------------------------------------------------------------------------
+* PRIORITY #1 ITEM TO WORK ON: THE QUESTION FILE BUG
+  - Symptom: When tapping "START GAME (10 QUESTIONS)", a browser popup appears:
+    "127.0.0.1:5500 says: Please make sure questions.js is in the same folder."
+  - Root Cause:
+    1. Earlier generation blocks of questions.js contained escaped dialogue quotation marks (such as \"Peace, be still!\" and \"Jesus wept.\"). In JavaScript arrays, these backslashes caused syntax errors, causing the entire questions.js file to crash on load.
+    2. Splicing two large blocks (Block 1 and Block 2) caused lines in the user's VS Code editor to get horizontally truncated (e.g., "conquer Can", "conspirators ali").
+    3. Because questions.js fails to parse, the variable "questionBank" is undefined when index.html looks for it.
+  - Solution Required Immediately in New Chat:
+    * Deliver a clean, verified, 100% syntax-error-free questions file where all inner quotes use single quotes ('...') so no backslashes exist.
+    * Do not split or truncate the question bank.
+
+
+6. PENDING VERSION 1 TESTING & LAUNCH TASKS
+--------------------------------------------------------------------------------
+* [ ] Replace questions.js with the clean, working question bank and verify zero red error lines in VS Code.
+* [ ] Verify the 10-question sprint starts without the popup warning.
+* [ ] Test that the 15-second yellow timer counts down and pauses on answer selection.
+* [ ] Verify that question 10 displays "See Final Score 🏆".
+* [ ] Verify that the Game Over screen displays the proper tiered encouragement message based on score.
+* [ ] Phase 4 Launch: Push the files to GitHub Pages (https://rgr-cyber.github.io/bible-scripture-trivia/).
+* [ ] Test "Add to Home Screen" on an iPhone and Android device to verify full-screen PWA functionality.
+
+
+7. FUTURE RELEASES (NEXT VERSION ROADMAP)
+--------------------------------------------------------------------------------
+* Feature #6: "Distance Challenge" (Fair Head-to-Head Multiplayer):
+  - Pre-downloads the identical 10-20 questions to both players' phones to eliminate Wi-Fi or college internet lag.
+  - Both players hit "Go" and race through questions independently.
+  - Scores and total completion times upload at the end to declare the winner (fastest time breaks score ties).
+* Feature #7: Speed Blitz Mode (Timer speeds up as questions progress).
+* Feature #8: Category Selector Mode (Players pick specific themes like Miracles, Gospels, Old Testament).
+* Feature #9: Sound effects & gentle haptic phone vibrations (chimes for correct, urgent tick-tock under 5 seconds).
+* Feature #10: Massive Question Expansion (Expanding to 225+ and eventually 500+ questions across all 66 books of the Bible).
+* Mobile Store Packaging: Wrapping the proven PWA using Capacitor or PWABuilder for the Apple App Store and Google Play Store.
+
+
+8. IMPORTANT GUARDRAILS FOR THE NEXT CHAT
+--------------------------------------------------------------------------------
+* Communication Rule: Always explain everything in plain English with short bullet points and zero technical jargon.
+* Code Delivery Rule: NEVER print a code file unless the user explicitly commands: "Print [file name]".
+* Code Formatting Rule: Whenever code IS printed, provide the CODE BLOCK FIRST, followed by the test checklist AFTER.
+* Tone Rule: Encouraging, respectful, knowledgeable Christian scholarly tone for all Biblical content.
+* Answer Feedback Rule: Always label incorrect answers as "Incorrect" (never use the word "Wrong").
+* Architecture Rule: Keep the 2-file structure intact (index.html for the engine/UI, questions.js for the trivia data).
+================================================================================
+
+================================================================================
+Version: 2 (Testing Phase - Transitioning to Version 3)
+PROJECT HANDOFF SUMMARY: BIBLE SCRIPTURE TRIVIA (BST)
+================================================================================
+
+1. VERSION & WORKFLOW CONTEXT
+--------------------------------------------------------------------------------
+* Version State: Version 2 Testing Phase (moving immediately into Version 3).
+* App Name: Bible Scripture Trivia (BST)
+* Project Folder on Hard Drive: "bible-scripture-trivia"
+* Developer Workflow:
+  - Code is built and edited locally on a PC using Visual Studio Code (VS Code).
+  - Testing is done locally in the web browser using the VS Code "Live Server" extension.
+  - Project files (index.html, questions.js, images/) are stored directly on the user's hard drive.
+  - When switching AI chat sessions, the user uploads project files directly into the prompt.
+  - Deployment step will be pushing to GitHub Pages to test as a mobile Progressive Web App (PWA) on an actual phone.
+
+
+2. APP OVERVIEW & CORE RULES
+--------------------------------------------------------------------------------
+* Purpose: A fast, encouraging, educational Christian trivia app designed to teach, train, and help users memorize Scripture.
+* Tech Stack: Progressive Web App (PWA) built using vanilla HTML5, CSS3, and JavaScript. Zero external frameworks, zero API keys required during gameplay. Ready for Capacitor or PWABuilder store-wrapping later.
+* Visual Styling & Custom Colors:
+  - Background Theme: Vibrant refreshing turquoise/teal (#51B6BE / custom teal) creating high contrast behind white cards.
+  - Floating White Cards: Crisp pure white cards (#FFFFFF) with defined borders (#D8CEC4) and soft elevated drop shadows.
+  - Primary Brand Accent: Rich, warm, deep Maroon (#831843).
+  - Secondary Brand Accents:
+    * Bookstore Header Banner: Deep Emerald Pine Green (#168661).
+    * Wall Art Header Banner & Etsy Collection Button: Rich Berry Rose (#C72A59).
+  - Urgency Countdown Timer: High-contrast Electric Sunflower Yellow badge (#FEF08A) with bold black text (#000000).
+  - Feedback Colors: Friendly Green (#16A34A) for correct, gentle Red (#DC2626) for incorrect.
+* UI/UX Design Rules:
+  - Mobile-First: Sized comfortably for phone screens (max container width: 440px).
+  - Primary Header: Big, bold, centered title "Bible Scripture Trivia (BST)" at the very top.
+  - Subheader on Card: "Word & Truth Challenge" (does not repeat "Bible" or "Scripture").
+  - Spacing Rule: Balanced, even vertical flex spacing on the home screen so elements do not bunch up at the top.
+  - Quiz Header: Swapped layout:
+    * Centered Category Banner across the very top (e.g., "MEDIUM CHALLENGE (200 PTS EACH)").
+    * 15-second electric yellow countdown timer on the top-left.
+    * Question counter and dynamic score on the top-right ("Q 1/10 • Score: 0 of XXXX").
+  - Answer Feedback Rule: Always label incorrect answers as "Incorrect" (NEVER use the word "Wrong").
+  - Scripture Standard: Every question card must quote or cite the exact chapter and verse that explicitly proves the correct answer.
+  - Footer Design: Centered floating rounded navigation pill with colorful illustrated mini-icons matching the sister app Speak-Life.
+
+
+3. WHAT HAS BEEN CODED & COMPLETED (VERSION 2)
+--------------------------------------------------------------------------------
+* Screen 1: Home / Menu
+  - Centered top title "Bible Scripture Trivia (BST)".
+  - Home Card: Bold title "Word & Truth Challenge" with subtitle "10 scripture questions. 15 seconds per question."
+  - Difficulty Selector: 4 pill buttons: Easy (100 pts), Medium (200 pts), Hard (300 pts), and Random Mix.
+  - Centered Start Pill: Big, prominent pill button "START GAME (10 QUESTIONS)".
+  - Even vertical spacing across the entire screen.
+
+* Screen 2: Active Gameplay Screen
+  - Top Category Banner: Displays selected category and point value so players always know what level they are playing.
+  - Swapped Header: 15-second electric yellow timer on the left; Question counter & dynamic maximum score ("Score: 0 of 2000") on the right.
+  - Shuffled Answer Buttons: 4 options scrambled using Fisher-Yates so correct answers no longer always appear first.
+  - No Duplicate Answers: Rounds are filtered so no two questions in the same 10-question sprint share the same correct answer.
+  - Strict Category Isolation: Easy only pulls easy questions; Medium only pulls medium; Hard only pulls hard; Random Mix blends all three.
+  - Persistent "No-Repeat" Memory: Played questions are stored in browser storage (localStorage). When playing back-to-back games in the same level, completely fresh questions are pulled until the entire difficulty pool is exhausted.
+  - Answer Status Banner: Clear banner ("✓ Correct! (+pts)", "✗ Incorrect", or "⏰ Time's Up!").
+  - Scripture Study Box: Top badge with Book, Chapter, and Verse (e.g. 📖 Genesis 37:3) and direct Scripture proof text.
+  - Study Box Actions:
+    * "⭐ Save" button (toggles to "⭐ Saved!").
+    * "Next Question ➔" button (switches to "See Final Score 🏆" on question 10).
+    * "Quit - Go To Main Menu" button placed directly below the verse study text (top header quit button completely removed).
+
+* Screen 3: Game Over / Score Screen
+  - Displays final score and "🎉 New Personal Best!" badge when a high score is broken.
+  - Tiered Biblical Encouragement System:
+    * Tier 1 (90%+): Psalm 119:105
+    * Tier 2 (70%-89%): Colossians 3:16
+    * Tier 3 (40%-69%): 2 Peter 3:18
+    * Tier 4 (Under 40%): Matthew 7:7
+  - Dedicated Score Screen Action Buttons:
+    * "⭐ Save Page" button (saves the completed round summary into Saved Pages).
+    * "📤 Share" button (opens native device share sheet or copies score to clipboard).
+    * "📜 Score History" button (direct link that jumps straight to the Top 5 progress screen).
+  - Navigation: "PLAY AGAIN (10 QUESTIONS)" and "Back to Main Menu".
+
+* Screen 4: Personal Best & Score History Screen
+  - 4-box dashboard displaying best scores for Easy, Medium, Hard, and Random (shows "----" if unplayed).
+  - Featured Amazon Card: Cycles daily through recommended Christian study resources with "View on Amazon ↗" link.
+  - Vertical Score History (Top 5 Progress Tracker):
+    * Replaced horizontal layout with clean vertical cards for Easy, Medium, Hard, and Random.
+    * Displays the player's top 5 best scores with dates (e.g. "#1 Best: 1800 pts (12/5/2026)") and highlights the #1 record in gold.
+
+* Screen 5: Saved Pages Screen
+  - Displays cards saved during gameplay (individual questions and completed round score pages).
+  - Displays Scripture reference, question, answer, and study fact.
+  - Individual "✕ Remove" button per card and "Clear All" with confirmation.
+
+* Screen 6: Bookstore Screen (Custom Themed)
+  - Custom emerald pine green header banner (#168661): "BOOKSTORE / Curated Bibles & Resources To Strengthen Your Walk".
+  - Structured categories: "Study Bibles", "Prayer & Reflection", "Additional Books".
+  - Curated book items with descriptions and "View on Amazon ↗" buttons (with rel="noopener noreferrer").
+  - Affiliate legal disclaimer box at the bottom with dashed borders.
+
+* Screen 7: Wall Art Screen (Custom Themed & Speak-Life Format)
+  - Custom berry rose header pill banner (#C72A59): "INSPIRED FAITH PRINTS / Scripture Art & Inspiring Decor For Your Home".
+  - Intro paragraph with dark, bolded typography (font-weight: 700; color: #0F172A).
+  - Art Card 1: "Be Of Good Cheer — John 16:33" with forest green "View on Etsy ↗" button linking directly to Etsy listing 1402816450.
+  - Art Card 2: "LOVE" — 1 Corinthians 13:4-8 with forest green "View on Etsy ↗" button linking directly to Etsy listing 1378153574.
+  - Bottom Full Collection Pill: "🛍️ Explore The Entire Wall Art Collection on Etsy ↗" in berry rose (#C72A59).
+
+* Screen 8: Centered Floating Rounded Navigation Pill
+  - Mirrors Speak-Life floating rounded navigation container (max-width: 420px; border-radius: 30px; box-shadow).
+  - Auto-hides during active question timer to prevent misclicks; reappears on answer reveal.
+  - 5 evenly spaced tabs with illustrated mini-icons above text labels:
+    1. 📖 Trivia
+    2. 🏆 Score History
+    3. 📁 Saved Pages
+    4. 📚 Bookstore
+    5. 🖼️ Wall Art
+
+
+4. CURRENTLY WORKING ON
+--------------------------------------------------------------------------------
+* Transitioning to Version 3 to execute a full round of testing.
+* Preparing the expansion of the question vault to 225 questions (75 Easy, 75 Medium, 75 Hard) while keeping code printing strictly held until commanded.
+
+
+5. KNOWN BUGS, OUTSTANDING ISSUES & TECHNICAL DEBT
+--------------------------------------------------------------------------------
+* All previous JavaScript syntax errors in questions.js (broken quotes, duplicate variable declarations, unmatched braces) have been completely eliminated.
+* Local image files (images/art1.jpg, images/art2.jpg) fall back gracefully to high-res Unsplash Christian art if local files are missing on a device.
+
+
+6. PENDING VERSION 2 TESTING TASKS (COMPREHENSIVE CHECKLIST FOR NEXT CHAT)
+--------------------------------------------------------------------------------
+Below is the complete testing checklist to run through at the start of Version 3:
+
+* Section A: Home Screen & Visual Polish
+  [ ] Visual Contrast: Confirm the white cards clearly float with drop shadows over the teal background.
+  [ ] Spacing: Verify the home screen has even vertical spacing and no big empty gaps.
+  [ ] Header Hierarchy: Check that "Bible Scripture Trivia (BST)" is centered at the top and the card subheader reads "Word & Truth Challenge".
+  [ ] Difficulty Pills: Tap each pill (Easy, Medium, Hard, Random) and confirm the soft maroon selection highlight works.
+  [ ] Start Button: Tap "START GAME (10 QUESTIONS)" and confirm the game begins immediately with no popups.
+
+* Section B: Gameplay & Quiz Logic
+  [ ] Category Pill: Confirm the top category banner clearly displays the active level and point value.
+  [ ] Swapped Header: Confirm the bright 15s timer is on the left and the dynamic score ("Score: 0 of XXXX") is on the right.
+  [ ] Timer Animation: Confirm the timer starts at 15s, ticks down, and flashes red during the final 5 seconds.
+  [ ] Option Shuffling: Verify the correct answer is scrambled across buttons (not always in position #1).
+  [ ] Unique Answers: Verify no two questions in the 10-question sprint share the exact same correct answer.
+  [ ] Answer Feedback: Verify buttons lock on tap, showing green for correct and red for incorrect with the status banner ("✓ Correct!", "✗ Incorrect", or "⏰ Time's Up!").
+  [ ] Study Box & Proof Text: Verify the card shows the exact Scripture badge and proof text.
+  [ ] Question Save: Tap "⭐ Save" and verify it changes to "⭐ Saved!".
+  [ ] Quit Button: Tap "Quit - Go To Main Menu" below the verse and verify it safely pauses the timer and returns home.
+  [ ] Question 10 Smart Button: Confirm question 10 displays "See Final Score 🏆".
+  [ ] No-Repeat Memory: Play two games of Medium back-to-back and confirm you get 20 completely fresh questions.
+
+* Section C: Game Over & Score Screen
+  [ ] Tiered Encouragement: Check that the spiritual encouragement message and verse match your score percentage.
+  [ ] Save Page Button: Tap "⭐ Save Page" and verify it changes to "⭐ Page Saved!".
+  [ ] Share Button: Tap "📤 Share" and verify the device share menu opens or copies the score to the clipboard.
+  [ ] Score History Button: Tap "📜 Score History" and confirm it navigates directly to your top 5 score cards.
+
+* Section D: Score History, Bookstore & Wall Art
+  [ ] Score History: Confirm completed games appear in the vertical Top 5 list with dates under their respective difficulty cards.
+  [ ] Featured Amazon Book: Verify the recommended study book displays in the middle with a working link.
+  [ ] Saved Pages: Confirm both individual saved questions and saved score pages appear here, with working "✕ Remove" and "Clear All" buttons.
+  [ ] Bookstore: Check the emerald pine green banner (#168661) and verify the Amazon book cards display cleanly.
+  [ ] Wall Art: Check the berry rose banner (#C72A59), the bolded intro text, and test the two Etsy links (John 16:33 and 1 Corinthians 13:4-8) plus the full collection button.
+  [ ] Floating Footer: Confirm the floating navigation pill stays centered, looks like Speak-Life, auto-hides during questions, and re-appears on answer reveal.
+
+
+7. FUTURE RELEASES (VERSION 3 & BEYOND ROADMAP)
+--------------------------------------------------------------------------------
+* 225-Question Expansion Vault:
+  - Expand to 75 Easy, 75 Medium, and 75 Hard questions across all 66 books of the Bible.
+* Feature #6: "Distance Challenge" (Fair Head-to-Head Multiplayer):
+  - Pre-downloads identical 10-20 questions to two players' phones to eliminate connection lag.
+  - Both players race independently; scores and times upload at the end to declare the winner.
+* Feature #7: Speed Blitz Mode (Timer progressively accelerates with each question).
+* Feature #8: Category Selector Mode (Filter questions by themes: Miracles, Gospels, Old Testament, Wisdom, Epistles).
+* Feature #9: Audio & Haptics (Pleasant gentle chime on correct, urgent soft tick-tock during the last 5 seconds).
+* Feature #10: Ultimate Question Expansion to 500+ questions.
+* Native App Store Wrapping: Using Capacitor or PWABuilder to publish on the Apple App Store and Google Play Store.
+
+
+8. IMPORTANT GUARDRAILS FOR THE NEXT CHAT
+--------------------------------------------------------------------------------
+* Communication Rule: Always explain everything in plain English with short bullet points and zero technical jargon.
+* Code Delivery Rule: NEVER print a code file unless the user explicitly commands: "Print [file name]".
+* Code Formatting Rule: Whenever code IS printed, provide the CODE BLOCK FIRST, followed by the test checklist AFTER.
+* Tone Rule: Encouraging, respectful, knowledgeable Christian scholarly tone for all Biblical content.
+* Answer Feedback Rule: Always label incorrect answers as "Incorrect" (never use the word "Wrong").
+* Architecture Rule: Maintain the clean 2-file architecture (index.html for UI/logic, questions.js for data).
+* CRITICAL QUESTION PRINT RULE (LOGGED):
+  - Whenever questions.js is printed, it must ALWAYS be delivered in exactly THREE CONDENSED CODE BLOCKS:
+    * Block 1: 75 Easy Questions using: const questionBank = [ ... ];
+    * Block 2: 75 Medium Questions using: questionBank.push( ... );
+    * Block 3: 75 Hard Questions using: questionBank.push( ... );
+  - All dialogue inside questions.js must use single quotes ('...') so backslashes (\") never break the JavaScript syntax.
+================================================================================
+================================================================================
+Version: 3 (Testing Phase)
+PROJECT HANDOFF SUMMARY: BIBLE SCRIPTURE TRIVIA (BST)
+VERSION & WORKFLOW CONTEXT
+Current State: Version 3 Testing Phase.
+App Name: Bible Scripture Trivia (BST)
+Project Folder on Computer: "bible-scripture-trivia"
+Developer Workflow:
+Code is built and edited locally on a computer using Visual Studio Code (VS Code).
+Local testing is done in the browser using the VS Code "Live Server" extension.
+Project files (index.html, questions.js, sw.js, images/) are stored directly on the user's hard drive.
+When switching AI chat sessions, the user uploads project files and this handoff summary directly into the prompt.
+Deployment is done by pushing to GitHub Pages to test as a mobile Progressive Web App (PWA) on actual phones.
+APP OVERVIEW & CORE RULES
+Purpose: A fast, encouraging, educational Christian trivia app designed to teach, train, and help users memorize Scripture.
+Tech Stack: Clean, modern, lightweight Progressive Web App (PWA) built using vanilla HTML5, CSS3, and JavaScript. Zero external frameworks, zero API keys required during gameplay. Ready for Capacitor or PWABuilder store-wrapping later.
+Visual Styling & Colors:
+Background Theme: Vibrant refreshing turquoise/teal (#51B6BE / custom teal) creating high contrast behind white cards.
+Floating White Cards: Crisp pure white cards (#FFFFFF) with defined borders (#D8CEC4) and soft elevated drop shadows.
+Primary Brand Accent: Rich, warm, deep Maroon (#831843).
+Secondary Brand Accents:
+Bookstore Header Banner: Deep Emerald Pine Green (#168661).
+Wall Art Header Banner & Etsy Collection Button: Rich Berry Rose (#C72A59).
+Urgency Countdown Timer: High-contrast Electric Sunflower Yellow badge (#FEF08A) with bold black text (#000000).
+Feedback Colors: Friendly Green (#16A34A) for correct, gentle Red (#DC2626) for incorrect.
+UI/UX Design Rules:
+Mobile-First: Sized comfortably for phone screens (max container width: 440px).
+Primary Header: Big, bold, centered title "Bible Scripture Trivia (BST)" at the top with a clean gear settings icon on the right.
+Subheader on Card: "Word & Truth Challenge" (does not repeat "Bible" or "Scripture").
+Quiz Header: Centered category banner across the top, 15-second electric yellow countdown timer on the left, question counter and dynamic score on the right.
+Answer Feedback Rule: Always label incorrect answers as "Incorrect" (NEVER use the word "Wrong").
+Scripture Standard: Every question card must quote or cite the exact chapter and verse that explicitly proves the correct answer.
+Footer Design: Centered floating rounded navigation pill with colorful illustrated mini-icons matching the sister app Speak-Life.
+WHAT HAS BEEN CODED & COMPLETED (VERSION 3)
+Screen 1: Home / Menu
+Centered top title "Bible Scripture Trivia (BST)" with a top-right settings gear icon (⚙️).
+Home Card: Bold title "Word & Truth Challenge" with subtitle "10 scripture questions. 15 seconds per question."
+Difficulty Selector: 4 pill buttons: Easy (100 pts), Medium (200 pts), Hard (300 pts), and Random Mix.
+Centered Start Pill: Big, prominent pill button "START GAME (10 QUESTIONS)".
+Screen 2: Active Gameplay Screen
+Top Category Banner: Displays selected category and point value.
+Swapped Header: 15-second electric yellow timer on the left; Question counter & dynamic maximum score on the right.
+Master Question Vault: Expanded to a massive 225 questions (75 Easy, 75 Medium, 75 Hard) structured across all 66 books of the Bible, fully syntax-error-free.
+Shuffled Answer Buttons: 4 options scrambled using Fisher-Yates so correct answers no longer always appear first.
+No Duplicate Answers & Strict Category Isolation: Rounds are filtered so no two questions share the same correct answer, pulling strictly from the chosen difficulty level.
+Persistent "No-Repeat" Memory: Played questions are stored in browser storage (localStorage) to ensure fresh rounds until the difficulty pool is exhausted.
+Answer Status Banner: Clear banner ("✓ Correct! (+pts)", "✗ Incorrect", or "⏰ Time's Up!").
+Scripture Study Box: Top badge with exact Book, Chapter, and Verse reference and direct Scripture proof text.
+Study Box Actions: "⭐ Save" button, "Next Question ➔" button, and "Quit - Go To Main Menu" placed directly below the verse.
+Screen 3: Game Over / Score Screen
+Displays final score and "🎉 New Personal Best!" badge when a high score is broken.
+Tiered Biblical Encouragement System: Automatically evaluates score percentage and displays authentic spiritual encouragement with matching Scripture.
+Action Buttons: "⭐ Save Page" button, "📤 Share" button, and "📜 Score History" button.
+Navigation: "PLAY AGAIN (10 QUESTIONS)" and "Back to Main Menu".
+Screen 4: Personal Best & Score History Screen
+4-box dashboard displaying best scores for Easy, Medium, Hard, and Random.
+Featured Amazon Card: Cycles daily through recommended Christian study resources with working "View on Amazon ↗" link.
+Vertical Score History (Top 5 Progress Tracker): Clean vertical cards for Easy, Medium, Hard, and Random displaying top 5 best scores with dates.
+Screen 5: Saved Pages Screen
+Displays cards saved during gameplay (individual questions and completed round score pages).
+Individual "✕ Remove" button per card and "Clear All" with confirmation.
+Screen 6: Bookstore Screen (Custom Themed)
+Custom emerald pine green header banner (#168661): "BOOKSTORE / Curated Bibles & Resources To Strengthen Your Walk".
+Structured categories with curated book items and "View on Amazon ↗" buttons and affiliate legal disclaimer box.
+Screen 7: Wall Art Screen (Custom Themed & Speak-Life Format)
+Custom berry rose header pill banner (#C72A59) and intro paragraph.
+Art Cards linking directly to specific Etsy listings (John 16:33 and 1 Corinthians 13:4-8) plus full collection button.
+Screen 8: Centered Floating Rounded Navigation Pill
+Mirrors Speak-Life floating rounded navigation container (Trivia, Score History, Saved Pages, Bookstore, Wall Art).
+Auto-hides during active question timer to prevent misclicks; reappears on answer reveal.
+New Version 3 Additions Completed:
+Offline PWA Service Worker (sw.js): Pre-caches the app shell (index.html, questions.js, icons) for reliable offline use. Uses versioned cache names (bst-cache-v1) and automatically deletes older caches during the activate event without touching user localStorage.
+Online/Offline Link Guard: External links (Amazon, Etsy, feedback forms) gracefully detect when the user is offline and display a friendly toast notification ("You are offline. Connect to the internet to view this link.") instead of crashing.
+Settings Gear Menu Modal: A clean, 3-section bottom-sheet modal accessed via the top-right gear icon (⚙️):
+App Settings: "Rate the App ★★★★★" placeholder, daily reminder toggle, and "Clear Saved Local Data" reset button.
+Policies & Disclosures: Privacy Policy URL placeholder, transparent affiliate & shop disclosures, and copyright notices.
+Feedback & Contact: Google Form feedback/bug report link placeholder and support email placeholder.
+WHAT IS PENDING TO COMPLETE
+Final live verification of the PWA offline mode by toggling network throttling in VS Code Live Server.
+Swapping out placeholder links (Privacy Policy URL, Google Form feedback URL, App Store rating URL) with final production links once ready.
+A LIST OF WHAT TO TEST FROM THE LAST DEVELOPMENT PUSH
+
+Settings Gear Menu: Tap the top-right gear icon (⚙️) on the home screen and verify the bottom modal opens smoothly with its 3 clean sections.
+
+Offline Toast Notification: Turn off your internet (or use offline mode in browser dev tools), tap an Amazon or Etsy link, and verify the toast notification appears cleanly.
+
+225-Question Vault: Play a few rounds across Easy, Medium, and Hard, and verify that questions load instantly with zero syntax or loading errors.
+
+Service Worker Registration: Check the browser console (F12) to confirm "Service Worker registered successfully" appears.
+
+Local Storage Data Reset: Test the "Clear Saved Local Data" button inside the settings menu and verify it resets scores/bookmarks safely.
+KNOWN BUGS, OUTSTANDING ISSUES & TECHNICAL DEBT
+None! All previous JavaScript syntax errors in questions.js have been completely resolved, and the 225-question bank is fully verified and error-free.
+FUTURE RELEASES (NEXT VERSION ROADMAP)
+Feature #6: "Distance Challenge" (Fair Head-to-Head Multiplayer with pre-downloaded questions and score/time uploads).
+Feature #7: Speed Blitz Mode (Timer progressively accelerates with each question).
+Feature #8: Category Selector Mode (Filter questions by specific Biblical themes).
+Feature #9: Audio & Haptics (Pleasant chimes on correct answers, urgent tick-tock during the last 5 seconds).
+Feature #10: Ultimate Question Expansion to 500+ questions.
+Native App Store Packaging: Using Capacitor or PWABuilder to publish on the Apple App Store and Google Play Store.
+IMPORTANT GUARDRAILS FOR THE NEXT CHAT
+Communication Rule: Always explain everything in plain English with short bullet points and zero technical jargon.
+Code Delivery Rule: NEVER print a code file unless the user explicitly commands: "Print [file name]".
+Code Formatting Rule: Whenever code IS printed, provide the CODE BLOCK FIRST, followed by the test checklist AFTER.
+Tone Rule: Encouraging, respectful, knowledgeable Christian scholarly tone for all Biblical content.
+Answer Feedback Rule: Always label incorrect answers as "Incorrect" (never use the word "Wrong").
+Architecture Rule: Keep the clean multi-file architecture intact (index.html, questions.js, sw.js).
+Caching Rule: Service worker updates must use versioned cache names and delete older caches on activation without touching localStorage.
+================================================================================
+
+================================================================================
+Version: v4 (Testing Phase)
+PROJECT HANDOFF SUMMARY: BIBLE SCRIPTURE TRIVIA (BST)
+================================================================================
+
+1. VERSION & WORKFLOW CONTEXT
+--------------------------------------------------------------------------------
+* Current State: Version v4 Testing Phase.
+* App Name: Bible Scripture Trivia (BST)
+* Project Folder on Computer: "bible-scripture-trivia"
+* Developer Workflow:
+  - Code is built and edited locally on a computer using Visual Studio Code (VS Code).
+  - Local testing is done in the browser using the VS Code "Live Server" extension.
+  - Project files (index.html, questions.js, sw.js, images/) are stored directly on the user's hard drive.
+  - When switching AI chat sessions, the user uploads project files and this handoff summary directly into the prompt.
+  - **CRITICAL CONVERSATION START RULE:** As soon as the new chat starts, the AI must automatically print this entire handoff summary (listing completed items, features, and outstanding changes) so the developer instantly knows what is done and what remains.
+  - Deployment is done by pushing to GitHub Pages to test as a mobile Progressive Web App (PWA) on actual phones.
+
+
+2. APP OVERVIEW & CORE RULES
+--------------------------------------------------------------------------------
+* Purpose: A fast, encouraging, educational Christian trivia app designed to teach, train, and help users memorize Scripture.
+* Tech Stack: Clean, modern, lightweight Progressive Web App (PWA) built using vanilla HTML5, CSS3, and JavaScript. Zero external frameworks, zero API keys required during gameplay. Ready for Capacitor or PWABuilder store-wrapping later.
+* Visual Styling & Colors:
+  - Background Theme: Vibrant refreshing turquoise/teal (#51B6BE / custom teal) creating high contrast behind white cards.
+  - Floating White Cards: Crisp pure white cards (#FFFFFF) with defined borders (#CBD5E1) and soft elevated drop shadows.
+  - Primary Brand Accent: Rich, warm, deep Maroon (#831843).
+  - Secondary Brand Accents:
+    * Bookstore Header Banner: Deep Emerald Pine Green (#168661).
+    * Wall Art Header Banner & Etsy Collection Button: Rich Berry Rose (#C72A59).
+  - Urgency Countdown Timer: High-contrast Electric Sunflower Yellow badge (#FEF08A) with bold black text (#000000).
+  - Feedback Colors: Friendly Green (#16A34A) for correct, gentle Red (#DC2626) for incorrect.
+* UI/UX Design Rules:
+  - Mobile-First: Sized comfortably for phone screens (max container width: 440px).
+  - Primary Header: Big, bold, centered title "Bible Scripture Trivia (BST)" with a clean gear settings icon on the right, placed right next to `(BST)` inside the title container for easy mobile thumb reach.
+  - Subheader on Card: "Word & Truth Challenge" (does not repeat "Bible" or "Scripture").
+  - Quiz Header: Centered category banner across the top, 15-second electric yellow countdown timer on the left, question counter and dynamic score on the right.
+  - Answer Feedback Rule: Always label incorrect answers as "Incorrect" (NEVER use the word "Wrong").
+  - Scripture Standard: Every question card must quote or cite the exact chapter and verse that explicitly proves the correct answer.
+  - Footer Design: Centered floating rounded navigation pill with colorful illustrated mini-icons matching the sister app Speak-Life.
+
+
+3. WHAT HAS BEEN CODED & COMPLETED (VERSION v4)
+--------------------------------------------------------------------------------
+* Screen 1: Home / Menu
+  - Centered top title "Bible Scripture Trivia (BST)" with settings gear icon (⚙️) placed next to the title.
+  - Home Card: Bold title "Word & Truth Challenge" with subtitle "10 scripture questions. 15 seconds per question."
+  - Difficulty Selector: 4 pill buttons: Easy (100 pts), Medium (200 pts), Hard (300 pts), and Random Mix.
+  - Centered Start Pill: Big, prominent pill button "START GAME (10 QUESTIONS)".
+
+* Screen 2: Active Gameplay Screen
+  - Top Category Banner: Displays selected category and point value.
+  - Swapped Header: 15-second electric yellow timer on the left; Question counter & dynamic maximum score on the right.
+  - Master Question Vault: Expanded to 450 total questions (150 Easy, 150 Medium, 150 Hard) structured across all 66 books of the Bible, fully syntax-error-free with single-quote escaping.
+  - Shuffled Answer Buttons: 4 options scrambled using Fisher-Yates so correct answers are thoroughly randomized.
+  - Pure Random Selector: Bypasses static memory loops by shuffling the entire difficulty pool (`pool = fisherYatesShuffle(pool)`) and pulling 10 fresh questions every game.
+  - Answer Status Banner: Clear banner ("✓ Correct! (+pts)", "✗ Incorrect", or "⏰ Time's Up!").
+  - Scripture Study Box: Top badge with exact Book, Chapter, and Verse reference and direct Scripture proof text.
+  - Study Box Actions: "⭐ Save" button, "Next Question ➔" button, and "Quit - Go To Main Menu" placed directly below the verse.
+
+* Screen 3: Game Over / Score Screen
+  - Displays final score and "🎉 New Personal Best!" badge when a high score is broken.
+  - Tiered Biblical Encouragement System: Automatically evaluates score percentage and displays authentic spiritual encouragement with matching Scripture.
+  - Action Buttons: "⭐ Save Page" button, "📤 Share" button, and "📜 Score History" button.
+  - Navigation: "PLAY AGAIN (10 QUESTIONS)" and "Back to Main Menu".
+
+* Screen 4: Personal Best & Score History Screen
+  - 4-box dashboard displaying best scores for Easy, Medium, Hard, and Random.
+  - Featured Amazon Card: Cycles daily through recommended Christian study resources with working "View on Amazon ↗" link.
+  - Vertical Score History (Top 5 Progress Tracker): Clean vertical cards for Easy, Medium, Hard, and Random displaying top 5 best scores with dates.
+
+* Screen 5: Saved Pages Screen
+  - Displays cards saved during gameplay (individual questions and completed round score pages).
+  - Individual "✕ Remove" button per card and "Clear All" with confirmation.
+
+* Screen 6: Bookstore Screen (Custom Themed)
+  - Custom emerald pine green header banner (#168661): "BOOKSTORE / Curated Bibles & Resources To Strengthen Your Walk".
+  - Structured categories with curated book items and "View on Amazon ↗" buttons and affiliate legal disclaimer box at the top and bottom.
+
+* Screen 7: Wall Art Screen (Custom Themed & Speak-Life Format)
+  - Custom berry rose header pill banner (#C72A59) and intro paragraph.
+  - Art Cards linking directly to specific Etsy listings (John 16:33 and 1 Corinthians 13:4-8) plus full collection button and creator disclosure text.
+
+* Screen 8: Centered Floating Rounded Navigation Pill
+  - Mirrors Speak-Life floating rounded navigation container (Trivia, Score History, Saved Pages, Bookstore, Wall Art).
+  - Auto-hides during active question timer to prevent misclicks; reappears on answer reveal.
+
+* PWA & Analytics Additions Completed:
+  - Offline PWA Service Worker (`sw.js` bumped to `bst-cache-v5`): Pre-caches the app shell and automatically cleans up older caches during activation without touching user localStorage.
+  - Online/Offline Link Guard: External links gracefully detect when offline and display a friendly toast notification instead of crashing.
+  - GoatCounter Analytics Integration: Added invisible visitor tracking script (`https://rgr-cyber.goatcounter.com/count`) in `index.html`, with external domain bypass configured in `sw.js` so tracking pings never get cached or blocked.
+  - Settings Gear Menu Modal: 3 clean sections (App Settings with rating, reminders, data clear; Policies & Disclosures with privacy policy, affiliate notice, copyright; Feedback & Contact with Google Form and support email).
+
+
+4. CURRENTLY WORKING ON
+--------------------------------------------------------------------------------
+* Finalizing Version v4 testing and preparing the project for transition to a fresh AI chat session.
+
+
+5. KNOWN BUGS, OUTSTANDING ISSUES & TECHNICAL DEBT
+--------------------------------------------------------------------------------
+* None currently active; syntax errors resolved, question randomization verified, and PWA caching updated to version 5.
+
+
+6. PENDING VERSION v4 TESTING & LAUNCH TASKS
+--------------------------------------------------------------------------------
+* [ ] Verify live testing of the PWA offline mode and service worker updates (`bst-cache-v5`).
+* [ ] Test goatcounter analytics dashboard to confirm invisible visitor pings are registering correctly.
+* [ ] Push final Version v4 files to GitHub Pages.
+
+
+7. FUTURE RELEASES & OUTSTANDING FEATURES ROADMAP (VERSION v5 & BEYOND)
+--------------------------------------------------------------------------------
+* **Feature #6:** "Distance Challenge" (Fair Head-to-Head Multiplayer with pre-downloaded questions and score/time uploads).
+* **Feature #7:** Speed Blitz Mode (Timer progressively accelerates with each question).
+* **Feature #8:** Category Selector Mode (Filter questions by specific Biblical themes).
+* **Feature #9:** Audio, Sound Effects & Device Haptics (Pleasant chimes on correct answers, tick-tock during the last 5 seconds, phone vibrations on taps for native store wrapping).
+* **Feature #10:** Ultimate Question Expansion to 500+ questions.
+* **Feature #11:** **Anti-Spoiler Prompt Sanitization** (Scanning and stripping out verse names, citations, or answer clues directly from question prompts).
+* **Feature #12:** **Dedicated Affiliate Ad Banners** (Professional promotional banner cards for Bibles, study journals, and Christian resources across home, game-over, and bookstore screens).
+* **Feature #13:** **Precision Scripture-Proof Alignment (The Scholar's Standard)** (Editorial system ensuring every Scripture reference strictly points to the primary source introduction verse rather than a consequence verse).
+* **Google Form Integration:** Finalizing and embedding the live Google Form URL for BST user feedback.
+* **Python Automation Scripts:**
+  - Developing a Python file for automated daily page generation (mirroring Speak Life).
+  - Developing a Python file for automated question generation and formatting for BST.
+* **Affiliate Partner Finalization:** Officially deciding on and finalizing partnership networks (Amazon Associates, Etsy affiliate links, etc.).
+* **Settings Modal "About" Link:** Adding a dedicated "About" information link inside the settings gear modal.
+* **Affiliate Link Tracking:** Implementing reliable tracking structures for outgoing affiliate traffic.
+* **Native App Store Packaging:** Using Capacitor or PWABuilder to publish on the Apple App Store and Google Play Store.
+
+
+8. IMPORTANT GUARDRAILS FOR THE NEXT CHAT
+--------------------------------------------------------------------------------
+* **START CONVERSATION RULE:** The very first response in the new chat must automatically print this complete handoff summary so the developer immediately knows what is completed and what remains.
+* Communication Rule: Always explain everything in plain English with short bullet points and zero technical jargon.
+* Code Delivery Rule: NEVER print a code file unless the user explicitly commands: "Print [file name]".
+* Code Formatting Rule: Whenever code IS printed, provide the CODE BLOCK FIRST, followed by the test checklist AFTER.
+* Tone Rule: Encouraging, respectful, knowledgeable Christian scholarly tone for all Biblical content.
+* Answer Feedback Rule: Always label incorrect answers as "Incorrect" (never use the word "Wrong").
+* Architecture Rule: Maintain the clean multi-file architecture (`index.html`, `questions.js`, `sw.js`).
+* Caching Rule: Service worker updates must use versioned cache names (`bst-cache-v5`) and delete older caches on activation without touching localStorage.
+* Question Print Rule: Whenever `questions.js` is printed, it must ALWAYS be delivered in exactly three condensed code blocks (Easy, Medium, Hard) using single quotes (`'...'`) for all inner dialogue.
+================================================================================
+
+================================================================================
+Version: 5 (Testing Phase — Transitioning to MVP Release)
+PROJECT HANDOFF SUMMARY: BIBLE SCRIPTURE TRIVIA (BST)
+VERSION & WORKFLOW CONTEXT
+Current State: Version 5 Testing Phase (Locking in Minimum Viable Product — MVP).
+App Name: Bible Scripture Trivia (Spelled out everywhere in the UI; no abbreviations).
+Project Folder on Hard Drive: "bible-scripture-trivia"
+Developer Workflow:
+Code is edited locally on a PC using Visual Studio Code (VS Code).
+Testing is done locally in the browser using the VS Code "Live Server" extension.
+Project files (index.html, questions.js, sw.js, images/) are stored directly on the user's hard drive.
+When switching AI chat sessions, the user uploads project files and this handoff summary directly into the prompt.
+Deployment is pushed to GitHub Pages to test on mobile devices as an installable Progressive Web App (PWA).
+CONVERSATION START RULE: As soon as the new chat begins, the AI assistant must automatically review this summary, confirm we are in Version 5 Testing (MVP), and state what was completed and what remains before writing any code.
+APP OVERVIEW & CORE RULES
+Purpose: A fast, encouraging, educational Christian trivia app designed to teach, train, and help believers memorize Scripture in an engaging, exciting, and accessible way.
+Tech Stack: Clean, lightweight Progressive Web App (PWA) using vanilla HTML5, CSS3, and JavaScript. Zero external frameworks, zero API keys required during gameplay. Ready for native wrapping (Capacitor / PWABuilder) later.
+Visual Styling & Custom Colors:
+Background Theme: Vibrant refreshing turquoise/teal (#8cd2d6) behind elevated white cards.
+Floating White Cards: Pure white cards (#FFFFFF) with defined borders (#CBD5E1) and soft drop shadows.
+Primary Brand Accent: Rich, warm, deep Maroon (#831843).
+Highlight Accents: Warm Honey Amber (#D97706) and Electric Sunflower Yellow (#FEF08A).
+Wall Art Header Banner: Berry Rose (#C72A59).
+Saved Top Header Banner: Warm Terracotta Coral (#E07A5F).
+Score History Dashboard Top Banner: Signature Emerald Pine Green (#168661).
+Feedback Colors: Friendly Green (#16A34A) for correct, gentle Red (#DC2626) for incorrect.
+UI/UX Design Rules:
+Mobile-First: Sized comfortably for phone screens (max container width: 440px).
+Primary Header: Centered title "Bible Scripture Trivia" with a gear settings icon (⚙️) placed immediately next to the title text.
+Header Tagline: "📶 PLAY ONLINE OR OFFLINE • NO INTERNET NEEDED • NO SIGN-IN REQUIRED".
+Balanced Spacing: Normalized 1.5 line equivalent spacing (22px to 24px) between all major screen cards.
+Wording Rule: Always use the word "Incorrect"—never use the word "Wrong".
+Clean In-Game Transitions: Zero intrusive browser popups (no alert() or confirm()). Quit and clear data actions execute seamlessly inside the UI.
+WHAT HAS BEEN CODED & COMPLETED (VERSION 5 — MVP STATE)
+Screen 1: Home / Menu Screen
+Top Tester Assistance Banner: High-contrast yellow card with direct link to Google Form survey (https://forms.gle/RKFwXWfKqGRRRh8d7).
+Dashed separation line between tester banner and game card.
+Home Card: "Word & Truth Challenge" with subtitle "10 scripture questions. 15 seconds per question."
+Difficulty Selector: 4 pill buttons: Easy (100 pts), Medium (200 pts), Hard (300 pts), and Random Mix. Buttons use this and respond immediately on initial load.
+Start Pill: Big centered pill "START GAME (10 QUESTIONS)".
+Screen 2: Active Gameplay Screen
+Sticky Quiz Header: Yellow 15-second timer on left, question counter ("QUESTION 1 OF 10") and dynamic score in center, and subtle "Quit" button on right (stays pinned during scrolling).
+Seamless Quit: Returns to home menu immediately without browser confirmation popups.
+Answer Buttons: 4 multiple-choice options shuffled using Fisher-Yates algorithm.
+Immediate Confetti Shower: Answering Question 10 with a perfect 10/10 instantly drops celebratory confetti across the gameplay screen.
+Scripture Study Box: Top badge with Book, Chapter, and Verse citation and direct Scripture proof text.
+Actions: "⭐ Save" button and "Next Question ➔" (switches to "See Final Score 🏆" on question 10).
+Screen 3: Game Over / Score Screen
+Displays final score and tiered Biblical encouragement verses (Psalm 119:105, Colossians 3:16, 2 Peter 3:18, Matthew 7:7).
+Personal Best Celebration: Drifting balloon drop animation (🎈) on score screen alongside in-game celebration modal with "Continue ➔" button.
+Dedicated Action Buttons: "⭐ Save Page", "📤 Share", and "📜 Score History".
+Screen 4: Score History & Personal Bests Screen
+Top Pill Banner in Emerald Pine Green (#168661): "🏆 SCORE DASHBOARD".
+4-box dashboard displaying all-time personal bests (Box #1 outlined in rich Gold #D97706).
+Vertical Top 5 History lists for Easy, Medium, Hard, and Random Mix (outlined with crisp Maroon #831843).
+Amazon & Bookstore promotional cards completely removed from this screen.
+Screen 5: Saved Items Screen
+Top Pill Banner in Warm Terracotta Coral (#E07A5F): "SAVED / Your Bookmarked Scripture Verses & Quiz Rounds".
+Storage & Sharing Informational Tip Box: Explains device storage and how to use the share feature.
+Separate Elevated Cards: Every saved question and score card renders in its own distinct white card with individual "📤 Share" and "✕ Remove" buttons.
+Clean "Clear All" button.
+Clean bottom collection link to Inspired Faith Prints on Etsy.
+Screen 6: Wall Art Screen (Inspired Faith Prints)
+Top Berry Rose Header Pill (#C72A59).
+3-Box Layout: Matches Speak Life format (Top Banner, Intro Statement Box, Creator Disclosure Box).
+Art Card 1 (John 16:33) and Art Card 2 (1 Corinthians 13:4-8) with working Etsy listing links.
+Bottom Full Collection Pill in Berry Rose (#C72A59).
+Amazon and Bookstore references completely removed.
+Screen 7: Settings & Info Modal
+Top-to-Bottom Layout:
+About Bible Scripture Trivia: Complete write-up featuring 2 Timothy 3:16–17 and Psalm 119:105.
+How to Play & Navigate: Guide explaining gameplay sprints and navigation icons.
+Feedback & Bug Report: Row item linking directly to the live Google Form.
+App Data: Seamless "Clear Saved Local Data" action.
+Policies & Disclosures: Etsy shop disclosure and copyright notice.
+Daily Reminders toggle completely removed (saved for native app store wrapping).
+Screen 8: 5-Button Floating Rounded Navigation Pill
+Centered floating container:
+📖 Trivia (Game Home)
+🏆 History (Score Dashboard)
+📁 Saved (Bookmarked verses and scores)
+🖼️ Wall Art (Etsy collection)
+📤 Share (Dynamic contextual screen sharing)
+Active screen button is grayed out and disabled (opacity: 0.35; pointer-events: none;).
+Dynamic Screen Share: Evaluates active screen and shares appropriate invites, high scores, saved scriptures, or art links via native device share sheet or clipboard.
+PWA & Analytics:
+Service Worker (sw.js bumped to bst-cache-v5.6): Configured with Network-First strategy for local files so updates load immediately without cache freezing, with offline fallback cache.
+GoatCounter visitor tracking script active right before </body>.
+Offline link guards (checkOnlineLink(event)) preventing broken pages when external links are tapped offline.
+CURRENTLY WORKING ON
+Verifying MVP visual stability and gameplay flow on mobile devices via GitHub Pages.
+Preparing the comprehensive Scripture Scholar Audit for questions.js to eliminate all remaining text mismatches, ambiguous figures, and category misplacements.
+KNOWN BUGS, OUTSTANDING ISSUES & TECHNICAL DEBT
+PRIORITY ITEM: Comprehensive Question Bank Scholar Audit (questions.js)
+Direct Exegetical Proof Gaps: A few questions (e.g., Philippi earthquake) cite verses that describe the event but fail to physically contain the answer word (Philippi was in verse 12, while the earthquake was in verse 26). Citing verses must span both (Acts 16:12, 25-26) so proof is explicit.
+Eliminate Anonymous / Vague Figures: Remove ambiguous answers like "A man of God from Judah" (1 Kings 13:4). Re-anchor prompts to named historical figures (e.g., "Which king had his hand withered at Bethel?" ➔ King Jeroboam).
+Singular Prompts (No Hybrid Questions): Strip out competing questions (e.g., "What light blinded Saul on the road to what city?"). Keep prompts singular and direct: "Near what city was Saul traveling when a bright light from heaven flashed around him?" ➔ Damascus.
+Difficulty Category Misplacements: Ensure foundational universal questions remain in Easy, while moving specific secondary characters (Naaman, Lydia, detailed journeys) into Medium.
+Header Color Styling: Header background is currently white; evaluating whether to keep white or test matching the teal background.
+PENDING VERSION 5 (MVP) TESTING & LAUNCH TASKS
+
+Push final Version 5 files to GitHub Pages.
+
+Test "Add to Home Screen" on both iPhone (iOS) and Android to verify full-screen PWA functionality and offline play.
+
+Test dynamic Share button across all 4 screens on a physical mobile device.
+
+Verify that completing Question 10 with 10/10 triggers the confetti drop immediately.
+
+Verify that breaking a personal best triggers the balloon shower and celebration modal on the score screen.
+
+Execute the final 450-question Scholar Audit in questions.js.
+FUTURE RELEASES (ROADMAP BEYOND MVP)
+Feature #6: "Distance Challenge" (Multiplayer): Head-to-head independent racing with pre-downloaded questions and score/time uploads.
+Feature #7: Speed Blitz Mode: Accelerating countdown timer as questions progress.
+Feature #8: Category Selector Mode: Filter questions by specific themes (Miracles, Gospels, Wisdom, Epistles).
+Feature #9: Audio & Device Haptics: Gentle chimes on correct answers, ticking sounds under 5s, and native phone vibrations on tap.
+Feature #10: Ultimate Expansion (500+ Questions): Scaling the vault across all 66 books of the Bible.
+Feature #14: Automated Etsy Gallery Sync: Integration to dynamically fetch and display all 37+ prints from InspiredFaithPrints Etsy shop.
+Bookstore Screen & Amazon Re-Integration: Re-introducing the Bookstore tab after formal affiliate partner finalization.
+Offline Play Sentence in About: Adding explicit mention in the About modal that the game works 100% offline without internet.
+Native App Store Packaging: Wrapping the PWA into standalone .ipa and .aab packages using Capacitor or PWABuilder for the Apple App Store and Google Play Store (Option B self-contained bundle).
+IMPORTANT GUARDRAILS FOR THE NEXT CHAT
+START CONVERSATION RULE: The very first response in the new chat must automatically confirm we are in Version 5 Testing (MVP), summarize completed features, and review outstanding tasks before any code is generated.
+COMMUNICATION RULE: Explain everything in plain English with short bullet points and zero technical jargon.
+CODE DELIVERY RULE: NEVER print a code file unless the user explicitly commands: "Print [file name]".
+CODE FORMATTING RULE: Whenever code IS printed, provide the CODE BLOCK FIRST, followed by the test checklist AFTER.
+ANSWER FEEDBACK RULE: Always label incorrect answers as "Incorrect" (NEVER use the word "Wrong").
+CACHE BUMPING PROTOCOL: Any changes made to index.html or questions.js must be accompanied by a version bump in sw.js (e.g., bst-cache-v5.7).
+SCHOLAR QUESTION STANDARD (CRITICAL):
+Every question card MUST quote or cite the exact chapter and verse that explicitly proves the correct answer right on the screen.
+All prompts must be singular, clear, and focused on one specific fact.
+Zero anonymous figures as correct answers.
+Deliver questions.js in exactly three condensed blocks (Easy, Medium, Hard).
+All outer strings must use double quotes ("...") and inner dialogue/apostrophes must use single quotes ('...') so that ZERO backslashes (\) exist in the file.
+================================================================================
