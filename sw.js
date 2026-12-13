@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bst-cache-v5.6';
+const CACHE_NAME = 'bst-cache-v6.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
